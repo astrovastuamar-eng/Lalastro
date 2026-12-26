@@ -1,12 +1,17 @@
-<!-- LalAstro Login / Sign Up Start -->
-<div id="lalastro-auth-bar" style="position: fixed; top: 12px; right: 16px; z-index: 9999; display: flex; align-items: center; gap: 8px; font-family: sans-serif;">
-  <span id="lalastro-user-info" style="display: none; font-size: 13px; color: #222; background: #fff; padding: 6px 10px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);"></span>
-  <button id="lalastro-login-btn" onclick="lalastroLogin()" style="background: #ff6b00; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
-    Login / Sign Up
-  </button>
-  <button id="lalastro-logout-btn" onclick="lalastroLogout()" style="display: none; background: #333; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
-    Logout
-  </button>
+<!-- LalAstro Header with Optional Login / Sign Up -->
+<div id="lalastro-top-bar" style="display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; background: #ffffff; border-bottom: 1px solid #e5e7eb; font-family: sans-serif;">
+  <div style="font-size: 20px; font-weight: 700; color: #111827;">
+    LalAstro
+  </div>
+  <div style="display: flex; align-items: center; gap: 10px;">
+    <span id="lalastro-user-info" style="display: none; font-size: 13px; color: #374151;"></span>
+    <button id="lalastro-login-btn" onclick="lalastroLogin()" style="background: #ff6b00; color: #ffffff; border: none; padding: 7px 14px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer;">
+      Login / Sign Up
+    </button>
+    <button id="lalastro-logout-btn" onclick="lalastroLogout()" style="display: none; background: #374151; color: #ffffff; border: none; padding: 7px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;">
+      Logout
+    </button>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -51,4 +56,4 @@
 
   lalastroCheckUser();
 </script>
-<!-- LalAstro Login / Sign Up End -->
+<!-- End LalAstro Header -->
