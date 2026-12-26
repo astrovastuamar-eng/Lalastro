@@ -1,52 +1,54 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LalAstro</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-    .lalastro-header {
-      text-align: center;
-      padding: 20px 16px;
-    }
-    .lalastro-header h1 {
-      margin: 0;
-      font-size: 28px;
-    }
-    .lalastro-header p {
-      margin: 6px 0 14px;
-      font-size: 14px;
-      color: #555;
-    }
-    .login-btn {
-      display: inline-block;
-      padding: 10px 22px;
-      background-color: #24292e;
-      color: #ffffff;
-      border: none;
-      border-radius: 6px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .login-btn:hover {
-      background-color: #111827;
-    }
-  </style>
-</head>
-<body>
+<!-- LalAstro Login / Sign Up Start -->
+<div id="lalastro-auth-bar" style="position: fixed; top: 12px; right: 16px; z-index: 9999; display: flex; align-items: center; gap: 8px; font-family: sans-serif;">
+  <span id="lalastro-user-info" style="display: none; font-size: 13px; color: #222; background: #fff; padding: 6px 10px; border-radius: 6px; box-shadow: 0 2px 6px rgba(0,0,0,0.15);"></span>
+  <button id="lalastro-login-btn" onclick="lalastroLogin()" style="background: #ff6b00; color: #fff; border: none; padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+    Login / Sign Up
+  </button>
+  <button id="lalastro-logout-btn" onclick="lalastroLogout()" style="display: none; background: #333; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+    Logout
+  </button>
+</div>
 
-  <header class="lalastro-header">
-    <h1>LalAstro</h1>
-    <p>Advanced Lal Kitab Vastu &amp; Vedic Astrology</p>
-    <button class="login-btn" onclick="loginWithGithub()">LalAstro Login</button>
-  </header>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const lalastroSupabase = window.supabase.createClient(
+    'https://bndvvifpdvrtjrlhsg.supabase.co',
+    'sb_publishable_1EMVNpPLHI6RECfWKTzzla_yj5RDsFl'
+  );
 
-  <!-- Yahan apni purani index.html ke <div id="root"> aur <script> tags paste karein -->
+  async function lalastroLogin() {
+    const { error } = await lalastroSupabase.auth.signInWithOAuth({
+      provider: 'github',
+      options: {
+        redirectTo: window.location.href
+      }
+    });
+    if (error) alert('Login error: ' + error.message);
+  }
 
-</body>
-</html>
+  async function lalastroLogout() {
+    await lalastroSupabase.auth.signOut();
+    window.location.reload();
+  }
+
+  async function lalastroCheckUser() {
+    const { data: { session } } = await lalastroSupabase.auth.getSession();
+    const loginBtn = document.getElementById('lalastro-login-btn');
+    const logoutBtn = document.getElementById('lalastro-logout-btn');
+    const userInfo = document.getElementById('lalastro-user-info');
+
+    if (session && session.user) {
+      loginBtn.style.display = 'none';
+      logoutBtn.style.display = 'inline-block';
+      userInfo.style.display = 'inline-block';
+      userInfo.textContent = session.user.email || session.user.user_metadata?.user_name || 'Logged In';
+    } else {
+      loginBtn.style.display = 'inline-block';
+      logoutBtn.style.display = 'none';
+      userInfo.style.display = 'none';
+    }
+  }
+
+  lalastroCheckUser();
+</script>
+<!-- LalAstro Login / Sign Up End -->
