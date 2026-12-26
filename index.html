@@ -1,17 +1,52 @@
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-  const supabaseUrl = 'https://bndvvifpdvrtjrlhsg.supabase.co';
-  const supabaseAnonKey = 'sb_publishable_1EMVNpPLHI6RECfWKTzzla_yj5RDsFl';
-  const supabaseClient = supabase.createClient(supabaseUrl, supabaseAnonKey);
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LalAstro</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .lalastro-header {
+      text-align: center;
+      padding: 20px 16px;
+    }
+    .lalastro-header h1 {
+      margin: 0;
+      font-size: 28px;
+    }
+    .lalastro-header p {
+      margin: 6px 0 14px;
+      font-size: 14px;
+      color: #555;
+    }
+    .login-btn {
+      display: inline-block;
+      padding: 10px 22px;
+      background-color: #24292e;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .login-btn:hover {
+      background-color: #111827;
+    }
+  </style>
+</head>
+<body>
 
-  async function loginWithGithub() {
-    const { error } = await supabaseClient.auth.signInWithOAuth({
-      provider: 'github',
-      options: {
-        redirectTo: window.location.href
-      }
-    });
-    if (error) alert(error.message);
-  }
-</script>
-<button onclick="loginWithGithub()">LalAstro Login</button>
+  <header class="lalastro-header">
+    <h1>LalAstro</h1>
+    <p>Advanced Lal Kitab Vastu &amp; Vedic Astrology</p>
+    <button class="login-btn" onclick="loginWithGithub()">LalAstro Login</button>
+  </header>
+
+  <!-- Yahan apni purani index.html ke <div id="root"> aur <script> tags paste karein -->
+
+</body>
+</html>
