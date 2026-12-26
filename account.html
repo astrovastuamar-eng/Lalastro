@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LalAstro Account & Subscription</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <script src="./supabase-bridge.js"></script>
+  <style>
+    * { box-sizing:border-box; font-family:system-ui, -apple-system, sans-serif; }
+    body { margin:0; background:#0f172a; color:#f8fafc; }
+    .wrap { max-width:560px; margin:28px auto; padding:0 16px; }
+    .card { background:#1e293b; border:1px solid #334155; border-radius:10px; padding:20px; margin-bottom:16px; }
+    h2, h3 { margin-top:0; color:#f59e0b; }
+    label { font-size:13px; color:#94a3b8; display:block; margin-top:8px; }
+    input { width:100%; padding:10px; border-radius:6px; border:1px solid #334155; background:#0f172a; color:#fff; margin-top:4px; }
+    .btn { padding:10px 14px; border:none; border-radius:6px; font-weight:700; cursor:pointer; margin-top:12px; color:#fff; background:#3b82f6; text-decoration:none; display:inline-block; }
+    .btn-amber { background:#f59e0b; color:#0f172a; } .btn-green { background:#10b981; } .btn-red { background:#ef4444; }
+    .hidden { display:none; }
+    .msg { padding:10px; border-radius:6px; margin-bottom:12px; font-size:13px; }
+    .ok { background:rgba(16,185,129,0.2); color:#6ee7b7; } .err { background:rgba(239,68,68,0.2); color:#fca5a5; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <strong style="color:#f59e0b; font-size:18px;">LalAstro Account</strong>
+      <a class="btn" style="margin:0; padding:6px 12px; font-size:13px;" href="./index.html">Back to App</a>
+    </div>
+    <div id="msgBox" class="msg hidden"></div>
+    <div id="authCard" class="card">
+      <h2>Login / Sign Up</h2>
+      <label>Full Name (Sign Up ke liye)</label><input type="text" id="fullName" placeholder="Aapka Naam" />
+      <label>Email</label><input type="email" id="email" placeholder="you@example.com" />
+      <label>Password (min 6 characters)</label><input type="password" id="password" placeholder="********" />
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-amber" onclick="doLogin()">Login</button>
+        <button class="btn" onclick="doSignup()">Create Account</button>
+      </div>
+    </div>
+    <div id="profileCard" class="card hidden">
+      <h2>My Profile</h2>
+      <p><strong>Email:</strong> <span id="pEmail"></span></p>
+      <p><strong>Customer ID:</strong> <code id="pCid"></code></p>
+      <p><strong>Plan Status:</strong> <span id="pPlan"></span></p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a id="payNowBtn" class="btn btn-green hidden" target="_blank" rel="noopener">Pay & Upgrade</a>
+        <a id="adminBtn" class="btn btn-amber hidden" href="./admin.html">Admin Panel</a>
+        <button class="btn btn-red" onclick="doLogout()">Logout</button>
+      </div>
+    </div>
+    <div id="proofCard" class="card hidden">
+      <h3>Submit Payment Proof (UTR)</h3>
+      <p id="offerText" style="font-size:13px; color:#94a3b8;"></p>
+      <label>Amount Paid (INR)</label><input type="number" id="utrAmount" placeholder="499" />
+      <label>UTR / Transaction Reference Number</label><input type="text" id="utrRef" placeholder="UTR number paste karein" />
+      <button class="btn btn-green" onclick="submitUtr()">Submit Proof</button>
+    </div>
+  </div>
+  <script>
+    function showMsg(text, isErr = false) {
+      const m = document.getElementById("msgBox");
+      m.textContent = text; m.className = "msg " + (isErr ? "err" : "ok"); m.classList.remove("hidden");
+    }
+    function renderState(cloud) {
+      const logged = cloud && cloud.isLoggedIn && cloud.user;
+      document.getElementById("authCard").classList.toggle("hidden", !!logged);
+      document.getElementById("profileCard").classList.toggle("hidden", !logged);
+      document.getElementById("proofCard").classList.toggle("hidden", !logged);
+      if (!logged) return;
+      const u = cloud.user;
+      document.getElementById("pEmail").textContent = u.email;
+      document.getElementById("pCid").textContent = u.customer_id || "-";
+      document.getElementById("pPlan").textContent = cloud.isAdmin ? "ADMIN (All Access)" : (cloud.isPremium ? "PREMIUM Active" : "FREE Plan");
+      document.getElementById("adminBtn").classList.toggle("hidden", !cloud.isAdmin);
+      const sub = cloud.subscription || {};
+      if (sub.payment_link) { const p = document.getElementById("payNowBtn"); p.href = sub.payment_link; p.classList.remove("hidden"); }
+      if (sub.plan_price) document.getElementById("utrAmount").value = sub.plan_price;
+      if (sub.offer_text) document.getElementById("offerText").textContent = sub.offer_text;
+    }
+    async function doLogin() {
+      try { await window.LAL_CLOUD.login(document.getElementById("email").value.trim(), document.getElementById("password").value); showMsg("Login successful!"); renderState(window.LAL_CLOUD); }
+      catch (e) { showMsg(e.message, true); }
+    }
+    async function doSignup() {
+      try { await window.LAL_CLOUD.signup(document.getElementById("email").value.trim(), document.getElementById("password").value, document.getElementById("fullName").value.trim()); showMsg("Account ban gaya!"); renderState(window.LAL_CLOUD); }
+      catch (e) { showMsg(e.message, true); }
+    }
+    async function doLogout() { await window.LAL_CLOUD.logout(); renderState(window.LAL_CLOUD); showMsg("Logged out."); }
+    async function submitUtr() {
+      try {
+        await window.LAL_CLOUD.submitPaymentProof({ amount: document.getElementById("utrAmount").value, plan_days: (window.LAL_CLOUD.subscription && window.LAL_CLOUD.subscription.plan_days) || 30, utr_reference: document.getElementById("utrRef").value });
+        document.getElementById("utrRef").value = ""; showMsg("Payment proof submit ho gaya!");
+      } catch (e) { showMsg(e.message, true); }
+    }
+    window.addEventListener("lalastro:cloud-ready", e => renderState(e.detail));
+    if (window.LAL_CLOUD && window.LAL_CLOUD.ready) renderState(window.LAL_CLOUD);
+  </script>
+</body>
+</html>

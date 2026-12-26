@@ -1,0 +1,224 @@
+{
+  "modules": [
+    {
+      "key": "birth",
+      "title": "वैदिक जन्म कुंडली",
+      "subtitle": "Vedic Birth Chart",
+      "enabled": true
+    },
+    {
+      "key": "red",
+      "title": "लाल किताब कुंडली",
+      "subtitle": "Lal Kitab",
+      "enabled": true
+    },
+    {
+      "key": "prashna",
+      "title": "प्रश्न कुंडली",
+      "subtitle": "Prashna",
+      "enabled": true
+    },
+    {
+      "key": "panchang",
+      "title": "दैनिक पंचांग",
+      "subtitle": "Daily Panchang",
+      "enabled": true
+    },
+    {
+      "key": "transit",
+      "title": "ग्रह गोचर",
+      "subtitle": "Planetary Transit",
+      "enabled": true
+    },
+    {
+      "key": "sbc",
+      "title": "सर्वतोभद्र चक्र",
+      "subtitle": "Sarvatobhadra",
+      "enabled": true
+    },
+    {
+      "key": "match",
+      "title": "कुंडली मिलान",
+      "subtitle": "Request matching",
+      "enabled": true
+    },
+    {
+      "key": "report",
+      "title": "Reports",
+      "subtitle": "Request report",
+      "enabled": true
+    },
+    {
+      "key": "kp",
+      "title": "KP Astrology",
+      "subtitle": "Cusps & Sub Lords",
+      "enabled": false
+    },
+    {
+      "key": "muh",
+      "title": "मुहूर्त",
+      "subtitle": "Daily timing tools",
+      "enabled": false
+    },
+    {
+      "key": "cal",
+      "title": "मराठी पंचांग",
+      "subtitle": "Marathi Panchang",
+      "enabled": false
+    },
+    {
+      "key": "cycle",
+      "title": "भृगु चक्र पद्धति",
+      "subtitle": "Bhrigu Chakra Paddhati",
+      "enabled": false
+    },
+    {
+      "key": "nadi",
+      "title": "भृगु नंदी नाड़ी",
+      "subtitle": "Planet progression",
+      "enabled": false
+    },
+    {
+      "key": "vim",
+      "title": "विंशोत्तरी दशा",
+      "subtitle": "Vimshottari Dasha",
+      "enabled": false
+    },
+    {
+      "key": "char",
+      "title": "चर दशा",
+      "subtitle": "Char Dasha",
+      "enabled": false
+    },
+    {
+      "key": "yog",
+      "title": "योगिनी दशा",
+      "subtitle": "Yogini Dasha",
+      "enabled": false
+    },
+    {
+      "key": "av",
+      "title": "अष्टकवर्ग",
+      "subtitle": "Bindu analysis",
+      "enabled": false
+    },
+    {
+      "key": "lal",
+      "title": "लाल किताब वर्षफल",
+      "subtitle": "Annual chart",
+      "enabled": false
+    },
+    {
+      "key": "lkMonthly",
+      "title": "महीनावार कुंडली",
+      "subtitle": "Monthly chart",
+      "enabled": false
+    },
+    {
+      "key": "lkMas",
+      "title": "मराठी मास कुंडली",
+      "subtitle": "Marathi monthly chart",
+      "enabled": false
+    },
+    {
+      "key": "makan",
+      "title": "मकान कुंडली",
+      "subtitle": "Makan chart",
+      "enabled": false
+    },
+    {
+      "key": "arsa",
+      "title": "आम अरसा साल",
+      "subtitle": "Aam Arsa Saal",
+      "enabled": false
+    },
+    {
+      "key": "lkd",
+      "title": "लाल किताब दशा",
+      "subtitle": "Lal Kitab Dasha",
+      "enabled": false
+    },
+    {
+      "key": "mix",
+      "title": "Mixed Kundali",
+      "subtitle": "Comparison workspace",
+      "enabled": false
+    },
+    {
+      "key": "grahGochar",
+      "title": "ग्रह गोचर ट्रांजिट",
+      "subtitle": "Rashi & Nakshatra Transit",
+      "enabled": false
+    },
+    {
+      "key": "lkChandra",
+      "title": "लाल किताब चंद्र कुंडली",
+      "subtitle": "Lal Kitab Moon Chart",
+      "enabled": false
+    },
+    {
+      "key": "arsaDay",
+      "title": "दैनिक अरसा",
+      "subtitle": "Daily Arsa",
+      "enabled": false
+    },
+    {
+      "key": "saved",
+      "title": "Saved कुंडली",
+      "subtitle": "Saved Kundali Profiles",
+      "enabled": false
+    },
+    {
+      "key": "rulebook",
+      "title": "परामर्श केंद्र",
+      "subtitle": "Reminders · Remedies · Notes",
+      "enabled": false
+    },
+    {
+      "key": "smart79",
+      "title": "Smart Dashboard",
+      "subtitle": "Live Astrology Overview",
+      "enabled": false
+    },
+    {
+      "key": "vastuHit",
+      "title": "वास्तु हिट थ्योरी",
+      "subtitle": "Astro-Vastu · Degree Hit Analysis",
+      "enabled": false
+    }
+  ],
+  "brand": "Lal Astro",
+  "tagline": "by Jyotirvigyanam",
+  "speed": 6,
+  "hero": [
+    {
+      "title": "Advanced Astrology",
+      "description": "लाल किताब एवं वैदिक ज्योतिष के Advanced Tools",
+      "label": "प्रश्न कुंडली खोलें",
+      "url": "",
+      "image": "",
+      "enabled": true
+    }
+  ],
+  "promo": [
+    {
+      "title": "ज्योतिष का गहन अध्ययन",
+      "description": "लाल किताब एवं वैदिक ज्योतिष की पुस्तकें",
+      "label": "पुस्तकें देखें",
+      "url": "",
+      "image": "",
+      "enabled": true
+    }
+  ],
+  "consult": {
+    "title": "Personalized Consultation",
+    "description": "विवाह, करियर, व्यवसाय एवं व्यक्तिगत प्रश्नों के लिए विशेषज्ञ ज्योतिष परामर्श।",
+    "label": "Schedule a Personalized Consultation",
+    "url": "",
+    "image": "",
+    "enabled": true
+  },
+  "sections": [],
+  "customerRemedies": false,
+  "customNames": {}
+}

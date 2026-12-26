@@ -1,0 +1,1970 @@
+{
+  "individual": {
+    "label": "वैदिक जन्म कुंडली",
+    "parent": "",
+    "default": "free"
+  },
+  "prashna": {
+    "label": "प्रश्न कुंडली",
+    "parent": "",
+    "default": "free"
+  },
+  "red": {
+    "label": "लाल किताब कुंडली",
+    "parent": "",
+    "default": "free"
+  },
+  "lal": {
+    "label": "वर्षफल",
+    "parent": "",
+    "default": "free"
+  },
+  "lkMonthly": {
+    "label": "महीनावार कुंडली",
+    "parent": "",
+    "default": "free"
+  },
+  "lkMas": {
+    "label": "मराठी मास कुंडली",
+    "parent": "",
+    "default": "free"
+  },
+  "cycle": {
+    "label": "भृगु चक्र पद्धति",
+    "parent": "",
+    "default": "free"
+  },
+  "transit": {
+    "label": "ग्रह गोचर",
+    "parent": "",
+    "default": "free"
+  },
+  "panchang": {
+    "label": "पंचांग",
+    "parent": "",
+    "default": "free"
+  },
+  "sbc": {
+    "label": "सर्वतोभद्र चक्र",
+    "parent": "",
+    "default": "free"
+  },
+  "mix": {
+    "label": "Mix Kundali",
+    "parent": "",
+    "default": "free"
+  },
+  "saved": {
+    "label": "Saved Kundali",
+    "parent": "",
+    "default": "free"
+  },
+  "rulebook": {
+    "label": "Research Rulebook",
+    "parent": "",
+    "default": "free"
+  },
+  "settings": {
+    "label": "Developer / Formula Settings",
+    "parent": "",
+    "default": "admin"
+  },
+  "av": {
+    "label": "अष्टकवर्ग",
+    "parent": "",
+    "default": "free"
+  },
+  "vim": {
+    "label": "विम्शोत्तरी दशा",
+    "parent": "",
+    "default": "free"
+  },
+  "char": {
+    "label": "चर दशा",
+    "parent": "",
+    "default": "free"
+  },
+  "yog": {
+    "label": "योगिनी दशा",
+    "parent": "",
+    "default": "free"
+  },
+  "arsa": {
+    "label": "लाल किताब 35 साला चक्र",
+    "parent": "",
+    "default": "free"
+  },
+  "lkd": {
+    "label": "आम अरसा दशा",
+    "parent": "",
+    "default": "free"
+  },
+  "nadi": {
+    "label": "भृगु नंदी नाड़ी",
+    "parent": "",
+    "default": "free"
+  },
+  "kp": {
+    "label": "KP Astrology",
+    "parent": "",
+    "default": "free"
+  },
+  "muh": {
+    "label": "मुहूर्त",
+    "parent": "",
+    "default": "free"
+  },
+  "cal": {
+    "label": "Calendar",
+    "parent": "",
+    "default": "free"
+  },
+  "makan": {
+    "label": "मकान कुंडली",
+    "parent": "",
+    "default": "free"
+  },
+  "smart": {
+    "label": "Smart Dashboard",
+    "parent": "",
+    "default": "free"
+  },
+  "hub": {
+    "label": "Personal services",
+    "parent": "",
+    "default": "free"
+  },
+  "notifications": {
+    "label": "Notifications",
+    "parent": "",
+    "default": "free"
+  },
+  "widgets": {
+    "label": "Widgets",
+    "parent": "",
+    "default": "free"
+  },
+  "match": {
+    "label": "कुंडली मिलान",
+    "parent": "",
+    "default": "free"
+  },
+  "report": {
+    "label": "Reports",
+    "parent": "",
+    "default": "free"
+  },
+  "guidance": {
+    "label": "मेरे उपाय एवं नोट्स",
+    "parent": "",
+    "default": "free"
+  },
+  "individual.planet": {
+    "label": "ग्रह अंश",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.nakshatra": {
+    "label": "ग्रह नक्षत्र",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.karaka": {
+    "label": "अंश व कारक",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.house": {
+    "label": "भावस्थ ग्रह",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.arudha": {
+    "label": "आरूढ़",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.panchang": {
+    "label": "जन्म पंचांग",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.settings": {
+    "label": "Chart settings",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.1": {
+    "label": "D1 chart",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.2": {
+    "label": "D2 chart",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.3": {
+    "label": "D3 chart",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.4": {
+    "label": "D4 chart",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.7": {
+    "label": "D7 chart",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.9": {
+    "label": "D9 chart",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.10": {
+    "label": "D10 chart",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.12": {
+    "label": "D12 chart",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.16": {
+    "label": "D16 chart",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.20": {
+    "label": "D20 chart",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.24": {
+    "label": "D24 chart",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.27": {
+    "label": "D27 chart",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.30": {
+    "label": "D30 chart",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.40": {
+    "label": "D40 chart",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.45": {
+    "label": "D45 chart",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.60": {
+    "label": "D60 chart",
+    "parent": "individual",
+    "default": "free"
+  },
+  "individual.chart.moon": {
+    "label": "चंद्र कुंडली",
+    "parent": "individual",
+    "default": "free"
+  },
+  "sbc.board": {
+    "label": "मुख्य चक्र / वेध",
+    "parent": "sbc",
+    "default": "free"
+  },
+  "sbc.advanced": {
+    "label": "Advanced Vedha",
+    "parent": "sbc",
+    "default": "free"
+  },
+  "sbc.latta": {
+    "label": "ग्रह लत्ता",
+    "parent": "sbc",
+    "default": "free"
+  },
+  "sbc.up": {
+    "label": "सूर्य उपग्रह",
+    "parent": "sbc",
+    "default": "free"
+  },
+  "sbc.karmadi": {
+    "label": "जन्म कर्मादि",
+    "parent": "sbc",
+    "default": "free"
+  },
+  "sbc.placements": {
+    "label": "Transit placements",
+    "parent": "sbc",
+    "default": "free"
+  },
+  "cycle.deep": {
+    "label": "Deep Analysis",
+    "parent": "cycle",
+    "default": "admin"
+  },
+  "cycle.periods": {
+    "label": "Chart & Periods",
+    "parent": "cycle",
+    "default": "free"
+  },
+  "av.sav": {
+    "label": "सर्वाष्टकवर्ग",
+    "parent": "av",
+    "default": "free"
+  },
+  "av.bav": {
+    "label": "भिन्नाष्टकवर्ग",
+    "parent": "av",
+    "default": "free"
+  },
+  "av.pav": {
+    "label": "प्रस्तार अष्टकवर्ग",
+    "parent": "av",
+    "default": "free"
+  },
+  "vim.md": {
+    "label": "महादशा",
+    "parent": "vim",
+    "default": "free"
+  },
+  "vim.ad": {
+    "label": "अंतर्दशा",
+    "parent": "vim",
+    "default": "free"
+  },
+  "vim.pd": {
+    "label": "प्रत्यंतर दशा",
+    "parent": "vim",
+    "default": "free"
+  },
+  "char.md": {
+    "label": "महादशा",
+    "parent": "char",
+    "default": "free"
+  },
+  "char.ad": {
+    "label": "अंतर्दशा",
+    "parent": "char",
+    "default": "free"
+  },
+  "char.pd": {
+    "label": "प्रत्यंतर दशा",
+    "parent": "char",
+    "default": "free"
+  },
+  "yog.md": {
+    "label": "महादशा",
+    "parent": "yog",
+    "default": "free"
+  },
+  "yog.ad": {
+    "label": "अंतर्दशा",
+    "parent": "yog",
+    "default": "free"
+  },
+  "yog.pd": {
+    "label": "प्रत्यंतर दशा",
+    "parent": "yog",
+    "default": "free"
+  },
+  "kp.section.0": {
+    "label": "Planetary Sign, Star & Sub Lords",
+    "parent": "kp",
+    "default": "free"
+  },
+  "kp.section.1": {
+    "label": "12 Cusps & House Lords",
+    "parent": "kp",
+    "default": "free"
+  },
+  "kp.section.2": {
+    "label": "Planetary Significators",
+    "parent": "kp",
+    "default": "free"
+  },
+  "kp.section.3": {
+    "label": "Planet-wise Significators",
+    "parent": "kp",
+    "default": "free"
+  },
+  "kp.section.4": {
+    "label": "House Degrees",
+    "parent": "kp",
+    "default": "free"
+  },
+  "kp.section.5": {
+    "label": "Planetary Nakshatras",
+    "parent": "kp",
+    "default": "free"
+  },
+  "kp.chart.0": {
+    "label": "KP Placidus",
+    "parent": "kp",
+    "default": "free"
+  },
+  "kp.chart.1": {
+    "label": "Bhav Chalit",
+    "parent": "kp",
+    "default": "free"
+  },
+  "kp.chart.2": {
+    "label": "D1",
+    "parent": "kp",
+    "default": "free"
+  },
+  "kp.chart.3": {
+    "label": "D9",
+    "parent": "kp",
+    "default": "free"
+  },
+  "red.year": {
+    "label": "वर्षफल कुंडली",
+    "parent": "lal",
+    "default": "free"
+  },
+  "red.monthly": {
+    "label": "महीनावार कुंडली",
+    "parent": "lkMonthly",
+    "default": "free"
+  },
+  "red.mas": {
+    "label": "मराठी मास कुंडली",
+    "parent": "lkMas",
+    "default": "free"
+  },
+  "red.daily": {
+    "label": "दैनिक अरसा",
+    "parent": "red",
+    "default": "free"
+  },
+  "nadi.method": {
+    "label": "Calculation method",
+    "parent": "nadi",
+    "default": "free"
+  },
+  "nadi.degrees": {
+    "label": "Custom degrees",
+    "parent": "nadi",
+    "default": "free"
+  },
+  "nadi.birth": {
+    "label": "Birth chart",
+    "parent": "nadi",
+    "default": "free"
+  },
+  "nadi.output": {
+    "label": "Progression results",
+    "parent": "nadi",
+    "default": "free"
+  },
+  "smart.moon": {
+    "label": "चंद्र गोचर",
+    "parent": "smart",
+    "default": "free",
+    "depends": "transit"
+  },
+  "smart.moon.sign": {
+    "label": "sign",
+    "parent": "smart.moon",
+    "default": "free"
+  },
+  "smart.moon.house": {
+    "label": "house",
+    "parent": "smart.moon",
+    "default": "free"
+  },
+  "smart.moon.nak": {
+    "label": "nak",
+    "parent": "smart.moon",
+    "default": "free"
+  },
+  "smart.tara": {
+    "label": "नवतारा चक्र",
+    "parent": "smart",
+    "default": "free",
+    "depends": "muh.tara"
+  },
+  "smart.tara.name": {
+    "label": "name",
+    "parent": "smart.tara",
+    "default": "free"
+  },
+  "smart.tara.status": {
+    "label": "status",
+    "parent": "smart.tara",
+    "default": "free"
+  },
+  "smart.sbc": {
+    "label": "सर्वतोभद्र चक्र",
+    "parent": "smart",
+    "default": "free",
+    "depends": "sbc"
+  },
+  "smart.sbc.vedha": {
+    "label": "vedha",
+    "parent": "smart.sbc",
+    "default": "free",
+    "depends": "sbc.board"
+  },
+  "smart.sbc.latta": {
+    "label": "latta",
+    "parent": "smart.sbc",
+    "default": "free",
+    "depends": "sbc.latta"
+  },
+  "smart.sbc.up": {
+    "label": "up",
+    "parent": "smart.sbc",
+    "default": "free",
+    "depends": "sbc.up"
+  },
+  "smart.vim": {
+    "label": "विम्शोत्तरी दशा",
+    "parent": "smart",
+    "default": "free",
+    "depends": "vim"
+  },
+  "smart.vim.major": {
+    "label": "major",
+    "parent": "smart.vim",
+    "default": "free",
+    "depends": "vim.md"
+  },
+  "smart.vim.minor": {
+    "label": "minor",
+    "parent": "smart.vim",
+    "default": "free",
+    "depends": "vim.ad"
+  },
+  "smart.vim.sub": {
+    "label": "sub",
+    "parent": "smart.vim",
+    "default": "free",
+    "depends": "vim.pd"
+  },
+  "smart.vim.end": {
+    "label": "end",
+    "parent": "smart.vim",
+    "default": "free",
+    "depends": "vim.md"
+  },
+  "smart.yog": {
+    "label": "योगिनी दशा",
+    "parent": "smart",
+    "default": "free",
+    "depends": "yog"
+  },
+  "smart.yog.major": {
+    "label": "major",
+    "parent": "smart.yog",
+    "default": "free",
+    "depends": "yog.md"
+  },
+  "smart.yog.minor": {
+    "label": "minor",
+    "parent": "smart.yog",
+    "default": "free",
+    "depends": "yog.ad"
+  },
+  "smart.yog.sub": {
+    "label": "sub",
+    "parent": "smart.yog",
+    "default": "free",
+    "depends": "yog.pd"
+  },
+  "smart.yog.end": {
+    "label": "end",
+    "parent": "smart.yog",
+    "default": "free",
+    "depends": "yog.md"
+  },
+  "smart.cycle": {
+    "label": "भृगु चक्र",
+    "parent": "smart",
+    "default": "free",
+    "depends": "cycle.periods"
+  },
+  "smart.cycle.year": {
+    "label": "year",
+    "parent": "smart.cycle",
+    "default": "free"
+  },
+  "smart.cycle.month": {
+    "label": "month",
+    "parent": "smart.cycle",
+    "default": "free"
+  },
+  "smart.cycle.day": {
+    "label": "day",
+    "parent": "smart.cycle",
+    "default": "free"
+  },
+  "smart.nadi": {
+    "label": "भृगु नंदी नाड़ी",
+    "parent": "smart",
+    "default": "free",
+    "depends": "nadi"
+  },
+  "smart.nadi.JupiterMajor": {
+    "label": "JupiterMajor",
+    "parent": "smart.nadi",
+    "default": "free"
+  },
+  "smart.nadi.JupiterMinor": {
+    "label": "JupiterMinor",
+    "parent": "smart.nadi",
+    "default": "free"
+  },
+  "smart.nadi.JupiterMonthly": {
+    "label": "JupiterMonthly",
+    "parent": "smart.nadi",
+    "default": "free"
+  },
+  "smart.nadi.SaturnMajor": {
+    "label": "SaturnMajor",
+    "parent": "smart.nadi",
+    "default": "free"
+  },
+  "smart.nadi.SaturnMinor": {
+    "label": "SaturnMinor",
+    "parent": "smart.nadi",
+    "default": "free"
+  },
+  "smart.nadi.SaturnMonthly": {
+    "label": "SaturnMonthly",
+    "parent": "smart.nadi",
+    "default": "free"
+  },
+  "smart.nadi.RahuMajor": {
+    "label": "RahuMajor",
+    "parent": "smart.nadi",
+    "default": "free"
+  },
+  "smart.nadi.RahuMinor": {
+    "label": "RahuMinor",
+    "parent": "smart.nadi",
+    "default": "free"
+  },
+  "smart.nadi.RahuMonthly": {
+    "label": "RahuMonthly",
+    "parent": "smart.nadi",
+    "default": "free"
+  },
+  "smart.nadi.KetuMajor": {
+    "label": "KetuMajor",
+    "parent": "smart.nadi",
+    "default": "free"
+  },
+  "smart.nadi.KetuMinor": {
+    "label": "KetuMinor",
+    "parent": "smart.nadi",
+    "default": "free"
+  },
+  "smart.nadi.KetuMonthly": {
+    "label": "KetuMonthly",
+    "parent": "smart.nadi",
+    "default": "free"
+  },
+  "smart.lkYear": {
+    "label": "लाल किताब वर्षफल",
+    "parent": "smart",
+    "default": "free",
+    "depends": "lal",
+    "also": [
+      "red.year"
+    ]
+  },
+  "smart.lkYear.house": {
+    "label": "house",
+    "parent": "smart.lkYear",
+    "default": "free"
+  },
+  "smart.lkYear.planets": {
+    "label": "planets",
+    "parent": "smart.lkYear",
+    "default": "free"
+  },
+  "smart.lkMonthly": {
+    "label": "महीनावार कुंडली",
+    "parent": "smart",
+    "default": "free",
+    "depends": "lkMonthly",
+    "also": [
+      "red.monthly"
+    ]
+  },
+  "smart.lkMonthly.house": {
+    "label": "house",
+    "parent": "smart.lkMonthly",
+    "default": "free"
+  },
+  "smart.lkMonthly.planets": {
+    "label": "planets",
+    "parent": "smart.lkMonthly",
+    "default": "free"
+  },
+  "smart.lkMas": {
+    "label": "लाल किताब मास",
+    "parent": "smart",
+    "default": "free",
+    "depends": "lkMas",
+    "also": [
+      "red.mas"
+    ]
+  },
+  "smart.lkMas.house": {
+    "label": "house",
+    "parent": "smart.lkMas",
+    "default": "free"
+  },
+  "smart.lkMas.planets": {
+    "label": "planets",
+    "parent": "smart.lkMas",
+    "default": "free"
+  },
+  "smart.lkDaily": {
+    "label": "दैनिक कुंडली",
+    "parent": "smart",
+    "default": "free",
+    "depends": "red.daily"
+  },
+  "smart.lkDaily.house": {
+    "label": "house",
+    "parent": "smart.lkDaily",
+    "default": "free"
+  },
+  "smart.lkDaily.planets": {
+    "label": "planets",
+    "parent": "smart.lkDaily",
+    "default": "free"
+  },
+  "smart.av": {
+    "label": "अष्टकवर्ग",
+    "parent": "smart",
+    "default": "free",
+    "depends": "av",
+    "also": [
+      "av.sav"
+    ]
+  },
+  "smart.av.Sun": {
+    "label": "Sun",
+    "parent": "smart.av",
+    "default": "free"
+  },
+  "smart.av.Moon": {
+    "label": "Moon",
+    "parent": "smart.av",
+    "default": "free"
+  },
+  "smart.av.Mars": {
+    "label": "Mars",
+    "parent": "smart.av",
+    "default": "free"
+  },
+  "smart.av.Mercury": {
+    "label": "Mercury",
+    "parent": "smart.av",
+    "default": "free"
+  },
+  "smart.av.Jupiter": {
+    "label": "Jupiter",
+    "parent": "smart.av",
+    "default": "free"
+  },
+  "smart.av.Venus": {
+    "label": "Venus",
+    "parent": "smart.av",
+    "default": "free"
+  },
+  "smart.av.Saturn": {
+    "label": "Saturn",
+    "parent": "smart.av",
+    "default": "free"
+  },
+  "muh.hora": {
+    "label": "शुभ होरा",
+    "parent": "muh",
+    "default": "free"
+  },
+  "muh.lagna": {
+    "label": "Everyday Lagna",
+    "parent": "muh",
+    "default": "free"
+  },
+  "muh.kaal": {
+    "label": "राहु काल",
+    "parent": "muh",
+    "default": "free"
+  },
+  "muh.ghati": {
+    "label": "दो घटी मुहूर्त",
+    "parent": "muh",
+    "default": "free"
+  },
+  "muh.chog": {
+    "label": "चौघड़िया",
+    "parent": "muh",
+    "default": "free"
+  },
+  "muh.tara": {
+    "label": "ताराबल",
+    "parent": "muh",
+    "default": "free"
+  },
+  "muh.chandra": {
+    "label": "चंद्रबल",
+    "parent": "muh",
+    "default": "free"
+  },
+  "vim.info": {
+    "label": "Dasha Details",
+    "parent": "vim",
+    "default": "free"
+  },
+  "char.info": {
+    "label": "Dasha Details",
+    "parent": "char",
+    "default": "free"
+  },
+  "yog.info": {
+    "label": "Dasha Details",
+    "parent": "yog",
+    "default": "free"
+  },
+  "red.chart.0": {
+    "label": "लग्न कुंडली (D1)",
+    "parent": "red",
+    "default": "free"
+  },
+  "red.chart.1": {
+    "label": "लाल किताब कुंडली",
+    "parent": "red",
+    "default": "free"
+  },
+  "red.chart.2": {
+    "label": "लाल किताब चंद्र कुंडली",
+    "parent": "red",
+    "default": "free"
+  },
+  "vim.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "vim",
+    "default": "free"
+  },
+  "yog.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "yog",
+    "default": "free"
+  },
+  "char.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "char",
+    "default": "free"
+  },
+  "lkd.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "lkd",
+    "default": "free"
+  },
+  "arsa.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "arsa",
+    "default": "free"
+  },
+  "cycle.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "cycle",
+    "default": "free"
+  },
+  "nadi.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "nadi",
+    "default": "free"
+  },
+  "transit.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "transit",
+    "default": "free"
+  },
+  "panchang.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "panchang",
+    "default": "free"
+  },
+  "muh.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "muh",
+    "default": "free"
+  },
+  "cycle.deep.remaining": {
+    "label": "Deep Analysis · Remaining time",
+    "parent": "cycle.deep",
+    "default": "free"
+  },
+  "smart.char": {
+    "label": "चर दशा",
+    "parent": "smart",
+    "default": "free",
+    "depends": "char"
+  },
+  "smart.char.major": {
+    "label": "major",
+    "parent": "smart.char",
+    "default": "free",
+    "depends": "char.md"
+  },
+  "smart.char.minor": {
+    "label": "minor",
+    "parent": "smart.char",
+    "default": "free",
+    "depends": "char.ad"
+  },
+  "smart.char.end": {
+    "label": "end",
+    "parent": "smart.char",
+    "default": "free",
+    "depends": "char.md"
+  },
+  "smart.moon.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "smart.moon",
+    "default": "free",
+    "depends": "transit.remaining"
+  },
+  "smart.tara.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "smart.tara",
+    "default": "free",
+    "depends": "transit.remaining"
+  },
+  "smart.vim.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "smart.vim",
+    "default": "free",
+    "depends": "vim.remaining"
+  },
+  "smart.yog.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "smart.yog",
+    "default": "free",
+    "depends": "yog.remaining"
+  },
+  "smart.char.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "smart.char",
+    "default": "free",
+    "depends": "char.remaining"
+  },
+  "smart.cycle.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "smart.cycle",
+    "default": "free",
+    "depends": "cycle.remaining"
+  },
+  "smart.nadi.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "smart.nadi",
+    "default": "free",
+    "depends": "nadi.remaining"
+  },
+  "pdf": {
+    "label": "Share / Send Kundali PDF (शेयर बटन)",
+    "parent": "",
+    "default": "free"
+  },
+  "pdf.customBranding": {
+    "label": "Custom Sender Name / Branding (PDF में अपना नाम एडिट करें)",
+    "parent": "pdf",
+    "default": "premium"
+  },
+  "pdf.action.share": {
+    "label": "Share PDF बटन (WhatsApp / Native Share)",
+    "parent": "pdf",
+    "default": "free"
+  },
+  "pdf.action.download": {
+    "label": "Download PDF बटन",
+    "parent": "pdf",
+    "default": "free"
+  },
+  "pdf.action.selectAll": {
+    "label": "सभी चुनें / Multi-Section Select All",
+    "parent": "pdf",
+    "default": "free"
+  },
+  "pdf.action.moreGroups": {
+    "label": "अन्य PDF सेक्शन ग्रुप्स (Varga / KP / विस्तृत लाल किताब)",
+    "parent": "pdf",
+    "default": "free"
+  },
+  "pdf.birth": {
+    "label": "वैदिक जन्म कुंडली",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.1"
+  },
+  "pdf.red": {
+    "label": "लाल किताब जन्म कुंडली",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "red"
+  },
+  "pdf.moon": {
+    "label": "चंद्र गोचर",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "smart.moon"
+  },
+  "pdf.tara": {
+    "label": "नवतारा चक्र",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "smart.tara"
+  },
+  "pdf.sbc": {
+    "label": "सर्वतोभद्र चक्र",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "smart.sbc"
+  },
+  "pdf.vim": {
+    "label": "विम्शोत्तरी दशा",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "smart.vim"
+  },
+  "pdf.yog": {
+    "label": "योगिनी दशा",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "smart.yog"
+  },
+  "pdf.char": {
+    "label": "चर दशा",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "smart.char"
+  },
+  "pdf.cycle": {
+    "label": "भृगु चक्र",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "smart.cycle"
+  },
+  "pdf.nadi": {
+    "label": "भृगु नंदी नाड़ी",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "smart.nadi"
+  },
+  "pdf.lkYear": {
+    "label": "लाल किताब वर्षफल",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "smart.lkYear"
+  },
+  "pdf.lkMonthly": {
+    "label": "महीनावार कुंडली",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "smart.lkMonthly"
+  },
+  "pdf.lkMas": {
+    "label": "मराठी मास",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "smart.lkMas"
+  },
+  "pdf.lkDaily": {
+    "label": "दैनिक कुंडली",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "smart.lkDaily"
+  },
+  "pdf.av": {
+    "label": "अष्टकवर्ग गोचर",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "smart.av"
+  },
+  "lal.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "lal",
+    "default": "free",
+    "depends": "red.year"
+  },
+  "lkMonthly.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "lkMonthly",
+    "default": "free",
+    "depends": "red.monthly"
+  },
+  "lkMas.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "lkMas",
+    "default": "free",
+    "depends": "red.mas"
+  },
+  "red.daily.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "red.daily",
+    "default": "free"
+  },
+  "lkMonthly.daily.remaining": {
+    "label": "daily · Remaining time",
+    "parent": "lkMonthly",
+    "default": "free",
+    "depends": "red.monthly"
+  },
+  "lkMonthly.hour.remaining": {
+    "label": "hour · Remaining time",
+    "parent": "lkMonthly",
+    "default": "free",
+    "depends": "red.monthly"
+  },
+  "lkMonthly.minute.remaining": {
+    "label": "minute · Remaining time",
+    "parent": "lkMonthly",
+    "default": "free",
+    "depends": "red.monthly"
+  },
+  "lkMonthly.second.remaining": {
+    "label": "second · Remaining time",
+    "parent": "lkMonthly",
+    "default": "free",
+    "depends": "red.monthly"
+  },
+  "smart.lkYear.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "smart.lkYear",
+    "default": "free",
+    "depends": "lal.remaining"
+  },
+  "smart.lkMonthly.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "smart.lkMonthly",
+    "default": "free",
+    "depends": "lkMonthly.remaining"
+  },
+  "smart.lkMas.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "smart.lkMas",
+    "default": "free",
+    "depends": "lkMas.remaining"
+  },
+  "smart.lkDaily.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "smart.lkDaily",
+    "default": "free",
+    "depends": "lkMonthly.daily.remaining"
+  },
+  "pdf.varga1": {
+    "label": "D1 · राशि",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.1"
+  },
+  "pdf.varga2": {
+    "label": "D2 · होरा",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.2"
+  },
+  "pdf.varga3": {
+    "label": "D3 · द्रेष्काण",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.3"
+  },
+  "pdf.varga4": {
+    "label": "D4 · चतुर्थांश",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.4"
+  },
+  "pdf.varga7": {
+    "label": "D7 · सप्तांश",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.7"
+  },
+  "pdf.varga9": {
+    "label": "D9 · नवांश",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.9"
+  },
+  "pdf.varga10": {
+    "label": "D10 · दशमांश",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.10"
+  },
+  "pdf.varga12": {
+    "label": "D12 · द्वादशांश",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.12"
+  },
+  "pdf.varga16": {
+    "label": "D16 · षोडशांश",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.16"
+  },
+  "pdf.varga20": {
+    "label": "D20 · विंशांश",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.20"
+  },
+  "pdf.varga24": {
+    "label": "D24 · चतुर्विंशांश",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.24"
+  },
+  "pdf.varga27": {
+    "label": "D27 · सप्तविंशांश",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.27"
+  },
+  "pdf.varga30": {
+    "label": "D30 · त्रिंशांश",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.30"
+  },
+  "pdf.varga40": {
+    "label": "D40 · खवेदांश",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.40"
+  },
+  "pdf.varga45": {
+    "label": "D45 · अक्षवेदांश",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.45"
+  },
+  "pdf.varga60": {
+    "label": "D60 · षष्ट्यांश",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.60"
+  },
+  "pdf.vedicMoon": {
+    "label": "वैदिक चंद्र कुंडली",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.chart.moon"
+  },
+  "pdf.vedic_planet": {
+    "label": "ग्रह अंश (D1)",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.planet"
+  },
+  "pdf.vedic_nakshatra": {
+    "label": "ग्रह नक्षत्र एवं पाद",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.nakshatra"
+  },
+  "pdf.vedic_karaka": {
+    "label": "अंश एवं जैमिनी कारक (7)",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.karaka"
+  },
+  "pdf.vedic_karaka8": {
+    "label": "अंश एवं जैमिनी कारक (8)",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.karaka"
+  },
+  "pdf.vedic_house": {
+    "label": "भावस्थ ग्रह (D1)",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.house"
+  },
+  "pdf.vedic_arudha": {
+    "label": "आरूढ़ पद (D1)",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.arudha"
+  },
+  "pdf.vedic_panchang": {
+    "label": "जन्म पंचांग",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "individual.panchang"
+  },
+  "pdf.kpchart0": {
+    "label": "KP Placidus",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "kp.chart.0"
+  },
+  "pdf.kpchart1": {
+    "label": "Bhav Chalit",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "kp.chart.1"
+  },
+  "pdf.kpchart2": {
+    "label": "D1",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "kp.chart.2"
+  },
+  "pdf.kpchart3": {
+    "label": "D9",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "kp.chart.3"
+  },
+  "pdf.kpdetail0": {
+    "label": "Planetary Sign, Star & Sub Lords",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "kp.section.0"
+  },
+  "pdf.kpdetail1": {
+    "label": "12 Cusps & House Lords",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "kp.section.1"
+  },
+  "pdf.kpdetail2": {
+    "label": "Planetary Significators",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "kp.section.2"
+  },
+  "pdf.kpdetail3": {
+    "label": "Planet-wise Significators",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "kp.section.3"
+  },
+  "pdf.kpdetail4": {
+    "label": "House Degrees",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "kp.section.4"
+  },
+  "pdf.kpdetail5": {
+    "label": "Planetary Nakshatras",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "kp.section.5"
+  },
+  "pdf.lkNatal": {
+    "label": "लाल किताब जन्म कुंडली · चार्ट",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "red.chart.1"
+  },
+  "pdf.lkChandra": {
+    "label": "लाल किताब चंद्र कुंडली · चार्ट",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "red.chart.2"
+  },
+  "pdf.lkRashi": {
+    "label": "लाल किताब लग्न कुंडली · D1",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "red.chart.0"
+  },
+  "pdf.lkRulers": {
+    "label": "राशिफल एवं ग्रहफल",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "red"
+  },
+  "pdf.lkAwake": {
+    "label": "जागे हुए ग्रह · भाव व कारण",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "red"
+  },
+  "pdf.lkSleep": {
+    "label": "सोए हुए ग्रह · भाव व कारण",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "red"
+  },
+  "pdf.lkAnnualChart": {
+    "label": "वर्षफल · सम्पूर्ण 12 भाव चार्ट",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "red.year"
+  },
+  "pdf.lkMonthlyChart": {
+    "label": "महीनावार · सम्पूर्ण 12 भाव चार्ट",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "red.monthly"
+  },
+  "pdf.lkMasChart": {
+    "label": "मराठी मास · वर्षफल संदर्भ चार्ट",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "red.mas"
+  },
+  "pdf.lkDailyChart": {
+    "label": "दैनिक · सम्पूर्ण 12 भाव चार्ट",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "red.monthly"
+  },
+  "pdf.lkArsa": {
+    "label": "दैनिक अरसा · समय तालिका",
+    "parent": "pdf",
+    "default": "free",
+    "depends": "red.daily"
+  },
+  "smart.moon.kaksha": {
+    "label": "वर्तमान एवं आगामी कक्षा",
+    "parent": "smart.moon",
+    "default": "free"
+  },
+  "vim.advanced": {
+    "label": "Advanced Ashtakavarga · General & Career",
+    "parent": "vim",
+    "default": "admin"
+  },
+  "vastuHit": {
+    "label": "वास्तु हिट थ्योरी (Astro-Vastu)",
+    "parent": "",
+    "default": "free"
+  },
+  "grahGochar": {
+    "label": "ग्रह गोचर ट्रांजिट (राशि एवं नक्षत्र)",
+    "parent": "",
+    "default": "free"
+  },
+  "lkChandra": {
+    "label": "लाल किताब चंद्र कुंडली",
+    "parent": "",
+    "default": "free"
+  },
+  "arsaDay": {
+    "label": "दैनिक अरसा (24-घंटे)",
+    "parent": "",
+    "default": "free"
+  },
+  "makan.chandra": {
+    "label": "लाल किताब चंद्र कुंडली आधार",
+    "parent": "makan",
+    "default": "free"
+  },
+  "makan.birth": {
+    "label": "लग्न / जन्म कुंडली आधार",
+    "parent": "makan",
+    "default": "free"
+  },
+  "makan.plan": {
+    "label": "मकान नक्शा (12 खाना प्लान)",
+    "parent": "makan",
+    "default": "free"
+  },
+  "makan.directions": {
+    "label": "दिशा के अनुसार ग्रह तालिका",
+    "parent": "makan",
+    "default": "free"
+  },
+  "makan.manual": {
+    "label": "मकान निरीक्षण एवं मैन्युअल चार्ट",
+    "parent": "makan",
+    "default": "free"
+  },
+  "transit.chart.transit": {
+    "label": "गोचर चार्ट (Transit Chart)",
+    "parent": "transit",
+    "default": "free"
+  },
+  "transit.chart.natal": {
+    "label": "जन्म + गोचर मिक्स चार्ट (Natal Mix)",
+    "parent": "transit",
+    "default": "free"
+  },
+  "transit.overview": {
+    "label": "ग्रह अंश (Planetary Degrees)",
+    "parent": "transit",
+    "default": "free"
+  },
+  "transit.nak": {
+    "label": "ग्रह नक्षत्र (Planetary Nakshatras)",
+    "parent": "transit",
+    "default": "free"
+  },
+  "transit.motion": {
+    "label": "गति एवं कक्षा (Motion & Kakshya)",
+    "parent": "transit",
+    "default": "free"
+  },
+  "transit.timing": {
+    "label": "प्रवेश एवं समाप्ति (Entry & Exit)",
+    "parent": "transit",
+    "default": "free"
+  },
+  "grahGochar.rashi": {
+    "label": "राशि गोचर (Rashi Transit)",
+    "parent": "grahGochar",
+    "default": "free"
+  },
+  "grahGochar.nak": {
+    "label": "नक्षत्र गोचर (Nakshatra Transit)",
+    "parent": "grahGochar",
+    "default": "free"
+  },
+  "grahGochar.live": {
+    "label": "वर्तमान सक्रिय गोचर कार्ड",
+    "parent": "grahGochar",
+    "default": "free"
+  },
+  "grahGochar.schedule": {
+    "label": "वार्षिक गोचर समय-सारिणी",
+    "parent": "grahGochar",
+    "default": "free"
+  },
+  "vastuHit.charts": {
+    "label": "चार्ट व्यू (KP / D1 / भाव चलित)",
+    "parent": "vastuHit",
+    "default": "free"
+  },
+  "vastuHit.ref": {
+    "label": "ग्रह अंश व वास्तु दिशा संदर्भ",
+    "parent": "vastuHit",
+    "default": "free"
+  },
+  "vastuHit.pp": {
+    "label": "ग्रह ↔ ग्रह हिट (Planet ↔ Planet)",
+    "parent": "vastuHit",
+    "default": "free"
+  },
+  "vastuHit.ph": {
+    "label": "ग्रह → भाव कस्प हिट (Planet → House)",
+    "parent": "vastuHit",
+    "default": "free"
+  },
+  "vastuHit.matrix": {
+    "label": "संक्षिप्त हिट मैट्रिक्स (ग्रह × 12 भाव)",
+    "parent": "vastuHit",
+    "default": "free"
+  },
+  "panchang.summary": {
+    "label": "दैनिक पंचांग एवं काल स्थिति",
+    "parent": "panchang",
+    "default": "free"
+  },
+  "panchang.lagna": {
+    "label": "लग्न कुंडली एवं ग्रह स्थिति",
+    "parent": "panchang",
+    "default": "free"
+  },
+  "panchang.calendar": {
+    "label": "मासिक पंचांग / त्योहार लिंक",
+    "parent": "panchang",
+    "default": "free"
+  },
+  "red.rulers": {
+    "label": "राशिफल एवं ग्रहफल",
+    "parent": "red",
+    "default": "free"
+  },
+  "red.awake": {
+    "label": "जागे हुए एवं सोए हुए ग्रह",
+    "parent": "red",
+    "default": "free"
+  },
+  "sbc.combined": {
+    "label": "संयुक्त नक्षत्र विश्लेषण (Combined)",
+    "parent": "sbc",
+    "default": "free"
+  },
+  "sbc.gati": {
+    "label": "ग्रह गति वेध (Gati)",
+    "parent": "sbc",
+    "default": "free"
+  },
+  "sbc.kalansh": {
+    "label": "कलांश अस्त/उदय (Kalansh)",
+    "parent": "sbc",
+    "default": "free"
+  },
+  "sbc.drishti": {
+    "label": "नक्षत्र दृष्टि एवं फल (Drishti)",
+    "parent": "sbc",
+    "default": "free"
+  },
+  "smart.panchang": {
+    "label": "दैनिक पंचांग व काल स्थिति",
+    "parent": "smart",
+    "default": "free",
+    "depends": "panchang"
+  },
+  "smart.panchang.tithi": {
+    "label": "तिथि (Tithi)",
+    "parent": "smart.panchang",
+    "default": "free"
+  },
+  "smart.panchang.nak": {
+    "label": "नक्षत्र (Nakshatra)",
+    "parent": "smart.panchang",
+    "default": "free"
+  },
+  "smart.panchang.vara": {
+    "label": "वार (Weekday)",
+    "parent": "smart.panchang",
+    "default": "free"
+  },
+  "smart.panchang.yoga": {
+    "label": "योग (Yoga)",
+    "parent": "smart.panchang",
+    "default": "free"
+  },
+  "smart.panchang.hora": {
+    "label": "वर्तमान होरा (Hora)",
+    "parent": "smart.panchang",
+    "default": "free"
+  },
+  "smart.panchang.lagna": {
+    "label": "उदय लग्न (Rising Sign)",
+    "parent": "smart.panchang",
+    "default": "free"
+  },
+  "smart.transit": {
+    "label": "मुख्य ग्रह गोचर (Planetary Transits)",
+    "parent": "smart",
+    "default": "free",
+    "depends": "transit"
+  },
+  "smart.transit.Sun": {
+    "label": "सूर्य गोचर (Sun)",
+    "parent": "smart.transit",
+    "default": "free"
+  },
+  "smart.transit.Mars": {
+    "label": "मंगल गोचर (Mars)",
+    "parent": "smart.transit",
+    "default": "free"
+  },
+  "smart.transit.Mercury": {
+    "label": "बुध गोचर (Mercury)",
+    "parent": "smart.transit",
+    "default": "free"
+  },
+  "smart.transit.Jupiter": {
+    "label": "गुरु गोचर (Jupiter)",
+    "parent": "smart.transit",
+    "default": "free"
+  },
+  "smart.transit.Venus": {
+    "label": "शुक्र गोचर (Venus)",
+    "parent": "smart.transit",
+    "default": "free"
+  },
+  "smart.transit.Saturn": {
+    "label": "शनि गोचर (Saturn)",
+    "parent": "smart.transit",
+    "default": "free"
+  },
+  "smart.transit.Rahu": {
+    "label": "राहु गोचर (Rahu)",
+    "parent": "smart.transit",
+    "default": "free"
+  },
+  "smart.transit.Ketu": {
+    "label": "केतु गोचर (Ketu)",
+    "parent": "smart.transit",
+    "default": "free"
+  },
+  "smart.arsaDay": {
+    "label": "दैनिक अरसा (Daily Arsa)",
+    "parent": "smart",
+    "default": "free",
+    "depends": "arsaDay"
+  },
+  "smart.arsaDay.active": {
+    "label": "अभी सक्रिय अरसा",
+    "parent": "smart.arsaDay",
+    "default": "free"
+  },
+  "smart.arsaDay.time": {
+    "label": "अवधि समय",
+    "parent": "smart.arsaDay",
+    "default": "free"
+  },
+  "smart.arsaDay.night": {
+    "label": "रात्रि नियम",
+    "parent": "smart.arsaDay",
+    "default": "free"
+  },
+  "smart.arsaDay.remaining": {
+    "label": "Remaining time / Progress",
+    "parent": "smart.arsaDay",
+    "default": "free"
+  },
+  "smart.vastuHit": {
+    "label": "वास्तु हिट थ्योरी (Astro-Vastu)",
+    "parent": "smart",
+    "default": "free",
+    "depends": "vastuHit"
+  },
+  "smart.vastuHit.good": {
+    "label": "शुभ हिट संख्या",
+    "parent": "smart.vastuHit",
+    "default": "free"
+  },
+  "smart.vastuHit.bad": {
+    "label": "अशुभ हिट संख्या",
+    "parent": "smart.vastuHit",
+    "default": "free"
+  },
+  "smart.vastuHit.top": {
+    "label": "प्रमुख हिट",
+    "parent": "smart.vastuHit",
+    "default": "free"
+  },
+  "smart.makan": {
+    "label": "मकान कुंडली (Makan Kundali)",
+    "parent": "smart",
+    "default": "free",
+    "depends": "makan"
+  },
+  "smart.makan.occupied": {
+    "label": "सक्रिय खाने",
+    "parent": "smart.makan",
+    "default": "free"
+  },
+  "smart.makan.main": {
+    "label": "प्रमुख दिशाएँ",
+    "parent": "smart.makan",
+    "default": "free"
+  },
+  "smart.kp": {
+    "label": "KP Astrology सारांश",
+    "parent": "smart",
+    "default": "free",
+    "depends": "kp"
+  },
+  "smart.kp.lagna": {
+    "label": "KP लग्न कस्प",
+    "parent": "smart.kp",
+    "default": "free"
+  },
+  "smart.kp.moon": {
+    "label": "चंद्र Star / Sub Lord",
+    "parent": "smart.kp",
+    "default": "free"
+  },
+  "vim.kaksha": {
+    "label": "दशा की 8 कक्षाएँ (by K. N. Rao)",
+    "parent": "vim",
+    "default": "free"
+  },
+  "nadi.major": {
+    "label": "मेजर प्रोग्रेशन (Major Progression)",
+    "parent": "nadi",
+    "default": "free"
+  },
+  "nadi.minor": {
+    "label": "माइनर प्रोग्रेशन (Minor Progression)",
+    "parent": "nadi",
+    "default": "free"
+  },
+  "nadi.monthly": {
+    "label": "मंथली प्रोग्रेशन (Monthly Progression)",
+    "parent": "nadi",
+    "default": "free"
+  },
+  "nadi.combined": {
+    "label": "संयुक्त BNN चार्ट (Combined BNN)",
+    "parent": "nadi",
+    "default": "free"
+  },
+  "nadi.jupiter": {
+    "label": "गुरु (Jupiter) प्रोग्रेशन",
+    "parent": "nadi",
+    "default": "free"
+  },
+  "nadi.saturn": {
+    "label": "शनि (Saturn) प्रोग्रेशन",
+    "parent": "nadi",
+    "default": "free"
+  },
+  "nadi.rahu": {
+    "label": "राहु (Rahu) प्रोग्रेशन",
+    "parent": "nadi",
+    "default": "free"
+  },
+  "nadi.ketu": {
+    "label": "केतु (Ketu) प्रोग्रेशन",
+    "parent": "nadi",
+    "default": "free"
+  },
+  "cycle.level.0": {
+    "label": "वार्षिक चक्र (Year)",
+    "parent": "cycle",
+    "default": "free"
+  },
+  "cycle.level.1": {
+    "label": "मासिक चक्र (Month)",
+    "parent": "cycle",
+    "default": "free"
+  },
+  "cycle.level.2": {
+    "label": "दैनिक चक्र (Day · 60 घंटे)",
+    "parent": "cycle",
+    "default": "free"
+  },
+  "cycle.level.3": {
+    "label": "5 घंटे का चक्र (5-Hour)",
+    "parent": "cycle",
+    "default": "free"
+  },
+  "cycle.level.4": {
+    "label": "25 मिनट / घटी चक्र (25-Minute)",
+    "parent": "cycle",
+    "default": "free"
+  },
+  "cycle.level.5": {
+    "label": "2 मिनट का चक्र (2-Minute)",
+    "parent": "cycle",
+    "default": "free"
+  },
+  "cycle.level.6": {
+    "label": "10 सेकंड का चक्र (10-Second)",
+    "parent": "cycle",
+    "default": "free"
+  },
+  "sbc.time": {
+    "label": "समय सीमा / अवधि ग्राफ",
+    "parent": "sbc",
+    "default": "free"
+  },
+  "lkMonthly.daily": {
+    "label": "दिन कुंडली (Daily Varshphal)",
+    "parent": "lkMonthly",
+    "default": "free"
+  },
+  "lkMonthly.hour": {
+    "label": "घंटा कुंडली (Hourly Varshphal)",
+    "parent": "lkMonthly",
+    "default": "free"
+  },
+  "lkMonthly.minute": {
+    "label": "मिनट कुंडली (Minute Varshphal)",
+    "parent": "lkMonthly",
+    "default": "free"
+  },
+  "lkMonthly.second": {
+    "label": "सेकंड कुंडली (Second Varshphal)",
+    "parent": "lkMonthly",
+    "default": "free"
+  },
+  "arsa.samanya": {
+    "label": "सामान्य (गुरु से)",
+    "parent": "arsa",
+    "default": "free"
+  },
+  "arsa.janamWaqt": {
+    "label": "जन्म वक्त ग्रह",
+    "parent": "arsa",
+    "default": "free"
+  },
+  "arsa.takhtPravesh": {
+    "label": "तख्त प्रवेश (वर्षफल)",
+    "parent": "arsa",
+    "default": "free"
+  },
+  "arsa.manual": {
+    "label": "मैनुअल (ग्रह व वर्ष चुनें)",
+    "parent": "arsa",
+    "default": "premium"
+  },
+  "mix.tool.tick": {
+    "label": "✓ Tick मार्कर (Research Tool)",
+    "parent": "mix",
+    "default": "free"
+  },
+  "mix.tool.cross": {
+    "label": "✕ Cross मार्कर (Research Tool)",
+    "parent": "mix",
+    "default": "free"
+  },
+  "mix.tool.erase": {
+    "label": "⌫ Remove / Erase Tool",
+    "parent": "mix",
+    "default": "free"
+  },
+  "mix.tool.draw": {
+    "label": "✏️ Freehand Draw Tool",
+    "parent": "mix",
+    "default": "premium"
+  },
+  "mix.tool.line": {
+    "label": "／ Line Tool",
+    "parent": "mix",
+    "default": "premium"
+  },
+  "mix.tool.arrow": {
+    "label": "➔ Arrow Tool",
+    "parent": "mix",
+    "default": "premium"
+  },
+  "mix.tool.text": {
+    "label": "🔤 Note / Text Tool",
+    "parent": "mix",
+    "default": "premium"
+  },
+  "mix.tool.planet": {
+    "label": "☉ Add Manual Planet Tool",
+    "parent": "mix",
+    "default": "premium"
+  },
+  "mix.connection": {
+    "label": "Connection / Reference Analysis व्यू",
+    "parent": "mix",
+    "default": "free"
+  },
+  "vastuChakra": {
+    "label": "वास्तु चक्र · Floor Plan & Compass (Vastu Shastra)",
+    "parent": "",
+    "default": "free"
+  },
+  "vastuChakra.floorplan": {
+    "label": "फ्लोर प्लान + डिजिटल कंपास (16/32/45 ग्रिड)",
+    "parent": "vastuChakra",
+    "default": "free"
+  },
+  "vastuChakra.sqft": {
+    "label": "माप / Sq. Feet क्षेत्रफल व 16-ज़ोन बार चार्ट",
+    "parent": "vastuChakra",
+    "default": "free"
+  },
+  "vastuChakra.manual": {
+    "label": "मैन्युअल वास्तु चयन (स्कोर व उपाय)",
+    "parent": "vastuChakra",
+    "default": "free"
+  }
+}
