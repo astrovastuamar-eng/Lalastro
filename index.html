@@ -12572,6 +12572,10 @@ body>section .makanTradDir{
   if (window.__laHeaderAuthInit) return;
   window.__laHeaderAuthInit = true;
 
+  // 👇 यहाँ अपनी Supabase Project URL और Anon Public Key डालें
+  const MANUAL_SUPABASE_URL = "https://bndvfifpdvrvtjrhlhsg.supabase.co";
+  const MANUAL_SUPABASE_ANON_KEY = "sb_publishable_1EMVNpPLHl6RECfwKTzzLA_yj5RDsFl";
+
   let authMode = "login";
   let currentUser = null;
   let cachedClient = null;
@@ -12590,18 +12594,24 @@ body>section .makanTradDir{
       cachedClient = direct;
       return cachedClient;
     }
-    const url =
+    const envUrl =
       window.SUPABASE_URL ||
       window.LAL_SUPABASE_URL ||
       window.LAL_CONFIG?.supabaseUrl ||
       window.LAL_CONFIG?.SUPABASE_URL ||
       window.APP_CONFIG?.SUPABASE_URL;
-    const key =
+    const envKey =
       window.SUPABASE_ANON_KEY ||
       window.LAL_SUPABASE_ANON_KEY ||
       window.LAL_CONFIG?.supabaseAnonKey ||
       window.LAL_CONFIG?.SUPABASE_ANON_KEY ||
       window.APP_CONFIG?.SUPABASE_ANON_KEY;
+    const manualUrlValid =
+      MANUAL_SUPABASE_URL && !MANUAL_SUPABASE_URL.includes("YOUR_PROJECT_ID");
+    const manualKeyValid =
+      MANUAL_SUPABASE_ANON_KEY && !MANUAL_SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY");
+    const url = envUrl || (manualUrlValid ? MANUAL_SUPABASE_URL.trim() : "");
+    const key = envKey || (manualKeyValid ? MANUAL_SUPABASE_ANON_KEY.trim() : "");
     if (url && key && window.supabase && typeof window.supabase.createClient === "function") {
       cachedClient = window.supabase.createClient(url, key);
       return cachedClient;
