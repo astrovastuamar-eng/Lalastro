@@ -12884,3 +12884,304 @@ body>section .makanTradDir{
 })();
 </script>
 <!-- Lal Astro Header Login & Sign Up End -->
+<!-- Lal Astro 3-View Role-Based Home Layout Start -->
+<style id="la-role-layout-style">
+  #la-role-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 10px 0 14px;
+    padding: 6px;
+    background: #f5efe1;
+    border: 1px solid #d6bf9c;
+    border-radius: 14px;
+  }
+  #la-role-tabs .la-role-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 10px 6px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: #243b48;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+  #la-role-tabs .la-role-tab strong {
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  #la-role-tabs .la-role-tab small {
+    font-size: 10.5px;
+    opacity: 0.8;
+    line-height: 1.2;
+  }
+  #la-role-tabs .la-role-tab.is-active {
+    background: #651d26;
+    color: #fffdf8;
+    box-shadow: 0 3px 10px rgba(101, 29, 38, 0.25);
+  }
+  #la-role-tabs .la-role-tab.is-active small {
+    color: #f8d584;
+    opacity: 1;
+  }
+  #la-role-panel-banner {
+    background: linear-gradient(120deg, #1c3443, #284b60);
+    color: #fffdf8;
+    border: 1px solid #b99e65;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  #la-role-panel-banner h2 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    color: #f8d584;
+  }
+  #la-role-panel-banner p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #e4eef3;
+    line-height: 1.4;
+  }
+  #la-role-panel-banner .la-role-cta {
+    background: #f4d79d;
+    color: #1c3443;
+    border: none;
+    border-radius: 9px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    width: auto !important;
+    margin: 0 !important;
+  }
+  #la-role-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 8px 0 14px;
+  }
+  #la-role-grid .la-role-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 108px;
+    padding: 12px 8px;
+    border: 1px solid #e3d7c0;
+    border-radius: 13px;
+    background: linear-gradient(155deg, #fff, #faf7ef);
+    color: #233946;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 2px 7px rgba(33, 55, 69, 0.05);
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+  #la-role-grid .la-role-card:hover {
+    transform: translateY(-2px);
+    border-color: #bd9b59;
+    box-shadow: 0 6px 14px rgba(33, 55, 69, 0.11);
+  }
+  #la-role-grid .la-role-card .la-role-ico {
+    font-size: 24px;
+    line-height: 1;
+  }
+  #la-role-grid .la-role-card strong {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #1c3443;
+    line-height: 1.3;
+  }
+  #la-role-grid .la-role-card small {
+    font-size: 11px;
+    color: #5b6d77;
+    line-height: 1.25;
+  }
+  #lal682Home.la-role-managed > .la682hero,
+  #lal682Home.la-role-managed > .la682sectionTitle,
+  #lal682Home.la-role-managed > .la682grid {
+    display: none !important;
+  }
+  @media (max-width: 720px) {
+    #la-role-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    #la-role-tabs .la-role-tab strong {
+      font-size: 11.5px;
+    }
+    #la-role-tabs .la-role-tab small {
+      font-size: 9.5px;
+    }
+  }
+</style>
+<script>
+(function () {
+  if (window.__laRoleLayoutInit) return;
+  window.__laRoleLayoutInit = true;
+
+  const TAB_KEY = "la_active_home_tab";
+  const VIEWS = {
+    free: {
+      tabTitle: "📅 पंचांग व गोचर",
+      tabSub: "Free Daily View",
+      bannerTitle: "आज का पंचांग व ग्रह गोचर",
+      bannerDesc: "दैनिक पंचांग, आगामी ग्रह परिवर्तन, चंद्र गोचर और शुभ मुहूर्त—सरल और निःशुल्क।",
+      ctaLabel: "आज का पंचांग खोलें →",
+      ctaKey: "panchang",
+      cards: [
+        { k: "panchang", icon: "📅", title: "दैनिक पंचांग", sub: "तिथि, नक्षत्र, योग, राहुकाल" },
+        { k: "grahGochar", icon: "🪐", title: "ग्रह गोचर (आगामी)", sub: "राशि व नक्षत्र परिवर्तन समय" },
+        { k: "transit", icon: "🌙", title: "वर्तमान गोचर स्थिति", sub: "लाइव ग्रह व चंद्र गोचर" },
+        { k: "muh", icon: "⏰", title: "मुहूर्त व होरा", sub: "आज के शुभ समय व चौघड़िया" }
+      ]
+    },
+    seeker: {
+      tabTitle: "🔮 प्रेडिक्शन व सलाह",
+      tabSub: "Consultation & Reports",
+      bannerTitle: "पर्सनल प्रेडिक्शन व मार्गदर्शन",
+      bannerDesc: "प्रश्न कुंडली, विवाह गुण मिलान, व्यक्तिगत रिपोर्ट और उपाय के लिए यहाँ से शुरुआत करें।",
+      ctaLabel: "प्रश्न कुंडली खोलें →",
+      ctaKey: "prashna",
+      cards: [
+        { k: "prashna", icon: "🔮", title: "प्रश्न कुंडली", sub: "तुरंत प्रश्न विचार व उत्तर" },
+        { k: "match", icon: "💞", title: "कुंडली मिलान", sub: "विवाह व गुण मिलान अनुरोध" },
+        { k: "report", icon: "📄", title: "प्रेडिक्शन रिपोर्ट", sub: "विस्तृत PDF रिपोर्ट अनुरोध" },
+        { k: "hub", icon: "🧭", title: "गाइडेंस व उपाय", sub: "सलाह, उपाय और दैनिक नोट्स" }
+      ]
+    },
+    astrologer: {
+      tabTitle: "🧭 एस्ट्रोलॉजर पैनल",
+      tabSub: "Pro & Admin Tools",
+      bannerTitle: "प्रोफेशनल एस्ट्रोलॉजर वर्कस्पेस",
+      bannerDesc: "वैदिक कुंडली (D1–D60), दशाएँ, लाल किताब, भृगु चक्र पद्धति, सर्वतोभद्र व वास्तु।",
+      ctaLabel: "स्मार्ट डैशबोर्ड खोलें →",
+      ctaKey: "smart79",
+      cards: [
+        { k: "birth", icon: "📜", title: "वैदिक जन्म कुंडली", sub: "D1–D60, कारक व पंचांग" },
+        { k: "red", icon: "📕", title: "लाल किताब कुंडली", sub: "वर्षफल, माह, दिन व उपाय" },
+        { k: "sbc", icon: "💠", title: "सर्वतोभद्र चक्र", sub: "वेध, लत्ता व उन्नत विश्लेषण" },
+        { k: "cycle", icon: "☸️", title: "भृगु चक्र पद्धति", sub: "चक्र व डीप एनालिसिस" },
+        { k: "vim", icon: "⏳", title: "दशाएँ (विम्शोत्तरी)", sub: "महादशा, अंतरदशा, प्रत्यंतर" },
+        { k: "kp", icon: "📐", title: "केपी ज्योतिष", sub: "कृष्णमूर्ति पद्धति व सब-लॉर्ड" },
+        { k: "vastuChakra", icon: "🏠", title: "वास्तु चक्र", sub: "दिशा, फ्लोर प्लान व ऊर्जा" },
+        { k: "smart79", icon: "⚡", title: "स्मार्ट डैशबोर्ड", sub: "सभी प्रमुख संकेत एक साथ" }
+      ]
+    }
+  };
+
+  function getActiveTab() {
+    try {
+      const saved = sessionStorage.getItem(TAB_KEY);
+      if (saved && VIEWS[saved]) return saved;
+    } catch (_) {}
+    return "free";
+  }
+
+  function setActiveTab(tab) {
+    if (!VIEWS[tab]) return;
+    try { sessionStorage.setItem(TAB_KEY, tab); } catch (_) {}
+    renderRoleView(document.getElementById("lal682Home"));
+  }
+
+  function triggerHomeTool(root, key) {
+    if (!key || !root) return;
+    const nativeBtn = root.querySelector('.la682grid button[data-k="' + key + '"], .la682hero button[data-k="' + key + '"], footer button[data-k="' + key + '"]');
+    if (nativeBtn) {
+      nativeBtn.click();
+      return;
+    }
+    const proxy = document.createElement("button");
+    proxy.type = "button";
+    proxy.setAttribute("data-k", key);
+    proxy.style.display = "none";
+    root.appendChild(proxy);
+    proxy.click();
+    proxy.remove();
+  }
+
+  function renderRoleView(root) {
+    if (!root) return;
+    const head = root.querySelector(".la684homeHead");
+    if (!head) return;
+
+    root.classList.add("la-role-managed");
+    const active = getActiveTab();
+    const view = VIEWS[active];
+
+    let wrap = root.querySelector("#la-role-view-wrap");
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.id = "la-role-view-wrap";
+      head.insertAdjacentElement("afterend", wrap);
+    }
+
+    const tabsHtml = Object.keys(VIEWS).map(function (k) {
+      const v = VIEWS[k];
+      return '<button type="button" class="la-role-tab' + (k === active ? ' is-active' : '') + '" data-role-tab="' + k + '"><strong>' + v.tabTitle + '</strong><small>' + v.tabSub + '</small></button>';
+    }).join("");
+
+    const cardsHtml = view.cards.map(function (c) {
+      return '<button type="button" class="la-role-card" data-role-tool="' + c.k + '"><span class="la-role-ico" aria-hidden="true">' + c.icon + '</span><strong>' + c.title + '</strong><small>' + c.sub + '</small></button>';
+    }).join("");
+
+    wrap.innerHTML =
+      '<div id="la-role-tabs" role="tablist" aria-label="User View Selector">' + tabsHtml + '</div>' +
+      '<div id="la-role-panel-banner"><div><h2>' + view.bannerTitle + '</h2><p>' + view.bannerDesc + '</p></div><button type="button" class="la-role-cta" data-role-tool="' + view.ctaKey + '">' + view.ctaLabel + '</button></div>' +
+      '<div id="la-role-grid">' + cardsHtml + '</div>';
+
+    wrap.querySelectorAll("[data-role-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        setActiveTab(btn.getAttribute("data-role-tab"));
+      });
+    });
+
+    wrap.querySelectorAll("[data-role-tool]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        triggerHomeTool(root, btn.getAttribute("data-role-tool"));
+      });
+    });
+  }
+
+  function initRoleLayout() {
+    const root = document.getElementById("lal682Home");
+    if (!root) return;
+    renderRoleView(root);
+    if (!root.__laRoleObserver) {
+      const obs = new MutationObserver(function () {
+        if (!root.querySelector("#la-role-view-wrap") && root.querySelector(".la684homeHead")) {
+          renderRoleView(root);
+        }
+      });
+      obs.observe(root, { childList: true });
+      root.__laRoleObserver = obs;
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(initRoleLayout, 50); });
+  } else {
+    setTimeout(initRoleLayout, 50);
+  }
+  setInterval(initRoleLayout, 800);
+})();
+</script>
+<!-- Lal Astro 3-View Role-Based Home Layout End -->
