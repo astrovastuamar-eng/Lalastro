@@ -12566,3 +12566,311 @@ body>section .makanTradDir{
  .vc769BarRow{grid-template-columns:38px minmax(0,1fr) 84px;gap:5px}
 }
 </style>
+<!-- Lal Astro Header Login & Sign Up Start (Supabase Auth) -->
+<script>
+(function () {
+  if (window.__laHeaderAuthInit) return;
+  window.__laHeaderAuthInit = true;
+
+  let authMode = "login";
+  let currentUser = null;
+  let cachedClient = null;
+
+  function getSupabaseClient() {
+    if (cachedClient) return cachedClient;
+    const direct =
+      window.supabaseClient ||
+      window.sb ||
+      window.laSupabase ||
+      window._supabase ||
+      window.LAL_CLOUD?.supabase ||
+      window.LAL_CLOUD?.client ||
+      (window.supabase && typeof window.supabase.auth === "object" ? window.supabase : null);
+    if (direct && direct.auth) {
+      cachedClient = direct;
+      return cachedClient;
+    }
+    const url =
+      window.SUPABASE_URL ||
+      window.LAL_SUPABASE_URL ||
+      window.LAL_CONFIG?.supabaseUrl ||
+      window.LAL_CONFIG?.SUPABASE_URL ||
+      window.APP_CONFIG?.SUPABASE_URL;
+    const key =
+      window.SUPABASE_ANON_KEY ||
+      window.LAL_SUPABASE_ANON_KEY ||
+      window.LAL_CONFIG?.supabaseAnonKey ||
+      window.LAL_CONFIG?.SUPABASE_ANON_KEY ||
+      window.APP_CONFIG?.SUPABASE_ANON_KEY;
+    if (url && key && window.supabase && typeof window.supabase.createClient === "function") {
+      cachedClient = window.supabase.createClient(url, key);
+      return cachedClient;
+    }
+    return null;
+  }
+
+  function ensureModal() {
+    if (document.getElementById("la-auth-modal")) return;
+    const wrap = document.createElement("div");
+    wrap.id = "la-auth-modal";
+    wrap.style.cssText =
+      "display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);justify-content:center;align-items:center;z-index:2147483647;font-family:sans-serif;";
+    wrap.addEventListener("click", function (e) {
+      if (e.target === wrap) window.laCloseAuthModal();
+    });
+
+    wrap.innerHTML = `
+      <div style="background:#fffdf8;border:1.5px solid #d6bf9c;padding:22px;border-radius:12px;width:320px;max-width:90%;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.3);position:relative;color:#241c16;">
+        <button type="button" onclick="laCloseAuthModal()" style="position:absolute;top:8px;right:12px;background:none;border:none;font-size:22px;cursor:pointer;color:#651d26;line-height:1;">&times;</button>
+        <h3 id="la-modal-title" style="margin:0 0 14px 0;font-size:19px;color:#651d26;">Login</h3>
+        <input type="text" id="la-auth-name" placeholder="Full Name" style="display:none;width:100%;padding:9px 10px;margin-bottom:10px;border:1px solid #d6bf9c;border-radius:6px;box-sizing:border-box;font-size:14px;">
+        <input type="email" id="la-auth-email" placeholder="Email" style="width:100%;padding:9px 10px;margin-bottom:10px;border:1px solid #d6bf9c;border-radius:6px;box-sizing:border-box;font-size:14px;">
+        <input type="password" id="la-auth-pass" placeholder="Password (min 6 chars)" onkeydown="if(event.key==='Enter') laSubmitAuth()" style="width:100%;padding:9px 10px;margin-bottom:14px;border:1px solid #d6bf9c;border-radius:6px;box-sizing:border-box;font-size:14px;">
+        <button type="button" id="la-submit-btn" onclick="laSubmitAuth()" style="width:100%;padding:10px;background:#651d26;color:#fffdf8;border:none;border-radius:6px;font-size:14px;font-weight:700;cursor:pointer;">Login</button>
+        <p id="la-auth-msg" style="font-size:12px;margin:10px 0 0 0;display:none;line-height:1.4;"></p>
+        <p style="font-size:12px;margin:12px 0 0 0;color:#555;">
+          <span id="la-switch-text">Account nahi hai?</span>
+          <a href="javascript:void(0)" id="la-switch-link" onclick="laToggleAuthMode()" style="color:#651d26;font-weight:700;text-decoration:underline;margin-left:4px;">Sign Up</a>
+        </p>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+  }
+
+  function findMenuButton() {
+    const els = Array.from(document.querySelectorAll("button, a, [role='button'], div"));
+    for (const el of els) {
+      if (el.id === "la-auth-bar" || el.closest("#la-auth-bar")) continue;
+      if (el.children.length > 3) continue;
+      const txt = (el.textContent || "").trim();
+      if (!/menu/i.test(txt) || txt.length > 15) continue;
+      const r = el.getBoundingClientRect();
+      if (r.width >= 40 && r.height >= 20 && r.top >= 0 && r.top < 160 && r.right > window.innerWidth * 0.5) {
+        return el;
+      }
+    }
+    return null;
+  }
+
+  function showMsg(text, isError) {
+    const msg = document.getElementById("la-auth-msg");
+    if (!msg) return;
+    msg.style.color = isError ? "#dc2626" : "#15803d";
+    msg.innerText = text;
+    msg.style.display = "block";
+  }
+
+  function updateAuthBar() {
+    const bar = document.getElementById("la-auth-bar");
+    if (!bar) return;
+    bar.innerHTML = "";
+
+    if (currentUser) {
+      const displayName =
+        currentUser.user_metadata?.full_name ||
+        currentUser.email ||
+        "User";
+      const span = document.createElement("span");
+      span.textContent = displayName;
+      span.title = currentUser.email || displayName;
+      span.style.cssText =
+        "font-size:12px;font-weight:700;color:#651d26;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = "Logout";
+      btn.onclick = window.laLogout;
+      btn.style.cssText =
+        "background:#fffdf8;color:#651d26;border:1px solid #651d26;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2;white-space:nowrap;";
+
+      bar.append(span, btn);
+    } else {
+      const loginBtn = document.createElement("button");
+      loginBtn.type = "button";
+      loginBtn.textContent = "Login";
+      loginBtn.onclick = function () { window.laOpenAuthModal("login"); };
+      loginBtn.style.cssText =
+        "background:#fffdf8;color:#651d26;border:1px solid #d6bf9c;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;line-height:1.2;white-space:nowrap;";
+
+      const signupBtn = document.createElement("button");
+      signupBtn.type = "button";
+      signupBtn.textContent = "Sign Up";
+      signupBtn.onclick = function () { window.laOpenAuthModal("signup"); };
+      signupBtn.style.cssText =
+        "background:#651d26;color:#fffdf8;border:1px solid #651d26;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;line-height:1.2;white-space:nowrap;";
+
+      bar.append(loginBtn, signupBtn);
+    }
+  }
+
+  function mountButtons() {
+    ensureModal();
+    const existing = document.getElementById("la-auth-bar");
+    if (existing && existing.getBoundingClientRect().width > 0) return;
+    if (existing) existing.remove();
+
+    const menuBtn = findMenuButton();
+    if (!menuBtn || !menuBtn.parentElement) return;
+
+    const bar = document.createElement("div");
+    bar.id = "la-auth-bar";
+    bar.style.cssText =
+      "display:inline-flex;align-items:center;gap:6px;flex-shrink:0;font-family:sans-serif;vertical-align:middle;";
+
+    const parent = menuBtn.parentElement;
+    const pStyle = getComputedStyle(parent);
+    const mStyle = getComputedStyle(menuBtn);
+
+    if (mStyle.position === "fixed" || mStyle.position === "absolute") {
+      const r = menuBtn.getBoundingClientRect();
+      bar.style.position = mStyle.position;
+      bar.style.top = (mStyle.position === "fixed" ? r.top : menuBtn.offsetTop) + "px";
+      bar.style.right = (window.innerWidth - r.left + 8) + "px";
+      bar.style.zIndex = mStyle.zIndex !== "auto" ? mStyle.zIndex : "9999";
+      parent.appendChild(bar);
+    } else if (pStyle.display.includes("grid")) {
+      if (pStyle.position === "static") parent.style.position = "relative";
+      const pr = parent.getBoundingClientRect();
+      const mr = menuBtn.getBoundingClientRect();
+      bar.style.position = "absolute";
+      bar.style.top = (mr.top - pr.top + (mr.height - 32) / 2) + "px";
+      bar.style.right = (pr.right - mr.left + 8) + "px";
+      parent.appendChild(bar);
+    } else if (pStyle.display.includes("flex")) {
+      if (parent.offsetWidth > window.innerWidth * 0.5) bar.style.marginLeft = "auto";
+      bar.style.marginRight = "8px";
+      parent.insertBefore(bar, menuBtn);
+    } else {
+      bar.style.marginRight = "8px";
+      parent.insertBefore(bar, menuBtn);
+    }
+
+    updateAuthBar();
+  }
+
+  window.laOpenAuthModal = function (mode) {
+    ensureModal();
+    authMode = mode || "login";
+    const isSignup = authMode === "signup";
+    document.getElementById("la-modal-title").innerText = isSignup ? "Sign Up" : "Login";
+    document.getElementById("la-submit-btn").innerText = isSignup ? "Create Account" : "Login";
+    document.getElementById("la-auth-name").style.display = isSignup ? "block" : "none";
+    document.getElementById("la-switch-text").innerText = isSignup ? "Pehle se account hai?" : "Account nahi hai?";
+    document.getElementById("la-switch-link").innerText = isSignup ? "Login" : "Sign Up";
+    document.getElementById("la-auth-msg").style.display = "none";
+    document.getElementById("la-auth-modal").style.display = "flex";
+  };
+
+  window.laCloseAuthModal = function () {
+    const m = document.getElementById("la-auth-modal");
+    if (m) m.style.display = "none";
+  };
+
+  window.laToggleAuthMode = function () {
+    window.laOpenAuthModal(authMode === "login" ? "signup" : "login");
+  };
+
+  window.laSubmitAuth = async function () {
+    const name = document.getElementById("la-auth-name").value.trim();
+    const email = document.getElementById("la-auth-email").value.trim();
+    const pass = document.getElementById("la-auth-pass").value;
+    const btn = document.getElementById("la-submit-btn");
+
+    if (!email || !pass || (authMode === "signup" && !name)) {
+      showMsg("Saari fields bharein!", true);
+      return;
+    }
+    if (authMode === "signup" && pass.length < 6) {
+      showMsg("Password kam se kam 6 characters ka hona chahiye.", true);
+      return;
+    }
+
+    const sb = getSupabaseClient();
+    if (!sb) {
+      showMsg("Supabase client nahi mila. Kripya config.js / supabase-bridge.js check karein.", true);
+      return;
+    }
+
+    const prevText = btn.innerText;
+    btn.disabled = true;
+    btn.innerText = "Please wait...";
+
+    try {
+      if (authMode === "signup") {
+        const { data, error } = await sb.auth.signUp({
+          email,
+          password: pass,
+          options: { data: { full_name: name } }
+        });
+        if (error) {
+          showMsg(error.message || "Sign Up failed!", true);
+          return;
+        }
+        if (data?.session?.user) {
+          currentUser = data.session.user;
+          window.laCloseAuthModal();
+          updateAuthBar();
+          window.dispatchEvent(new CustomEvent("la-auth-changed", { detail: { user: currentUser } }));
+        } else {
+          showMsg("Account ban gaya! Kripya apna email verify karein, phir Login karein.", false);
+        }
+      } else {
+        const { data, error } = await sb.auth.signInWithPassword({
+          email,
+          password: pass
+        });
+        if (error) {
+          showMsg(error.message || "Galat Email ya Password!", true);
+          return;
+        }
+        currentUser = data?.user || data?.session?.user || null;
+        window.laCloseAuthModal();
+        updateAuthBar();
+        window.dispatchEvent(new CustomEvent("la-auth-changed", { detail: { user: currentUser } }));
+      }
+    } catch (err) {
+      showMsg(err?.message || "Network error. Dobara koshish karein.", true);
+    } finally {
+      btn.disabled = false;
+      btn.innerText = prevText;
+    }
+  };
+
+  window.laLogout = async function () {
+    const sb = getSupabaseClient();
+    if (sb) {
+      try { await sb.auth.signOut(); } catch (_) {}
+    }
+    currentUser = null;
+    updateAuthBar();
+    window.dispatchEvent(new CustomEvent("la-auth-changed", { detail: { user: null } }));
+  };
+
+  async function initSupabaseSession() {
+    const sb = getSupabaseClient();
+    if (!sb) return;
+    try {
+      const { data } = await sb.auth.getSession();
+      currentUser = data?.session?.user || null;
+      updateAuthBar();
+      sb.auth.onAuthStateChange(function (_event, session) {
+        currentUser = session?.user || null;
+        updateAuthBar();
+      });
+    } catch (_) {}
+  }
+
+  function start() {
+    mountButtons();
+    setInterval(mountButtons, 700);
+    initSupabaseSession();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
+  }
+})();
+</script>
+<!-- Lal Astro Header Login & Sign Up End -->
