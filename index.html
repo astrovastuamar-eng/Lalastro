@@ -1122,8 +1122,8 @@ function offer(lockedKey){
  d.className='la759OfferModal';
  const resolvedKey=lockedKey?(aliases[lockedKey]||lockedKey):'';
  const featLabel=resolvedKey?(registry[resolvedKey]?.label||resolvedKey):'';
- const titleTxt='LalAstro Premium Access';
- const descTxt='यह प्रीमियम सुविधा अनलॉक करने के लिए अपना मोबाइल नंबर और ईमेल आईडी भरें।';
+ const titleTxt=(c.offerTitle||'').trim()||'LalAstro Premium Access';
+ const descTxt=(c.offerDesc||'').trim()||'यह प्रीमियम सुविधा अनलॉक करने के लिए अपना मोबाइल नंबर और ईमेल आईडी भरें।';
  const closeX=document.createElement('button');
  closeX.type='button';closeX.className='la759OfferX';closeX.setAttribute('aria-label','Close');closeX.textContent='×';closeX.onclick=()=>d.close();
  const crest=document.createElement('div');
@@ -1186,7 +1186,7 @@ function offer(lockedKey){
    const {error}=await sb.from('requests').insert(payload);
    if(error)throw error;
    statusEl.className='la759LeadStatus ok';
-   statusEl.textContent='✅ आपकी रिक्वेस्ट सफलतापूर्वक भेज दी गई है (In Process)! आपको 24 से 48 घंटे में कंपनी की तरफ से कॉल आएगा और आपका प्रीमियम एक्सेस एक्टिवेट कर दिया जाएगा।';
+   statusEl.textContent=(c.offerSuccessMsg||'').trim()||'✅ आपकी रिक्वेस्ट सफलतापूर्वक भेज दी गई है (In Process)! आपको 24 से 48 घंटे में कंपनी की तरफ से कॉल आएगा और आपका प्रीमियम एक्सेस एक्टिवेट कर दिया जाएगा।';
    statusEl.hidden=false;
    submitBtn.textContent='✅ रिक्वेस्ट भेज दी गई है';
   }catch(err){
@@ -12972,7 +12972,9 @@ body>section .makanTradDir{
             } else if (row.key === "subscription_config" && row.value && typeof row.value === "object") {
               if (row.value.payment_link) cloud.paymentUrl = String(row.value.payment_link);
               if (row.value.plan_price) cloud.monthlyPrice = String(row.value.plan_price);
-              if (row.value.offer_text) cloud.offerDesc = String(row.value.offer_text);
+              if (row.value.popup_title) cloud.offerTitle = String(row.value.popup_title);
+              if (row.value.popup_desc) cloud.offerDesc = String(row.value.popup_desc);
+              if (row.value.popup_success_msg) cloud.offerSuccessMsg = String(row.value.popup_success_msg);
             }
           });
         }

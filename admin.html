@@ -94,7 +94,16 @@
         </div>
         <label>Offer Banner Text</label>
         <input type="text" id="payOffer" placeholder="Special Offer: Unlock all Astro + Vastu tools" />
-        <button class="btn btn-green" onclick="savePaymentSettings()">Save Payment Settings</button>
+        <div style="margin-top:14px; padding-top:14px; border-top:1px solid var(--border);">
+          <h4 style="margin:0 0 10px;">Premium Unlock Popup Message Templates</h4>
+          <label>Popup Heading</label>
+          <input type="text" id="popupTitle" placeholder="LalAstro Premium Access" />
+          <label>Popup Intro Message</label>
+          <input type="text" id="popupDesc" placeholder="यह प्रीमियम सुविधा अनलॉक करने के लिए अपना मोबाइल नंबर और ईमेल आईडी भरें।" />
+          <label>Form Submit Confirmation Message (24–48h Callback)</label>
+          <textarea id="popupSuccessMsg" rows="2" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;font:inherit;margin-bottom:10px;" placeholder="✅ आपकी रिक्वेस्ट सफलतापूर्वक भेज दी गई है (In Process)! आपको 24 से 48 घंटे में कंपनी की तरफ से कॉल आएगा और आपका प्रीमियम एक्सेस एक्टिवेट कर दिया जाएगा।"></textarea>
+        </div>
+        <button class="btn btn-green" onclick="savePaymentSettings()">Save Settings</button>
         <h4 style="margin-top:24px;">Manual Payment Proofs</h4>
         <div class="table-wrap"><table><thead><tr><th>Email</th><th>Amount</th><th>Days</th><th>UTR / Ref</th><th>Status</th><th>Action</th></tr></thead><tbody id="paymentsBody"></tbody></table></div>
       </div>
@@ -211,13 +220,26 @@
       document.getElementById("payCoupon").value = s.trial_coupon || "";
       document.getElementById("payWhatsapp").value = s.whatsapp_number || "";
       document.getElementById("payOffer").value = s.offer_text || "";
+      document.getElementById("popupTitle").value = s.popup_title || "LalAstro Premium Access";
+      document.getElementById("popupDesc").value = s.popup_desc || "यह प्रीमियम सुविधा अनलॉक करने के लिए अपना मोबाइल नंबर और ईमेल आईडी भरें।";
+      document.getElementById("popupSuccessMsg").value = s.popup_success_msg || "✅ आपकी रिक्वेस्ट सफलतापूर्वक भेज दी गई है (In Process)! आपको 24 से 48 घंटे में कंपनी की तरफ से कॉल आएगा और आपका प्रीमियम एक्सेस एक्टिवेट कर दिया जाएगा।";
       const { data: pays } = await sb.from("payments").select("*").order("created_at", { ascending: false });
       document.getElementById("paymentsBody").innerHTML = (pays || []).map(p => `<tr><td>${p.email}</td><td>INR ${p.amount}</td><td>${p.plan_days} days</td><td><code>${p.utr_reference||"-"}</code></td><td>${p.status}</td><td>${p.status==="pending"?`<button class="btn btn-green btn-sm" onclick="approvePayment(${p.id},'${p.user_id}',${p.plan_days})">Approve + Premium</button>`:"-"}</td></tr>`).join("");
     }
     async function savePaymentSettings() {
-      const value = { payment_link: document.getElementById("payLink").value.trim(), plan_price: document.getElementById("payPrice").value.trim(), plan_days: Number(document.getElementById("payDays").value)||30, trial_coupon: document.getElementById("payCoupon").value.trim(), whatsapp_number: document.getElementById("payWhatsapp").value.trim(), offer_text: document.getElementById("payOffer").value.trim() };
+      const value = {
+        payment_link: document.getElementById("payLink").value.trim(),
+        plan_price: document.getElementById("payPrice").value.trim(),
+        plan_days: Number(document.getElementById("payDays").value)||30,
+        trial_coupon: document.getElementById("payCoupon").value.trim(),
+        whatsapp_number: document.getElementById("payWhatsapp").value.trim(),
+        offer_text: document.getElementById("payOffer").value.trim(),
+        popup_title: document.getElementById("popupTitle").value.trim(),
+        popup_desc: document.getElementById("popupDesc").value.trim(),
+        popup_success_msg: document.getElementById("popupSuccessMsg").value.trim()
+      };
       const { error } = await sb.from("app_settings").upsert({ key: "subscription_config", value, updated_at: new Date().toISOString() });
-      if (error) return showMsg(error.message, true); showMsg("Payment settings save ho gayi!");
+      if (error) return showMsg(error.message, true); showMsg("Settings aur popup templates save ho gaye!");
     }
     async function approvePayment(paymentId, userId, days) {
       await sb.from("payments").update({ status: "approved" }).eq("id", paymentId);
