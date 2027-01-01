@@ -15527,7 +15527,7 @@ body>section .makanTradDir{
       const anonKey = window.SUPABASE_ANON_KEY || window.LAL_SUPABASE_CONFIG?.anonKey || "";
       if (!baseUrl || !anonKey) throw new Error("Supabase config missing");
 
-      const res = await fetch(`${baseUrl}/functions/v1/astro-ai`, {
+      let res = await fetch(`${baseUrl}/functions/v1/dynamic-action`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -15536,6 +15536,17 @@ body>section .makanTradDir{
         },
         body: JSON.stringify({ chartData, question, lang, cacheKey })
       });
+      if (res.status === 404) {
+        res = await fetch(`${baseUrl}/functions/v1/astro-ai`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "apikey": anonKey,
+            "Authorization": `Bearer ${anonKey}`
+          },
+          body: JSON.stringify({ chartData, question, lang, cacheKey })
+        });
+      }
       const json = await res.json();
       if (!res.ok || !json?.answer) throw new Error(json?.error || `HTTP ${res.status}`);
 
@@ -15548,13 +15559,13 @@ body>section .makanTradDir{
       const body = document.createElement("div");
       body.textContent = json.answer;
       out.append(meta, body);
-    } catch (_) {
+    } catch (err) {
       out.textContent = "";
       const meta = document.createElement("div");
       meta.className = "la-ai-meta";
       meta.textContent = lang === "en" ? "✨ Quick Chart Summary" : "✨ संक्षिप्त कुंडली सारांश";
       const body = document.createElement("div");
-      body.textContent = buildFallback(chartData, lang);
+      body.textContent = buildFallback(chartData, lang) + (err?.message ? `\n\n(${err.message})` : "");
       out.append(meta, body);
     } finally {
       btn.disabled = false;
@@ -15568,12 +15579,15 @@ body>section .makanTradDir{
     const lang = detectLang();
     box.innerHTML = `
       <div class="la-ai-top">
-        <button type="button" class="la-ai-btn"><span>✨</span><span>${lang === "en" ? "Get AI Insights" : "Get AI Insights"}</span></button>
+        <button type="button" class="la-ai-btn"><span>✨</span><span>Get AI Insights</span></button>
         <input type="text" class="la-ai-q" placeholder="${lang === "en" ? "Ask a question (optional)..." : "कोई सवाल पूछें (वैकल्पिक)..."}">
       </div>
       <div class="la-ai-out" hidden></div>
     `;
     box.querySelector(".la-ai-btn").onclick = () => runAiInsights(box, host);
+    box.querySelector(".la-ai-q").addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); runAiInsights(box, host); }
+    });
     return box;
   }
 
