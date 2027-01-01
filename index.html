@@ -15717,26 +15717,44 @@ body>section .makanTradDir{
     }
   }
 
+  const HOUSE_XY = [[150,65],[75,18],[27,65],[75,135],[27,215],[75,252],[150,210],[225,252],[273,215],[225,135],[273,65],[225,18]];
+
   function bindSvgHouseClicks() {
     if (window.__laAiSvgClickBound) return;
     window.__laAiSvgClickBound = true;
     const style = document.createElement("style");
-    style.textContent = "#vg651Host svg > g, #exOut svg > g, #jvaOut svg > g, #cycleChart svg > g, .la741PairHost svg > g { cursor: pointer; }";
+    style.textContent = "#vg651Host svg, #exOut svg, #jvaOut svg, #cycleChart svg, .la741PairHost svg { cursor: pointer; }";
     document.head.appendChild(style);
 
     document.addEventListener("click", function (e) {
-      const g = e.target.closest("#vg651Host svg > g, #exOut svg > g, #jvaOut svg > g, #cycleChart svg > g, .la741PairHost svg > g");
-      if (!g) return;
-      const svg = g.closest("svg");
+      const svg = e.target.closest("#vg651Host svg, #exOut svg, #jvaOut svg, #cycleChart svg, .la741PairHost svg");
       if (!svg) return;
-      const groups = [...svg.querySelectorAll(":scope > g")].slice(0, 12);
-      const idx = groups.indexOf(g);
-      if (idx < 0) return;
       const ws = svg.closest(".vg649Workspace, .kp647Workspace, .ds656Workspace, #sc642Layout, .la741PairHost, section");
       const box = ws?.querySelector(".la-ai-box");
       if (!box) return;
-      runAiInsights(box, box.parentElement, idx + 1);
-    });
+
+      let houseNum = null;
+      const dh = e.target.closest("[data-house]")?.dataset?.house;
+      if (dh && Number(dh) >= 1 && Number(dh) <= 12) {
+        houseNum = Number(dh);
+      } else {
+        const rect = svg.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const vb = svg.viewBox?.baseVal;
+        const vw = vb && vb.width ? vb.width : 300;
+        const vh = vb && vb.height ? vb.height : 300;
+        const vx = ((e.clientX - rect.left) / rect.width) * vw;
+        const vy = ((e.clientY - rect.top) / rect.height) * vh;
+        let bestIdx = 0, bestDist = Infinity;
+        for (let i = 0; i < HOUSE_XY.length; i++) {
+          const dx = vx - HOUSE_XY[i][0], dy = vy - HOUSE_XY[i][1];
+          const d2 = dx * dx + dy * dy;
+          if (d2 < bestDist) { bestDist = d2; bestIdx = i; }
+        }
+        houseNum = bestIdx + 1;
+      }
+      if (houseNum) runAiInsights(box, box.parentElement, houseNum);
+    }, true);
   }
 
   if (document.readyState === "loading") {
