@@ -15536,7 +15536,8 @@ body>section .makanTradDir{
         },
         body: JSON.stringify({ chartData, question, lang, cacheKey })
       });
-      if (res.status === 404) {
+      let json = await res.json().catch(() => ({}));
+      if (res.status === 404 && json?.code === "NOT_FOUND") {
         res = await fetch(`${baseUrl}/functions/v1/astro-ai`, {
           method: "POST",
           headers: {
@@ -15546,8 +15547,8 @@ body>section .makanTradDir{
           },
           body: JSON.stringify({ chartData, question, lang, cacheKey })
         });
+        json = await res.json().catch(() => ({}));
       }
-      const json = await res.json();
       if (!res.ok || !json?.answer) throw new Error(json?.error || `HTTP ${res.status}`);
 
       out.textContent = "";
