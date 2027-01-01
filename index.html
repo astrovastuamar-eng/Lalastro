@@ -1212,7 +1212,7 @@ function offer(lockedKey){
  document.body.append(d);
  d.showModal();
 }
-window.la702Allow=k=>{const v=state(k);if(v==='locked')offer(k);return v==='free'};
+window.la705Offer=offer;window.la702Allow=k=>{const v=state(k);if(v==='locked')offer(k);return v==='free'};
 function decorate(n,k){if(!n)return;n.dataset.la705Key=k;const v=state(k);n.classList.toggle('la705Hidden',v==='hidden');n.classList.toggle('la705Locked',v==='locked');if(v==='locked')n.setAttribute('aria-label',(n.textContent||'').trim()+' · Premium');}
 function block(n,k){if(!n)return;refreshEnv();const v=state(k);n.classList.toggle('la705Hidden',v==='hidden');n.classList.toggle('la705Blocked',v==='locked');let placeholder=n.nextElementSibling;if(placeholder?.dataset.la705Placeholder&&placeholder.dataset.la705Placeholder!==k){placeholder.remove();placeholder=null;}if(placeholder?.dataset.la705Placeholder!==k)placeholder=null;if(v==='locked'&&!placeholder){const lbl=registry[k]?.label||'Premium Analysis';placeholder=document.createElement('button');placeholder.type='button';placeholder.dataset.la705Placeholder=k;placeholder.className='la705Placeholder';placeholder.innerHTML='<div class="la705TeaserBlur" aria-hidden="true"><span></span><span></span><span></span></div><div class="la705TeaserInner"><span class="la705TeaserBadge">🔒 '+lbl+'</span><small class="la705TeaserSub">प्रीमियम विश्लेषण अनलॉक करने के लिए रिक्वेस्ट भेजें</small><span class="la705TeaserBtn">📩 अनलॉक रिक्वेस्ट भेजें</span></div>';placeholder.onclick=()=>offer(k);n.after(placeholder)}if(placeholder)placeholder.hidden=v!=='locked'||n.hidden||!!n.closest('[hidden]');}
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];let scheduled=false;
@@ -13383,19 +13383,56 @@ body>section .makanTradDir{
       return '<button type="button" class="la-role-card" data-role-tool="' + c.k + '"><span class="la-role-ico" aria-hidden="true">' + c.icon + '</span><strong>' + c.title + '</strong><small>' + c.sub + '</small></button>';
     }).join("");
 
-    const bd = document.getElementById("birthDate")?.value || "";
-    const bt = document.getElementById("birthTime")?.value || "";
-    const kh = document.getElementById("kundaliHeading")?.textContent?.trim() || "प्रश्‍न / जन्म कुंडली";
+    const VAAR_HI = ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"];
+    const TITHI_HI = ["प्रतिपदा", "द्वितीया", "तृतीया", "चतुर्थी", "पंचमी", "षष्ठी", "सप्तमी", "अष्टमी", "नवमी", "दशमी", "एकादशी", "द्वादशी", "त्रयोदशी", "चतुर्दशी"];
+    const NAK_HI = ["अश्विनी", "भरणी", "कृत्तिका", "रोहिणी", "मृगशिरा", "आर्द्रा", "पुनर्वसु", "पुष्य", "आश्लेषा", "मघा", "पूर्वा फाल्गुनी", "उत्तरा फाल्गुनी", "हस्त", "चित्रा", "स्वाती", "विशाखा", "अनुराधा", "ज्येष्ठा", "मूल", "पूर्वाषाढ़ा", "उत्तराषाढ़ा", "श्रवण", "धनिष्ठा", "शतभिषा", "पूर्व भाद्रपद", "उत्तर भाद्रपद", "रेवती"];
+    function getQuickPanchang() {
+      const now = Date.now();
+      const d = new Date(now);
+      const vaar = VAAR_HI[d.getDay()] || "";
+      let tithiStr = "", nakStr = "";
+      try {
+        if (typeof gcLon === "function" && typeof norm === "function") {
+          const sun = gcLon(now, 0), moon = gcLon(now, 1);
+          const ti = Math.floor(norm(moon - sun) / 12);
+          const paksha = ti < 15 ? "शुक्ल" : "कृष्ण";
+          const tName = ti === 14 ? "पूर्णिमा" : ti === 29 ? "अमावस्या" : (TITHI_HI[ti % 15] || "");
+          tithiStr = paksha + " " + tName;
+          const ni = Math.floor(norm(moon) / (40 / 3));
+          nakStr = NAK_HI[ni] || "";
+        }
+      } catch (_) {}
+      const parts = [vaar];
+      if (tithiStr) parts.push(tithiStr);
+      if (nakStr) parts.push(nakStr + " नक्षत्र");
+      return parts.join(" · ");
+    }
+    function getClockText() {
+      return new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    }
+
     const cloud = window.LAL_CLOUD || {};
-    const statusTxt = cloud.admin ? "Admin · पूर्ण एक्सेस" : cloud.premium ? "Premium · सक्रिय" : cloud.signedIn ? "Free · अपग्रेड उपलब्ध" : "Guest · लॉगिन करें";
-    const todayStr = new Date().toLocaleDateString("hi-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    const isPaid = !!(cloud.admin || cloud.premium);
+    const statusTxt = cloud.admin ? "Admin · पूर्ण एक्सेस" : cloud.premium ? "Premium · सक्रिय" : cloud.signedIn ? "Free प्लान" : "Guest · लॉगिन करें";
+    const panchText = getQuickPanchang();
+    const clockText = getClockText();
     const summaryHtml =
-      '<div id="la-quick-summary" aria-label="आज का मुख्य निष्कर्ष">' +
-      '<div class="la-qs-item"><small>सक्रिय कुंडली</small><strong>' + kh + '</strong><span>' + (bd ? bd + (bt ? ' · ' + bt : '') : 'लाइव समय सक्रिय') + '</span></div>' +
-      '<div class="la-qs-item"><small>आज का दिन</small><strong>' + todayStr + '</strong><span>तुरंत पंचांग और गोचर देखें</span></div>' +
-      '<div class="la-qs-item"><small>खाता स्थिति</small><strong>' + statusTxt + '</strong><span>' + (cloud.premium || cloud.admin ? 'सभी प्रीमियम टूल्स खुले हैं' : 'प्रीमियम अनलॉक रिक्वेस्ट उपलब्ध') + '</span></div>' +
+      '<div id="la-quick-summary" aria-label="संक्षिप्त पंचांग और खाता स्थिति">' +
+      '<button type="button" class="la-qs-item la-qs-panchang" data-role-tool="panchang">' +
+      '<div class="la-qs-top"><small>आज का संक्षिप्त पंचांग</small><span id="la-qs-clock" class="la-qs-clock">🕒 ' + clockText + '</span></div>' +
+      '<strong id="la-qs-panch-main">' + panchText + '</strong>' +
+      '<span>पूरा पंचांग देखने के लिए क्लिक करें ›</span>' +
+      '</button>' +
+      '<div class="la-qs-item la-qs-account" id="la-qs-account">' +
+      '<small>खाता स्थिति</small>' +
+      '<strong>' + statusTxt + '</strong>' +
+      (isPaid
+        ? '<span>सभी प्रीमियम टूल्स सक्रिय हैं</span>'
+        : '<div class="la-qs-acc-row"><span>प्रीमियम टूल्स अनलॉक करें</span><button type="button" id="la-qs-upgrade-btn" class="la-qs-upbtn">🚀 अपग्रेड</button></div>') +
+      '</div>' +
       '</div>';
 
+    wrap.dataset.laRoleSig = active + "|" + statusTxt;
     wrap.innerHTML =
       '<div id="la-role-tabs" role="tablist" aria-label="User View Selector">' + tabsHtml + '</div>' +
       summaryHtml +
@@ -13413,12 +13450,34 @@ body>section .makanTradDir{
         triggerHomeTool(root, btn.getAttribute("data-role-tool"));
       });
     });
+
+    const upBtn = wrap.querySelector("#la-qs-upgrade-btn");
+    if (upBtn) {
+      upBtn.addEventListener("click", function () {
+        if (window.la705Offer) window.la705Offer("");
+      });
+    }
+
+    if (!window.__laQsTicker) {
+      window.__laQsTicker = setInterval(function () {
+        const cl = document.getElementById("la-qs-clock");
+        if (cl) cl.textContent = "🕒 " + getClockText();
+        const pm = document.getElementById("la-qs-panch-main");
+        if (pm) pm.textContent = getQuickPanchang();
+      }, 1000);
+    }
   }
 
   function initRoleLayout() {
     const root = document.getElementById("lal682Home");
     if (!root) return;
-    renderRoleView(root);
+    const wrap = root.querySelector("#la-role-view-wrap");
+    const cloud = window.LAL_CLOUD || {};
+    const statusTxt = cloud.admin ? "Admin · पूर्ण एक्सेस" : cloud.premium ? "Premium · सक्रिय" : cloud.signedIn ? "Free प्लान" : "Guest · लॉगिन करें";
+    const sig = getActiveTab() + "|" + statusTxt;
+    if (!wrap || wrap.dataset.laRoleSig !== sig) {
+      renderRoleView(root);
+    }
     if (!root.__laRoleObserver) {
       const obs = new MutationObserver(function () {
         if (!root.querySelector("#la-role-view-wrap") && root.querySelector(".la684homeHead")) {
@@ -13510,6 +13569,51 @@ body>section .makanTradDir{
   .la-qs-item span {
     font-size: 11px;
     color: #546672;
+  }
+  .la-qs-panchang {
+    text-align: left !important;
+    cursor: pointer;
+    width: 100%;
+    transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+  }
+  .la-qs-panchang:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(120, 80, 0, 0.12);
+    border-color: #c59b45;
+  }
+  .la-qs-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .la-qs-clock {
+    font-size: 11px !important;
+    font-weight: 700;
+    color: #701522 !important;
+    background: #fff3da;
+    border: 1px solid #dec084;
+    border-radius: 999px;
+    padding: 1px 8px;
+    font-variant-numeric: tabular-nums;
+  }
+  .la-qs-acc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .la-qs-upbtn {
+    width: auto !important;
+    padding: 4px 10px !important;
+    border-radius: 999px !important;
+    background: #8f2432 !important;
+    color: #fff !important;
+    border: 0 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
   }
   .la-role-card {
     transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease !important;
