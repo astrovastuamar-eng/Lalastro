@@ -1112,7 +1112,7 @@ function openPDF(forcedKey){
 window.la706OpenPDF=openPDF;
 
 })();
-</script><script>document.documentElement.classList.add("la697Boot");window.la697Ready=function(){document.documentElement.classList.remove("la697Boot");document.getElementById("lal671Splash")?.remove()};window.addEventListener("load",()=>setTimeout(window.la697Ready,1200),{once:true});</script><style>.la705Hidden,.la705Blocked{display:none!important}.la705Locked::after{content:' 🔒';font-size:12px;color:#ae883c}.la705Placeholder{width:100%;padding:12px!important;border:1px solid #c7ae7d!important;border-radius:10px!important;background:#f6edda!important;color:#263e4b!important;white-space:normal!important}.la705Edition{display:block;font-size:11px;font-weight:800;letter-spacing:1px;color:#987131}.la705LockText{color:#987131}.la705Placeholder[hidden]{display:none!important}#la705Offer{max-width:min(420px,90vw);border:1px solid #c7ae7d;border-radius:14px;padding:20px;background:#fffaf0;color:#203b49}#la705Offer a{display:block;margin:12px 0}#la705Offer::backdrop{background:#142b3c99}</style><script>(()=>{'use strict';const c=window.LAL_CLOUD;if(!c)return;const rules=c.access||{},registry=c.accessRegistry||{};const admin=!!c.admin&&!!c.accessAdmin,premium=!!c.professional&&!!c.premium;const aliases={birth:'individual',legacy:'settings',varga:'individual',degree:'individual.karaka',natalPanch:'individual.panchang',smart79:'smart'};function state(key,seen=new Set()){key=aliases[key]||key;if(seen.has(key))return 'free';seen.add(key);const own=rules[key]||registry[key]?.default||'free';let states=[own==='hidden'||(own==='admin'&&!admin)?'hidden':own==='premium'&&!premium&&!admin?'locked':'free'];const m=registry[key];for(const k of [m?.parent,m?.depends,...(m?.also||[])])if(k)states.push(state(k,new Set(seen)));return states.includes('hidden')?'hidden':states.includes('locked')?'locked':'free'}window.la705State=state;
+</script><script>document.documentElement.classList.add("la697Boot");window.la697Ready=function(){document.documentElement.classList.remove("la697Boot");document.getElementById("lal671Splash")?.remove()};window.addEventListener("load",()=>setTimeout(window.la697Ready,1200),{once:true});</script><style>.la705Hidden,.la705Blocked{display:none!important}.la705Locked::after{content:' 🔒';font-size:12px;color:#ae883c}.la705Placeholder{width:100%;padding:12px!important;border:1px solid #c7ae7d!important;border-radius:10px!important;background:#f6edda!important;color:#263e4b!important;white-space:normal!important}.la705Edition{display:block;font-size:11px;font-weight:800;letter-spacing:1px;color:#987131}.la705LockText{color:#987131}.la705Placeholder[hidden]{display:none!important}#la705Offer{max-width:min(420px,90vw);border:1px solid #c7ae7d;border-radius:14px;padding:20px;background:#fffaf0;color:#203b49}#la705Offer a{display:block;margin:12px 0}#la705Offer::backdrop{background:#142b3c99}</style><script>(()=>{'use strict';window.LAL_CLOUD=window.LAL_CLOUD||{access:{},accessRegistry:{},admin:false,accessAdmin:false,premium:false,professional:false,account:'./account.html'};const aliases={birth:'individual',legacy:'settings',varga:'individual',degree:'individual.karaka',natalPanch:'individual.panchang',smart79:'smart'};function state(key,seen=new Set()){const c=window.LAL_CLOUD||{};const rules=c.access||{},registry=c.accessRegistry||{};const admin=!!c.admin&&!!c.accessAdmin,premium=!!c.professional&&!!c.premium;key=aliases[key]||key;if(seen.has(key))return 'free';seen.add(key);const own=rules[key]||registry[key]?.default||'free';let states=[own==='hidden'||(own==='admin'&&!admin)?'hidden':own==='premium'&&!premium&&!admin?'locked':'free'];const m=registry[key];for(const k of [m?.parent,m?.depends,...(m?.also||[])])if(k)states.push(state(k,new Set(seen)));return states.includes('hidden')?'hidden':states.includes('locked')?'locked':'free'}window.la705State=state;
 function offer(lockedKey){
  let d=document.getElementById('la705Offer');
  if(d)d.remove();
@@ -12888,7 +12888,7 @@ body>section .makanTradDir{
 <style id="la-role-layout-style">
   #la-role-tabs {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     margin: 10px 0 14px;
     padding: 6px;
@@ -13096,28 +13096,18 @@ body>section .makanTradDir{
 
   const TAB_KEY = "la_active_home_tab";
   const VIEWS = {
-    free: {
-      tabTitle: "📅 पंचांग व गोचर",
-      tabSub: "Free Daily View",
-      bannerTitle: "आज का पंचांग व ग्रह गोचर",
-      bannerDesc: "दैनिक पंचांग, आगामी ग्रह परिवर्तन, चंद्र गोचर और शुभ मुहूर्त—सरल और निःशुल्क।",
+    general: {
+      tabTitle: "📅 पंचांग, गोचर व प्रेडिक्शन",
+      tabSub: "Normal Users · Free & Consultation",
+      bannerTitle: "पंचांग, गोचर व प्रेडिक्शन",
+      bannerDesc: "आज का पंचांग, ग्रह गोचर, शुभ मुहूर्त, प्रश्न कुंडली, मिलान और गाइडेंस—आसान और सरल रूप में।",
       ctaLabel: "आज का पंचांग खोलें →",
       ctaKey: "panchang",
       cards: [
         { k: "panchang", icon: "📅", title: "दैनिक पंचांग", sub: "तिथि, नक्षत्र, योग, राहुकाल" },
         { k: "grahGochar", icon: "🪐", title: "ग्रह गोचर (आगामी)", sub: "राशि व नक्षत्र परिवर्तन समय" },
         { k: "transit", icon: "🌙", title: "वर्तमान गोचर स्थिति", sub: "लाइव ग्रह व चंद्र गोचर" },
-        { k: "muh", icon: "⏰", title: "मुहूर्त व होरा", sub: "आज के शुभ समय व चौघड़िया" }
-      ]
-    },
-    seeker: {
-      tabTitle: "🔮 प्रेडिक्शन व सलाह",
-      tabSub: "Consultation & Reports",
-      bannerTitle: "पर्सनल प्रेडिक्शन व मार्गदर्शन",
-      bannerDesc: "प्रश्न कुंडली, विवाह गुण मिलान, व्यक्तिगत रिपोर्ट और उपाय के लिए यहाँ से शुरुआत करें।",
-      ctaLabel: "प्रश्न कुंडली खोलें →",
-      ctaKey: "prashna",
-      cards: [
+        { k: "muh", icon: "⏰", title: "मुहूर्त व होरा", sub: "आज के शुभ समय व चौघड़िया" },
         { k: "prashna", icon: "🔮", title: "प्रश्न कुंडली", sub: "तुरंत प्रश्न विचार व उत्तर" },
         { k: "match", icon: "💞", title: "कुंडली मिलान", sub: "विवाह व गुण मिलान अनुरोध" },
         { k: "report", icon: "📄", title: "प्रेडिक्शन रिपोर्ट", sub: "विस्तृत PDF रिपोर्ट अनुरोध" },
@@ -13126,7 +13116,7 @@ body>section .makanTradDir{
     },
     astrologer: {
       tabTitle: "🧭 एस्ट्रोलॉजर पैनल",
-      tabSub: "Pro & Admin Tools",
+      tabSub: "Astrologers · Pro & Admin Tools",
       bannerTitle: "प्रोफेशनल एस्ट्रोलॉजर वर्कस्पेस",
       bannerDesc: "वैदिक कुंडली (D1–D60), दशाएँ, लाल किताब, भृगु चक्र पद्धति, सर्वतोभद्र व वास्तु।",
       ctaLabel: "स्मार्ट डैशबोर्ड खोलें →",
@@ -13151,7 +13141,7 @@ body>section .makanTradDir{
       const saved = sessionStorage.getItem(TAB_KEY);
       if (saved && VIEWS[saved]) return saved;
     } catch (_) {}
-    return "free";
+    return "general";
   }
 
   function setActiveTab(tab) {
@@ -13162,18 +13152,28 @@ body>section .makanTradDir{
 
   function triggerHomeTool(root, key) {
     if (!key || !root) return;
+    if (key === "smart79") {
+      window.lal682?.smart?.();
+      return;
+    }
+    if (key === "hub") {
+      window.lal682?.guidance?.();
+      return;
+    }
     const nativeBtn = root.querySelector('.la682grid button[data-k="' + key + '"], .la682hero button[data-k="' + key + '"], footer button[data-k="' + key + '"]');
     if (nativeBtn) {
       nativeBtn.click();
       return;
     }
-    const proxy = document.createElement("button");
-    proxy.type = "button";
-    proxy.setAttribute("data-k", key);
-    proxy.style.display = "none";
-    root.appendChild(proxy);
-    proxy.click();
-    proxy.remove();
+    if (window.lal682Bridge?.openDashboard) {
+      root.hidden = true;
+      window.lal682Bridge.openDashboard(key);
+      return;
+    }
+    if (window.lal682Bridge?.open) {
+      root.hidden = true;
+      window.lal682Bridge.open(key);
+    }
   }
 
   function renderRoleView(root) {
