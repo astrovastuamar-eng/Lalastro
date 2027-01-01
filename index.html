@@ -15462,11 +15462,45 @@ body>section .makanTradDir{
   }
   .la-ai-out[hidden] { display: none !important; }
   .la-ai-meta { font-size: 10px; color: #7a5833; font-weight: 700; margin-bottom: 4px; }
+  .la-ai-houses {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+  }
+  .la-ai-hbtn {
+    width: auto !important;
+    min-width: 30px !important;
+    margin: 0 !important;
+    padding: 3px 7px !important;
+    border-radius: 6px !important;
+    border: 1px solid #d4bc90 !important;
+    background: #ffffff !important;
+    color: #58351c !important;
+    font-size: 11px !important;
+    font-weight: 750 !important;
+    line-height: 1.15 !important;
+    cursor: pointer !important;
+  }
+  .la-ai-hbtn:hover { border-color: #8b2630 !important; background: #fdf4e3 !important; }
+  .la-ai-hbtn.isActive {
+    background: #651d26 !important;
+    color: #fff8eb !important;
+    border-color: #54151d !important;
+  }
 </style>
 <script>
 (function () {
   if (window.__laAiInsightsInit) return;
   window.__laAiInsightsInit = true;
+
+  const SIGN_NAMES = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+  const SIGN_LORDS = ["Mars","Venus","Mercury","Moon","Sun","Mercury","Venus","Mars","Jupiter","Saturn","Saturn","Jupiter"];
+  const ASPECT_OFFSETS = {
+    Sun:[7], Moon:[7], Mercury:[7], Venus:[7],
+    Mars:[4,7,8], Jupiter:[5,7,9], Rahu:[5,7,9], Ketu:[5,7,9], Saturn:[3,7,10]
+  };
+  const NAK_LIST = ["Ashwini","Bharani","Krittika","Rohini","Mrigashira","Ardra","Punarvasu","Pushya","Ashlesha","Magha","Purva Phalguni","Uttara Phalguni","Hasta","Chitra","Swati","Vishakha","Anuradha","Jyeshtha","Mula","Purva Ashadha","Uttara Ashadha","Shravana","Dhanishta","Shatabhisha","Purva Bhadrapada","Uttara Bhadrapada","Revati"];
 
   function detectLang() {
     const sel = document.getElementById("la759QuickLang");
@@ -15476,6 +15510,49 @@ body>section .makanTradDir{
     return "hi";
   }
 
+  function nakFromDeg(signIdx, deg) {
+    if (!Number.isFinite(signIdx) || !Number.isFinite(deg)) return null;
+    const abs = ((signIdx * 30 + deg) % 360 + 360) % 360;
+    return NAK_LIST[Math.floor(abs / (40 / 3))] || null;
+  }
+
+  function buildHouseContext(chartData, h) {
+    if (!h || chartData.ascSign == null) return null;
+    const signIdx = (chartData.ascSign + h - 1) % 12;
+    const lord = SIGN_LORDS[signIdx];
+    const planets = chartData.planets || [];
+    const occupants = planets.filter(p => p.house === h).map(p => ({
+      name: p.name,
+      deg: p.deg,
+      nakshatra: nakFromDeg(p.sign, p.deg)
+    }));
+    const lordObj = planets.find(p => p.name === lord) || null;
+    const lordPlacement = lordObj ? {
+      house: lordObj.house,
+      sign: SIGN_NAMES[lordObj.sign % 12],
+      deg: lordObj.deg,
+      nakshatra: nakFromDeg(lordObj.sign, lordObj.deg),
+      conjunctWith: planets.filter(p => p.house === lordObj.house && p.name !== lord).map(p => p.name)
+    } : null;
+    const aspectingPlanets = [];
+    for (const p of planets) {
+      const offs = ASPECT_OFFSETS[p.name] || [7];
+      for (const off of offs) {
+        if (((p.house - 1 + off - 1) % 12) + 1 === h) {
+          aspectingPlanets.push({ planet: p.name, fromHouse: p.house, aspect: off + "th" });
+        }
+      }
+    }
+    return {
+      house: h,
+      sign: SIGN_NAMES[signIdx],
+      lord,
+      lordPlacement,
+      occupants,
+      aspectingPlanets
+    };
+  }
+
   function buildFallback(chart, lang) {
     if (!chart || !Array.isArray(chart.planets) || !chart.planets.length) {
       return lang === "en"
@@ -15483,8 +15560,7 @@ body>section .makanTradDir{
         : "• कुंडली सारांश तैयार है। ग्रहों की भाव स्थिति देखने के लिए कोई कुंडली खोलें।";
     }
     const signsHi = ["मेष","वृषभ","मिथुन","कर्क","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुंभ","मीन"];
-    const signsEn = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
-    const ascName = (lang === "en" ? signsEn : signsHi)[chart.ascSign % 12] || "";
+    const ascName = (lang === "en" ? SIGN_NAMES : signsHi)[chart.ascSign % 12] || "";
     const topPlanets = chart.planets.slice(0, 5).map(p => `${p.name} (H${p.house})`).join(", ");
     return lang === "en"
       ? `• Ascendant: ${ascName}\n• Key Placements: ${topPlanets}\n• Tip: Focus on active Dasha lord house & strength.`
@@ -15506,18 +15582,22 @@ body>section .makanTradDir{
     };
   }
 
-  async function runAiInsights(box, host) {
+  async function runAiInsights(box, host, selectedHouse = null) {
     const btn = box.querySelector(".la-ai-btn");
     const inp = box.querySelector(".la-ai-q");
     const out = box.querySelector(".la-ai-out");
     const lang = detectLang();
     const question = (inp?.value || "").trim();
+    box.querySelectorAll(".la-ai-hbtn").forEach(hb => {
+      hb.classList.toggle("isActive", Number(hb.dataset.h) === selectedHouse);
+    });
     btn.disabled = true;
     out.hidden = false;
-    out.innerHTML = `<div class="la-ai-meta">✨ ${lang === "en" ? "Analyzing with AI..." : "AI विश्लेषण तैयार हो रहा है..."}</div>`;
+    out.innerHTML = `<div class="la-ai-meta">✨ ${selectedHouse ? (lang === "en" ? `Analyzing House ${selectedHouse}...` : `भाव ${selectedHouse} का AI विश्लेषण हो रहा है...`) : (lang === "en" ? "Analyzing with AI..." : "AI विश्लेषण तैयार हो रहा है...")}</div>`;
 
     const chartData = collectContext(host);
-    const sig = JSON.stringify({ s: chartData.section, a: chartData.ascSign, p: chartData.planets.slice(0, 9) });
+    const houseContext = buildHouseContext(chartData, selectedHouse);
+    const sig = JSON.stringify({ s: chartData.section, a: chartData.ascSign, p: chartData.planets.slice(0, 9), h: selectedHouse || 0 });
     let hash = 0;
     for (let i = 0; i < sig.length; i++) hash = ((hash << 5) - hash + sig.charCodeAt(i)) | 0;
     const cacheKey = question ? "" : `ai_${lang}_${Math.abs(hash)}`;
@@ -15534,7 +15614,7 @@ body>section .makanTradDir{
           "apikey": anonKey,
           "Authorization": `Bearer ${anonKey}`
         },
-        body: JSON.stringify({ chartData, question, lang, cacheKey })
+        body: JSON.stringify({ chartData, question, lang, cacheKey, selectedHouse, houseContext })
       });
       let json = await res.json().catch(() => ({}));
       if (res.status === 404 && json?.code === "NOT_FOUND") {
@@ -15545,7 +15625,7 @@ body>section .makanTradDir{
             "apikey": anonKey,
             "Authorization": `Bearer ${anonKey}`
           },
-          body: JSON.stringify({ chartData, question, lang, cacheKey })
+          body: JSON.stringify({ chartData, question, lang, cacheKey, selectedHouse, houseContext })
         });
         json = await res.json().catch(() => ({}));
       }
@@ -15554,9 +15634,10 @@ body>section .makanTradDir{
       out.textContent = "";
       const meta = document.createElement("div");
       meta.className = "la-ai-meta";
-      meta.textContent = json.cached
+      const hTag = selectedHouse ? (lang === "en" ? ` · House ${selectedHouse}` : ` · भाव ${selectedHouse}`) : "";
+      meta.textContent = (json.cached
         ? (lang === "en" ? "✨ AI Insights (Cached)" : "✨ AI संक्षिप्त विश्लेषण (कैश से)")
-        : (lang === "en" ? "✨ AI Insights" : "✨ AI संक्षिप्त विश्लेषण");
+        : (lang === "en" ? "✨ AI Insights" : "✨ AI संक्षिप्त विश्लेषण")) + hTag;
       const body = document.createElement("div");
       body.textContent = json.answer;
       out.append(meta, body);
@@ -15578,16 +15659,23 @@ body>section .makanTradDir{
     box.className = "la-ai-box";
     box.dataset.laAiKey = key;
     const lang = detectLang();
+    const houseBtns = Array.from({ length: 12 }, (_, i) => i + 1)
+      .map(h => `<button type="button" class="la-ai-hbtn" data-h="${h}">H${h}</button>`)
+      .join("");
     box.innerHTML = `
       <div class="la-ai-top">
         <button type="button" class="la-ai-btn"><span>✨</span><span>Get AI Insights</span></button>
         <input type="text" class="la-ai-q" placeholder="${lang === "en" ? "Ask a question (optional)..." : "कोई सवाल पूछें (वैकल्पिक)..."}">
       </div>
+      <div class="la-ai-houses" role="group" aria-label="House AI Analysis">${houseBtns}</div>
       <div class="la-ai-out" hidden></div>
     `;
-    box.querySelector(".la-ai-btn").onclick = () => runAiInsights(box, host);
+    box.querySelector(".la-ai-btn").onclick = () => runAiInsights(box, host, null);
+    box.querySelectorAll(".la-ai-hbtn").forEach(hb => {
+      hb.onclick = () => runAiInsights(box, host, Number(hb.dataset.h));
+    });
     box.querySelector(".la-ai-q").addEventListener("keydown", e => {
-      if (e.key === "Enter") { e.preventDefault(); runAiInsights(box, host); }
+      if (e.key === "Enter") { e.preventDefault(); runAiInsights(box, host, null); }
     });
     return box;
   }
