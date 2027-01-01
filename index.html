@@ -15040,6 +15040,34 @@ body>section .makanTradDir{
     });
   }
 
+  const SHORT_TO_PLANET = { Su: "Sun", Mo: "Moon", Ma: "Mars", Me: "Mercury", Ju: "Jupiter", Ve: "Venus", Sa: "Saturn", Ra: "Rahu", Ke: "Ketu" };
+  function getChartFromSvg(containerSel) {
+    try {
+      const svg = document.querySelector(containerSel + " svg");
+      if (!svg) return null;
+      const groups = [...svg.querySelectorAll(":scope > g")];
+      if (groups.length < 12) return null;
+      let ascSign = 0;
+      const planets = [];
+      groups.slice(0, 12).forEach((g, idx) => {
+        const house = idx + 1;
+        const texts = [...g.querySelectorAll("text")].map(t => (t.textContent || "").trim());
+        const signNum = parseInt(texts[0], 10);
+        const signIdx = Number.isFinite(signNum) && signNum >= 1 && signNum <= 12 ? (signNum - 1) : ((ascSign + idx) % 12);
+        if (idx === 0 && Number.isFinite(signNum) && signNum >= 1 && signNum <= 12) ascSign = signNum - 1;
+        texts.forEach(txt => {
+          const m = txt.match(/^(Su|Mo|Ma|Me|Ju|Ve|Sa|Ra|Ke)\b/);
+          if (m && SHORT_TO_PLANET[m[1]]) {
+            planets.push({ name: SHORT_TO_PLANET[m[1]], house, signIdx });
+          }
+        });
+      });
+      return planets.length ? { ascSign, planets } : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   function mountExtraChartAspects() {
     const configs = [];
 
@@ -15051,7 +15079,13 @@ body>section .makanTradDir{
       const allowP = mode === "vim" || mode === "yog";
       const allowS = mode === "char";
       if (allowP || allowS) {
-        const cfg = { id: "dasha_" + mode, allowP, allowS, svgScope: "#jvaOut .ds656Chart", getData: getActiveDivChart };
+        const cfg = {
+          id: "dasha_" + mode,
+          allowP,
+          allowS,
+          svgScope: "#jvaOut .ds656Chart",
+          getData: () => getChartFromSvg("#jvaOut .ds656Chart") || getActiveDivChart()
+        };
         configs.push(cfg);
         if (!dsBar.querySelector("#laDsAdvRow_" + mode)) {
           const oldAdv = dsBar.querySelector("[id^='laDsAdvRow_']");
@@ -15083,6 +15117,13 @@ body>section .makanTradDir{
               });
             });
           }
+        }
+        const dsChartEl = document.querySelector("#jvaOut .ds656Chart");
+        if (dsChartEl && !dsChartEl.__laDsObs) {
+          dsChartEl.__laDsObs = new MutationObserver(function () {
+            renderExtraPanel(cfg, false);
+          });
+          dsChartEl.__laDsObs.observe(dsChartEl, { childList: true });
         }
       }
     }
