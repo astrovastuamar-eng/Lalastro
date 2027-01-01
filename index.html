@@ -1112,8 +1112,9 @@ function openPDF(forcedKey){
 window.la706OpenPDF=openPDF;
 
 })();
-</script><script>document.documentElement.classList.add("la697Boot");window.la697Ready=function(){document.documentElement.classList.remove("la697Boot");document.getElementById("lal671Splash")?.remove()};window.addEventListener("load",()=>setTimeout(window.la697Ready,1200),{once:true});</script><style>.la705Hidden,.la705Blocked{display:none!important}.la705Locked::after{content:' 🔒';font-size:12px;color:#ae883c}.la705Placeholder{width:100%;padding:12px!important;border:1px solid #c7ae7d!important;border-radius:10px!important;background:#f6edda!important;color:#263e4b!important;white-space:normal!important}.la705Edition{display:block;font-size:11px;font-weight:800;letter-spacing:1px;color:#987131}.la705LockText{color:#987131}.la705Placeholder[hidden]{display:none!important}#la705Offer{max-width:min(420px,90vw);border:1px solid #c7ae7d;border-radius:14px;padding:20px;background:#fffaf0;color:#203b49}#la705Offer a{display:block;margin:12px 0}#la705Offer::backdrop{background:#142b3c99}</style><script>(()=>{'use strict';window.LAL_CLOUD=window.LAL_CLOUD||{access:{},accessRegistry:{},admin:false,accessAdmin:false,premium:false,professional:false,account:'./account.html'};const aliases={birth:'individual',legacy:'settings',varga:'individual',degree:'individual.karaka',natalPanch:'individual.panchang',smart79:'smart'};function state(key,seen=new Set()){if(key==='settings')return 'free';const c=window.LAL_CLOUD||{};const rules=c.access||{},registry=c.accessRegistry||{};const admin=!!c.admin&&!!c.accessAdmin,premium=!!c.professional&&!!c.premium;key=aliases[key]||key;if(seen.has(key))return 'free';seen.add(key);const own=rules[key]||registry[key]?.default||'free';let states=[own==='hidden'||(own==='admin'&&!admin)?'hidden':own==='premium'&&!premium&&!admin?'locked':'free'];const m=registry[key];for(const k of [m?.parent,m?.depends,...(m?.also||[])])if(k)states.push(state(k,new Set(seen)));return states.includes('hidden')?'hidden':states.includes('locked')?'locked':'free'}window.la705State=state;
+</script><script>document.documentElement.classList.add("la697Boot");window.la697Ready=function(){document.documentElement.classList.remove("la697Boot");document.getElementById("lal671Splash")?.remove()};window.addEventListener("load",()=>setTimeout(window.la697Ready,1200),{once:true});</script><style>.la705Hidden,.la705Blocked{display:none!important}.la705Locked::after{content:' 🔒';font-size:12px;color:#ae883c}.la705Placeholder{width:100%;padding:12px!important;border:1px solid #c7ae7d!important;border-radius:10px!important;background:#f6edda!important;color:#263e4b!important;white-space:normal!important}.la705Edition{display:block;font-size:11px;font-weight:800;letter-spacing:1px;color:#987131}.la705LockText{color:#987131}.la705Placeholder[hidden]{display:none!important}#la705Offer{max-width:min(420px,90vw);border:1px solid #c7ae7d;border-radius:14px;padding:20px;background:#fffaf0;color:#203b49}#la705Offer a{display:block;margin:12px 0}#la705Offer::backdrop{background:#142b3c99}</style><script>(()=>{'use strict';let c=window.LAL_CLOUD=window.LAL_CLOUD||{access:{},accessRegistry:{},admin:false,accessAdmin:false,premium:false,professional:false,account:'./account.html'};let rules=c.access||{},registry=c.accessRegistry||{},admin=!!c.admin&&!!c.accessAdmin,premium=!!c.professional&&!!c.premium;function refreshEnv(){c=window.LAL_CLOUD||{};rules=c.access||{};registry=c.accessRegistry||{};admin=!!c.admin&&!!c.accessAdmin;premium=!!c.professional&&!!c.premium;}const aliases={birth:'individual',legacy:'settings',varga:'individual',degree:'individual.karaka',natalPanch:'individual.panchang',smart79:'smart'};function state(key,seen=new Set()){if(key==='settings')return 'free';refreshEnv();key=aliases[key]||key;if(seen.has(key))return 'free';seen.add(key);const own=rules[key]||registry[key]?.default||'free';let states=[own==='hidden'||(own==='admin'&&!admin)?'hidden':own==='premium'&&!premium&&!admin?'locked':'free'];const m=registry[key];for(const k of [m?.parent,m?.depends,...(m?.also||[])])if(k)states.push(state(k,new Set(seen)));return states.includes('hidden')?'hidden':states.includes('locked')?'locked':'free'}window.la705State=state;
 function offer(lockedKey){
+ refreshEnv();
  let d=document.getElementById('la705Offer');
  if(d)d.remove();
  d=document.createElement('dialog');
@@ -1146,13 +1147,13 @@ function offer(lockedKey){
   payA.href=payUrl;payA.target='_blank';payA.rel='noopener noreferrer';
   payA.textContent=payLabel;
  }else{
-  payA.href=c.account||(c.signedIn?c.desk:c.login);
+  payA.href=c.account||(c.signedIn?c.desk:c.login)||'./account.html';
   payA.textContent=c.signedIn?'🚀 Upgrade / Open Astrologer Desk':'🚀 Login & Unlock Premium';
  }
  act.append(payA);
  if(payUrl){
   const acc=document.createElement('a');acc.className='la759SecLink';
-  acc.href=c.account||(c.signedIn?c.desk:c.login);
+  acc.href=c.account||(c.signedIn?c.desk:c.login)||'./account.html';
   acc.textContent=c.signedIn?'My Account / Check Subscription':'Already paid? Login / Sign in';
   act.append(acc);
  }
@@ -1169,9 +1170,9 @@ function offer(lockedKey){
 }
 window.la702Allow=k=>{const v=state(k);if(v==='locked')offer(k);return v==='free'};
 function decorate(n,k){if(!n)return;n.dataset.la705Key=k;const v=state(k);n.classList.toggle('la705Hidden',v==='hidden');n.classList.toggle('la705Locked',v==='locked');if(v==='locked')n.setAttribute('aria-label',(n.textContent||'').trim()+' · Premium');}
-function block(n,k){if(!n)return;const v=state(k);n.classList.toggle('la705Hidden',v==='hidden');n.classList.toggle('la705Blocked',v==='locked');let placeholder=n.nextElementSibling;if(placeholder?.dataset.la705Placeholder&&placeholder.dataset.la705Placeholder!==k){placeholder.remove();placeholder=null;}if(placeholder?.dataset.la705Placeholder!==k)placeholder=null;if(v==='locked'&&!placeholder){placeholder=document.createElement('button');placeholder.type='button';placeholder.dataset.la705Placeholder=k;placeholder.className='la705Placeholder';placeholder.textContent='🔒 '+(registry[k]?.label||'Premium analysis')+' · Unlock Premium';placeholder.onclick=()=>offer(k);n.after(placeholder)}if(placeholder)placeholder.hidden=v!=='locked'||n.hidden||!!n.closest('[hidden]');}
+function block(n,k){if(!n)return;refreshEnv();const v=state(k);n.classList.toggle('la705Hidden',v==='hidden');n.classList.toggle('la705Blocked',v==='locked');let placeholder=n.nextElementSibling;if(placeholder?.dataset.la705Placeholder&&placeholder.dataset.la705Placeholder!==k){placeholder.remove();placeholder=null;}if(placeholder?.dataset.la705Placeholder!==k)placeholder=null;if(v==='locked'&&!placeholder){placeholder=document.createElement('button');placeholder.type='button';placeholder.dataset.la705Placeholder=k;placeholder.className='la705Placeholder';placeholder.textContent='🔒 '+(registry[k]?.label||'Premium analysis')+' · Unlock Premium';placeholder.onclick=()=>offer(k);n.after(placeholder)}if(placeholder)placeholder.hidden=v!=='locked'||n.hidden||!!n.closest('[hidden]');}
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];let scheduled=false;
-function sync(){scheduled=false;
+function sync(){scheduled=false;refreshEnv();
 for(const n of all('[data-tool],[data-k]')){let k=n.dataset.tool||n.dataset.k;if(n.matches('.la684menu')||k==='home'||k==='planned'||k==='settings'&&n.closest('#lal682Home'))continue;if(k==='rulebook'&&n.textContent.includes('उपाय'))k='guidance';if(registry[aliases[k]||k])decorate(n,k)}
 for(const n of all('#lal682Home footer .la697Tab'))if(n.textContent.includes('Smart Dashboard'))decorate(n,'smart');
 for(const n of all('#reminderButton,.la692GuideLink'))if(n.textContent.includes('उपाय'))decorate(n,'guidance');
@@ -1193,6 +1194,7 @@ for(const n of all('#deepCyclePane [data-cycle-level]')){const k='cycle.level.'+
 for(const n of all('[data-lk744-mode]')){const k='arsa.'+n.dataset.lk744Mode;if(registry[k])decorate(n,k);}
 for(const n of all('.mix748Chk input')){const k='mix.tool.'+n.value;if(registry[k])decorate(n.closest('label'),k);}
 const jvMode=$('#jvMode');if(jvMode){for(const o of jvMode.options){if(o.value==='Connection'||o.textContent==='Connection'){const v=state('mix.connection');o.hidden=v==='hidden';if(!o.dataset.la705Label)o.dataset.la705Label=o.textContent;const t=o.dataset.la705Label+(v==='locked'?' 🔒':'');if(o.textContent!==t)o.textContent=t;}}if(jvMode.value==='Connection')block($('#mix668Reference'),'mix.connection');}
+window.la705Sync=sync;
 for(const n of all('#lalBirthView details,#lalBirthView article')){const t=n.querySelector('summary,h3')?.textContent||'';if(t.includes('राशिफल एवं ग्रहफल'))block(n,'red.rulers');}
 for(const [i,k] of ['sbc.latta','sbc.up','sbc.karmadi'].entries()){decorate($('[data-sbc-slide="'+i+'"]'),k);const n=all('#sbcSwipe .sbcSlide')[i];if(n){const inner=n.querySelector('.sbcSlideCard');block(inner,k);}}
 for(const n of all('.jvPaneTabs')){const panes=n.nextElementSibling?.querySelectorAll(':scope > .jvPane');if(!panes)continue;[...n.children].forEach((b,i)=>{const p=panes[i];let k=p?.id==='deepCyclePane'?'cycle.deep':p?.querySelector('#sc642Layout')?'cycle.periods':null;const label=b.textContent.trim();if(!k)k=({'वर्षफल':'red.year','महीनावार कुंडली':'red.monthly','मराठी मास कुंडली':'red.mas'})[label];if(k){decorate(b,k);if(p)block(p,k)}})}
@@ -12913,15 +12915,23 @@ body>section .makanTradDir{
     }
     if (sb) {
       try {
-        const { data: ruleRow } = await sb
+        const { data: settingRows } = await sb
           .from("app_settings")
-          .select("value")
-          .eq("key", "access_rules")
-          .maybeSingle();
-        if (ruleRow && ruleRow.value && typeof ruleRow.value === "object") {
-          cloud.access = Object.assign({}, DEFAULT_ACCESS_RULES, ruleRow.value);
+          .select("key, value")
+          .in("key", ["access_rules", "subscription_config"]);
+        if (Array.isArray(settingRows)) {
+          settingRows.forEach((row) => {
+            if (row.key === "access_rules" && row.value && typeof row.value === "object") {
+              cloud.access = Object.assign({}, DEFAULT_ACCESS_RULES, row.value);
+            } else if (row.key === "subscription_config" && row.value && typeof row.value === "object") {
+              if (row.value.payment_link) cloud.paymentUrl = String(row.value.payment_link);
+              if (row.value.plan_price) cloud.monthlyPrice = String(row.value.plan_price);
+              if (row.value.offer_text) cloud.offerDesc = String(row.value.offer_text);
+            }
+          });
         }
       } catch (_) {}
+      cloud.signedIn = !!user;
       if (user && user.id) {
         try {
           const { data: prof } = await sb
@@ -12945,11 +12955,14 @@ body>section .makanTradDir{
         cloud.premium = false;
         cloud.professional = false;
       }
+    } else {
+      cloud.signedIn = !!user;
     }
     updateAuthBar();
     if (window.la699Route && window.la699Route !== "home") {
       window.la79SyncSubnav?.(window.la699Route);
     }
+    window.la705Sync?.();
     window.dispatchEvent(new CustomEvent("la-access-updated", { detail: cloud }));
   }
 
