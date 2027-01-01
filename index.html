@@ -2813,7 +2813,7 @@ function sbcMount(rows,t,tz,la,lo){{const stS=k=>window.la705State?window.la705S
  for(let [id,fn] of [['sbcLattaMode',v=>sbcLattaMode=v],['sbcUpMode',v=>sbcUpMode=v],['sbcRahuCount',v=>sbcRahuCount=+v],['sbcAdhana',v=>sbcAdhana=+v],['sbcJanma',v=>sbcJanma=v]]){const el=$(id);if(el)el.onchange=e=>{fn(e.target.value);rerender()};}
  const useNatal=$('sbcUseNatal');
  if(useNatal)useNatal.onclick=()=>{let m=activeChartContext()?.chart.planets.find(p=>p.name==='Moon');if(!m){const h=$('sbcNatalHint');if(h)h.textContent='पहले कोई जन्म कुंडली खोलें या ऊपर से जन्म नक्षत्र चुनें।';return}let x=arSigns.indexOf(m.sign)*30+m.degree;if(!Number.isFinite(x)||x<0){const h=$('sbcNatalHint');if(h)h.textContent='जन्म चंद्र नक्षत्र उपलब्ध नहीं है।';return}sbcJanma=sbcStar(x);rerender()};}
-function gcView(k){let p=k==='panchang',b=k==='sbc';transit.classList.toggle('gcCompact',b);$('gcTransitControls').open=false;$('gcTransitControls').querySelector('summary').textContent=p?'Date & location · तारीख एवं स्थान':'Transit date & location';$('gcTransitControls').hidden=b;if(b){gcOffset=0;syncChartTransit(activeChartContext()||master);}transit.classList.toggle('exPanchMode',p);$('gcPositionView').hidden=p||b;$('gcPanchView').hidden=!p;$('gcSbcView').hidden=!b;$('gcToPositions').hidden=!p&&!b;$('gcToPanchang').hidden=p;$('gcToSbc').hidden=b;if(p){$('gcTitle').innerHTML='<span class="la741HeadWithIcon la741HeroTitle"><svg class="la741HeadIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.2" fill="currentColor" fill-opacity=".25"/><path d="M10 2.4v2.1M10 15.5v2.1M2.4 10h2.1M15.5 10h2.1M4.6 4.6l1.5 1.5M13.9 13.9l1.5 1.5M15.4 4.6l-1.5 1.5M6.1 13.9l-1.5 1.5"/></svg><span>Daily Panchang</span></span>';}else{$('gcTitle').textContent=b?'सर्वतोभद्र चक्र':'मिक्स ग्रह गोचर';}$('gcSubtitle').textContent=p?'दैनिक पंचांग · Daily transitions':b?'गोचर एवं नक्षत्र वेध विश्लेषण':'Mix Grah Gochar · जन्म एवं गोचर चार्ट विश्लेषण';if(typeof la741SyncPanchHeroBar==='function')la741SyncPanchHeroBar();}
+function gcView(k){let p=k==='panchang',b=k==='sbc';transit.classList.toggle('gcCompact',b);$('gcTransitControls').open=false;$('gcTransitControls').querySelector('summary').textContent=p?'Date & location · तारीख एवं स्थान':'Transit date & location';$('gcTransitControls').hidden=b;if(b){gcOffset=0;syncChartTransit(activeChartContext()||master);}transit.classList.toggle('exPanchMode',p);$('gcPositionView').hidden=p||b;$('gcPanchView').hidden=!p;$('gcSbcView').hidden=!b;$('gcToPositions').hidden=!p&&!b;$('gcToPanchang').hidden=p;$('gcToSbc').hidden=b;if(p){const clkNow=new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});$('gcTitle').innerHTML='<span class="la741HeadWithIcon la741HeroTitle"><svg class="la741HeadIcon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.2" fill="currentColor" fill-opacity=".25"/><path d="M10 2.4v2.1M10 15.5v2.1M2.4 10h2.1M15.5 10h2.1M4.6 4.6l1.5 1.5M13.9 13.9l1.5 1.5M15.4 4.6l-1.5 1.5M6.1 13.9l-1.5 1.5"/></svg><span>Daily Panchang</span><span id="la-panch-live-clock" class="la-qs-clock" style="margin-left:8px;"><svg class="la-qs-clk-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2" stroke-linecap="round"/></svg><i>'+clkNow+'</i></span></span>';}else{$('gcTitle').textContent=b?'सर्वतोभद्र चक्र':'मिक्स ग्रह गोचर';}$('gcSubtitle').textContent=p?'दैनिक पंचांग · Daily transitions':b?'गोचर एवं नक्षत्र वेध विश्लेषण':'Mix Grah Gochar · जन्म एवं गोचर चार्ट विश्लेषण';if(typeof la741SyncPanchHeroBar==='function')la741SyncPanchHeroBar();}
 const gcNak='Ashwini Bharani Krittika Rohini Mrigashira Ardra Punarvasu Pushya Ashlesha Magha Purva_Phalguni Uttara_Phalguni Hasta Chitra Swati Vishakha Anuradha Jyeshtha Mula Purva_Ashadha Uttara_Ashadha Shravana Dhanishta Shatabhisha Purva_Bhadrapada Uttara_Bhadrapada Revati'.split(' ').map(x=>x.replaceAll('_',' '));const gcK=['Saturn','Jupiter','Mars','Sun','Venus','Mercury','Moon','Lagna'];const gcDay=86400000;
 const sbc28=[...gcNak.slice(0,21),'Abhijit',...gcNak.slice(21)];
 function gcLon(t,k){return norm(interp(t/gcDay+2440587.5,k===9?($('gcNode').value==='true'?8:7):k)+(k===9?180:0))}
@@ -13442,33 +13442,31 @@ body>section .makanTradDir{
     const statusTxt = cloud.admin ? "Admin · पूर्ण एक्सेस" : cloud.premium ? "Premium · सक्रिय" : cloud.signedIn ? "Free प्लान" : "Guest · लॉगिन करें";
     const panch = getQuickPanchang();
     const clockText = getClockText();
-    const summaryHtml =
-      '<div id="la-quick-summary" class="la-qs-single" aria-label="पंचांग और खाता स्थिति">' +
-      '<div class="la-qs-item la-qs-account la-qs-account-bar' + (isPaid ? ' is-premium' : '') + '" id="la-qs-account">' +
-      '<div class="la-qs-bar-inline">' +
-      '<div class="la-qs-bar-left"><small>' + (isPaid ? '👑 प्रीमियम सदस्यता' : 'खाता स्थिति') + '</small><strong>' + statusTxt + '</strong><span class="la-qs-acc-sub">' + (isPaid ? ' · सभी एडवांस टूल्स सक्रिय हैं' : ' · प्रीमियम टूल्स अनलॉक करें') + '</span></div>' +
-      '<div class="la-qs-bar-right"><span id="la-qs-clock" class="la-qs-clock">' + CLOCK_SVG + '<i>' + clockText + '</i></span>' + (isPaid ? '<span class="la-qs-badge-ok">✦ सक्रिय</span>' : '<button type="button" id="la-qs-upgrade-btn" class="la-qs-upbtn">🚀 अपग्रेड</button>') + '</div>' +
-      '</div>' +
-      '</div>' +
-      '<button type="button" class="la-qs-line-strip" data-role-tool="panchang" title="पूरा पंचांग खोलें">' +
-      '<span class="la-qs-chip" id="la-qs-vaar">' + panch.vaar + '</span>' +
+    const bannerPanchangHtml =
+      '<div class="la-banner-panch" role="button" tabindex="0" data-role-tool="panchang" title="पूरा पंचांग खोलें">' +
+      '<span id="la-qs-vaar">' + panch.vaar + '</span>' +
       '<span class="la-qs-sep" aria-hidden="true">·</span>' +
-      '<span class="la-qs-chip" id="la-qs-hora">' + panch.hora + '</span>' +
+      '<span id="la-qs-hora">' + panch.hora + '</span>' +
       '<span class="la-qs-sep" aria-hidden="true">·</span>' +
-      '<span class="la-qs-chip" id="la-qs-lagna">' + panch.lagna + '</span>' +
+      '<span id="la-qs-lagna">' + panch.lagna + '</span>' +
       '<span class="la-qs-sep" aria-hidden="true">·</span>' +
-      '<span class="la-qs-chip" id="la-qs-tithi">' + panch.tithi + '</span>' +
+      '<span id="la-qs-tithi">' + panch.tithi + '</span>' +
       '<span class="la-qs-sep" aria-hidden="true">·</span>' +
-      '<span class="la-qs-chip" id="la-qs-nak">' + panch.nak + '</span>' +
-      '<span class="la-qs-line-cta">पंचांग देखें ›</span>' +
-      '</button>' +
+      '<span id="la-qs-nak">' + panch.nak + '</span>' +
       '</div>';
 
     wrap.dataset.laRoleSig = active + "|" + statusTxt;
     wrap.innerHTML =
+      '<div id="la-role-panel-banner">' +
+      '<div class="la-banner-main"><h2>' + view.bannerTitle + '</h2><p>' + view.bannerDesc + '</p>' + bannerPanchangHtml + '</div>' +
+      '<div class="la-banner-right">' +
+      '<div class="la-banner-meta">' +
+      (isPaid ? '<span class="la-qs-badge-ok">👑 ' + statusTxt + '</span>' : '<button type="button" id="la-qs-upgrade-btn" class="la-qs-upbtn">🚀 अपग्रेड · ' + statusTxt + '</button>') +
+      '</div>' +
+      '<button type="button" class="la-role-cta" data-role-tool="' + view.ctaKey + '">' + view.ctaLabel + '</button>' +
+      '</div>' +
+      '</div>' +
       '<div id="la-role-tabs" role="tablist" aria-label="User View Selector">' + tabsHtml + '</div>' +
-      summaryHtml +
-      '<div id="la-role-panel-banner"><div><h2>' + view.bannerTitle + '</h2><p>' + view.bannerDesc + '</p></div><button type="button" class="la-role-cta" data-role-tool="' + view.ctaKey + '">' + view.ctaLabel + '</button></div>' +
       '<div id="la-role-grid">' + cardsHtml + '</div>';
 
     wrap.querySelectorAll("[data-role-tab]").forEach(function (btn) {
@@ -13492,7 +13490,7 @@ body>section .makanTradDir{
 
     if (!window.__laQsTicker) {
       window.__laQsTicker = setInterval(function () {
-        const cl = document.querySelector("#la-qs-clock i");
+        const cl = document.querySelector("#la-panch-live-clock i");
         if (cl) cl.textContent = getClockText();
         const p = getQuickPanchang();
         const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
@@ -13577,66 +13575,49 @@ body>section .makanTradDir{
 })();
 </script>
 <style id="la-final-polish-css">
-  #la-quick-summary.la-qs-single {
-    display: grid;
-    gap: 6px;
-    margin: 6px 0 10px;
-    width: 100%;
-    box-sizing: border-box;
+  .la-banner-main {
+    min-width: 0;
   }
-  .la-qs-bar-inline {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-  .la-qs-bar-left, .la-qs-bar-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .la-qs-line-strip {
-    display: flex !important;
+  .la-banner-panch {
+    display: inline-flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 4px 8px;
-    width: 100%;
-    box-sizing: border-box;
-    padding: 7px 12px !important;
-    border-radius: 10px !important;
-    background: linear-gradient(180deg, #fffdf7, #f9efd8) !important;
-    border: 1px solid #dcc088 !important;
-    color: #1f3948 !important;
-    font-size: 12px !important;
-    font-weight: 700 !important;
-    text-align: left !important;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(120, 80, 0, 0.05);
-    transition: border-color .15s ease, box-shadow .15s ease;
-  }
-  .la-qs-line-strip:hover {
-    border-color: #c59b45 !important;
-    box-shadow: 0 4px 12px rgba(120, 80, 0, 0.1);
-  }
-  .la-qs-chip {
-    white-space: nowrap;
-    color: #1c3544;
-  }
-  .la-qs-sep {
-    color: #b58d42;
-    font-weight: 800;
-  }
-  .la-qs-line-cta {
-    margin-left: auto;
-    padding: 2px 9px;
+    margin-top: 8px;
+    padding: 5px 11px;
     border-radius: 999px;
-    background: #701522;
-    color: #fff8e7;
-    font-size: 11px;
+    background: rgba(255, 250, 240, 0.12);
+    border: 1px solid rgba(232, 199, 126, 0.45);
+    color: #fff6df;
+    font-size: 12px;
     font-weight: 700;
-    white-space: nowrap;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .la-banner-panch:hover {
+    background: rgba(255, 250, 240, 0.2);
+    border-color: #f0cf80;
+  }
+  .la-banner-panch .la-qs-sep {
+    color: #e8c77e;
+  }
+  .la-banner-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    flex: none;
+  }
+  .la-banner-meta {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  @media (max-width: 720px) {
+    .la-banner-right { align-items: flex-start; width: 100%; }
+    .la-banner-meta { justify-content: flex-start; }
   }
   @media (max-width: 780px) {
     #la-quick-summary { grid-template-columns: 1fr; }
