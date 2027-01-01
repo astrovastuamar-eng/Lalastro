@@ -4255,7 +4255,7 @@ $('gcPickNatal').onclick=()=>requestBirthProfile(()=>go('transit'),'transit');
 
 const cycleHost=el('div','',cyc);
 const cycleSwipe=makeSwipe(cycleHost,['Chart & Periods','Deep Analysis']);
-const sc642Layout=el('div','',cycleSwipe.panes[0]);sc642Layout.id='sc642Layout';sc642Layout.append($('cycleRows'),$('cycleChart'));
+const sc642Layout=el('div','',cycleSwipe.panes[0]);sc642Layout.id='sc642Layout';sc642Layout.append($('cycleChart'),$('cycleRows'));
 bc643Mount(cycleSwipe.panes[0]);
 const bc676Panel=el('div',`<div class="bc676Top"><label for="bc676Method">Calculation Method</label><select id="bc676Method"><option value="author">Author’s Method (Default)</option><option value="fixed">Fixed Time Method</option><option value="manual">Manual Method</option></select></div><div id="bc676Manual" hidden><label for="bc676Offset">Offset from midnight (minutes)</label><div class="bc676ManualRow"><input type="number" min="-1439" max="1439" step="1" id="bc676Offset" inputmode="numeric"><button type="button" id="bc676Apply">Apply</button></div><small>−60 = previous day, 11:00 PM · 0 = 12:00 AM · +60 = 1:00 AM</small><span id="bc676Error" role="status"></span></div><div id="bc676Hint" class="bc676Hint"></div><details class="bc676Guide"><summary>How to Read BCP</summary><p>हर समय चक्र में एक भाव सक्रिय रहता है। प्रथम वर्ष में प्रथम भाव, दूसरे वर्ष में द्वितीय भाव, और इसी क्रम में आगे के वर्ष चलते हैं। मासिक और छोटे समय चक्रों के सक्रिय भाव अलग-अलग रंगों से दिखते हैं। Checkbox से चुने हुए भाव कुंडली में देखें।</p><p><b>अध्ययन सुझाव:</b> सक्रिय भाव का उसके अरूढ़ (Arudha) और अर्गला (Argala) के संदर्भ में अध्ययन करने से गहन विश्लेषण में सहायता मिल सकती है।</p></details>` ,cycleSwipe.panes[0]);bc676Panel.id='bc676Panel';sc642Layout.before(bc676Panel);
 function bc676RefreshControls(){const m=bc676Prefs.method;$('bc676Method').value=m;$('bc676Manual').hidden=m!=='manual';$('bc676Hint').textContent=m==='author'?'लेखक के व्यक्तिगत ज्योतिषीय शोध पर आधारित पद्धति · पिछली रात 11:00 PM से गणना।':m==='fixed'?'English Calendar · निर्धारित तारीख की रात 12:00 AM से गणना।':'अपनी अध्ययन पद्धति के अनुसार आधी रात से समय का अंतर निर्धारित करें।';}
@@ -15404,5 +15404,212 @@ body>section .makanTradDir{
     padding: 1px 3px !important;
     line-height: 1.1 !important;
   }
+  .la-ai-box {
+    margin: 0 0 10px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #d4bc90;
+    background: linear-gradient(180deg, #fffdf8 0%, #fbf3e4 100%);
+    box-shadow: 0 2px 6px rgba(101, 29, 38, 0.06);
+    display: grid;
+    gap: 7px;
+  }
+  .la-ai-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .la-ai-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 6px 12px !important;
+    border-radius: 8px !important;
+    border: 1px solid #54151d !important;
+    background: linear-gradient(135deg, #8b2630 0%, #651d26 100%) !important;
+    color: #fff8eb !important;
+    font-size: 12px !important;
+    font-weight: 750 !important;
+    cursor: pointer !important;
+    width: auto !important;
+    margin: 0 !important;
+    box-shadow: 0 2px 6px rgba(101, 29, 38, 0.2) !important;
+  }
+  .la-ai-btn:hover { filter: brightness(1.06); }
+  .la-ai-btn:disabled { opacity: 0.65; cursor: wait !important; }
+  .la-ai-q {
+    flex: 1 1 160px;
+    min-width: 0;
+    padding: 5px 8px !important;
+    border-radius: 7px !important;
+    border: 1px solid #d4bc90 !important;
+    background: #ffffff !important;
+    color: #2b1518 !important;
+    font-size: 11.5px !important;
+    margin: 0 !important;
+  }
+  .la-ai-out {
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #e5d5b5;
+    background: #ffffff;
+    color: #2b1518;
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+  .la-ai-out[hidden] { display: none !important; }
+  .la-ai-meta { font-size: 10px; color: #7a5833; font-weight: 700; margin-bottom: 4px; }
 </style>
+<script>
+(function () {
+  if (window.__laAiInsightsInit) return;
+  window.__laAiInsightsInit = true;
+
+  function detectLang() {
+    const sel = document.getElementById("la759QuickLang");
+    const v = sel ? sel.value : (localStorage.getItem("la_lang") || "हिंदी");
+    if (v === "English" || v === "en") return "en";
+    if (v === "मराठी" || v === "mr") return "mr";
+    return "hi";
+  }
+
+  function buildFallback(chart, lang) {
+    if (!chart || !Array.isArray(chart.planets) || !chart.planets.length) {
+      return lang === "en"
+        ? "• Chart summary ready. Open any birth/prashna chart to view planetary house placements."
+        : "• कुंडली सारांश तैयार है। ग्रहों की भाव स्थिति देखने के लिए कोई कुंडली खोलें।";
+    }
+    const signsHi = ["मेष","वृषभ","मिथुन","कर्क","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुंभ","मीन"];
+    const signsEn = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+    const ascName = (lang === "en" ? signsEn : signsHi)[chart.ascSign % 12] || "";
+    const topPlanets = chart.planets.slice(0, 5).map(p => `${p.name} (H${p.house})`).join(", ");
+    return lang === "en"
+      ? `• Ascendant: ${ascName}\n• Key Placements: ${topPlanets}\n• Tip: Focus on active Dasha lord house & strength.`
+      : `• लग्न: ${ascName}\n• मुख्य ग्रह स्थिति: ${topPlanets}\n• सुझाव: वर्तमान सक्रिय दशा के स्वामी व भाव के अनुसार उपाय करें।`;
+  }
+
+  function collectContext(host) {
+    let chart = null;
+    try {
+      if (typeof window.la701ActiveDivChart === "function") chart = window.la701ActiveDivChart();
+    } catch (_) {}
+    const secTitle = document.querySelector("section:not([hidden]) h2, .jvHero h2, .exHead h2")?.textContent?.trim() || "Kundali";
+    const panelText = (host?.innerText || "").replace(/\s+/g, " ").trim().slice(0, 1200);
+    return {
+      section: secTitle,
+      ascSign: chart?.ascSign ?? null,
+      planets: Array.isArray(chart?.planets) ? chart.planets.map(p => ({ name: p.name, house: p.house, sign: p.signIdx, deg: p.deg })) : [],
+      visibleSummary: panelText
+    };
+  }
+
+  async function runAiInsights(box, host) {
+    const btn = box.querySelector(".la-ai-btn");
+    const inp = box.querySelector(".la-ai-q");
+    const out = box.querySelector(".la-ai-out");
+    const lang = detectLang();
+    const question = (inp?.value || "").trim();
+    btn.disabled = true;
+    out.hidden = false;
+    out.innerHTML = `<div class="la-ai-meta">✨ ${lang === "en" ? "Analyzing with AI..." : "AI विश्लेषण तैयार हो रहा है..."}</div>`;
+
+    const chartData = collectContext(host);
+    const sig = JSON.stringify({ s: chartData.section, a: chartData.ascSign, p: chartData.planets.slice(0, 9) });
+    let hash = 0;
+    for (let i = 0; i < sig.length; i++) hash = ((hash << 5) - hash + sig.charCodeAt(i)) | 0;
+    const cacheKey = question ? "" : `ai_${lang}_${Math.abs(hash)}`;
+
+    try {
+      const baseUrl = (window.SUPABASE_URL || window.LAL_SUPABASE_CONFIG?.url || "").replace(/\/$/, "");
+      const anonKey = window.SUPABASE_ANON_KEY || window.LAL_SUPABASE_CONFIG?.anonKey || "";
+      if (!baseUrl || !anonKey) throw new Error("Supabase config missing");
+
+      const res = await fetch(`${baseUrl}/functions/v1/astro-ai`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": anonKey,
+          "Authorization": `Bearer ${anonKey}`
+        },
+        body: JSON.stringify({ chartData, question, lang, cacheKey })
+      });
+      const json = await res.json();
+      if (!res.ok || !json?.answer) throw new Error(json?.error || `HTTP ${res.status}`);
+
+      out.textContent = "";
+      const meta = document.createElement("div");
+      meta.className = "la-ai-meta";
+      meta.textContent = json.cached
+        ? (lang === "en" ? "✨ AI Insights (Cached)" : "✨ AI संक्षिप्त विश्लेषण (कैश से)")
+        : (lang === "en" ? "✨ AI Insights" : "✨ AI संक्षिप्त विश्लेषण");
+      const body = document.createElement("div");
+      body.textContent = json.answer;
+      out.append(meta, body);
+    } catch (_) {
+      out.textContent = "";
+      const meta = document.createElement("div");
+      meta.className = "la-ai-meta";
+      meta.textContent = lang === "en" ? "✨ Quick Chart Summary" : "✨ संक्षिप्त कुंडली सारांश";
+      const body = document.createElement("div");
+      body.textContent = buildFallback(chartData, lang);
+      out.append(meta, body);
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  function createAiBox(host, key) {
+    const box = document.createElement("div");
+    box.className = "la-ai-box";
+    box.dataset.laAiKey = key;
+    const lang = detectLang();
+    box.innerHTML = `
+      <div class="la-ai-top">
+        <button type="button" class="la-ai-btn"><span>✨</span><span>${lang === "en" ? "Get AI Insights" : "Get AI Insights"}</span></button>
+        <input type="text" class="la-ai-q" placeholder="${lang === "en" ? "Ask a question (optional)..." : "कोई सवाल पूछें (वैकल्पिक)..."}">
+      </div>
+      <div class="la-ai-out" hidden></div>
+    `;
+    box.querySelector(".la-ai-btn").onclick = () => runAiInsights(box, host);
+    return box;
+  }
+
+  function mountAiBoxes() {
+    const targets = [
+      ["vedic", document.querySelector("#vg651Host .vg649Workspace > .vg649Panel:nth-of-type(2)"), "prepend"],
+      ["kp", document.querySelector("#exOut .kp647Right"), "prepend"],
+      ["dasha", document.querySelector("#jvaOut .ds656Right"), "prepend"],
+      ["sbc", document.querySelector("#sbcOut .sbc753Right"), "prepend"],
+      ["bcp", document.querySelector("#sc642Layout #cycleRows"), "prepend"],
+      ["transit", document.querySelector('#gcPositionView .gc747SecCard[data-gc747-card="timing"]'), "before"],
+      ["pair", document.querySelector(".la741PairHost .la741Right, .lk660Right"), "prepend"]
+    ];
+    for (const [key, el, mode] of targets) {
+      if (!el) continue;
+      if (mode === "before") {
+        if (!el.previousElementSibling?.classList?.contains("la-ai-box")) {
+          el.before(createAiBox(el.parentElement, key));
+        }
+      } else {
+        if (!el.querySelector(":scope > .la-ai-box")) {
+          el.prepend(createAiBox(el, key));
+        }
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(mountAiBoxes, 300);
+      setInterval(mountAiBoxes, 2000);
+    });
+  } else {
+    setTimeout(mountAiBoxes, 300);
+    setInterval(mountAiBoxes, 2000);
+  }
+})();
+</script>
 <!-- Lal Astro 3-View Role-Based Home Layout End -->
