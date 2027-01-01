@@ -13609,20 +13609,33 @@ body>section .makanTradDir{
       '<span id="la-qs-nak">' + panch.nak + '</span>' +
       '</div>';
 
-    wrap.dataset.laRoleSig = active + "|" + statusTxt;
+    const buildSecCards = v => v.cards.map(function (c) {
+      return '<button type="button" class="la-role-card" data-role-tool="' + c.k + '"><span class="la-role-ico" aria-hidden="true">' + c.icon + '</span><strong>' + c.title + '</strong><small>' + c.sub + '</small></button>';
+    }).join("");
+
+    const vGen = VIEWS.general;
+    const vAst = VIEWS.astrologer;
+    wrap.dataset.laRoleSig = "stacked|" + statusTxt;
     wrap.innerHTML =
       '<div id="la-role-panel-banner">' +
-      '<div class="la-banner-main"><h2>' + view.bannerTitle + '</h2><p>' + view.bannerDesc + '</p>' + bannerPanchangHtml + '</div>' +
+      '<div class="la-banner-main"><h2>' + vGen.bannerTitle + '</h2><p>' + vGen.bannerDesc + '</p>' + bannerPanchangHtml + '</div>' +
       '<div class="la-banner-right">' +
       '<div class="la-banner-meta">' +
       (isPaid ? '<span class="la-qs-badge-ok">👑 ' + statusTxt + '</span>' : '<button type="button" id="la-qs-upgrade-btn" class="la-qs-upbtn">🚀 अपग्रेड · ' + statusTxt + '</button>') +
       '</div>' +
-      '<button type="button" class="la-role-cta" data-role-tool="' + view.ctaKey + '">' + view.ctaLabel + '</button>' +
+      '<button type="button" class="la-role-cta" data-role-tool="' + vGen.ctaKey + '">' + vGen.ctaLabel + '</button>' +
       '</div>' +
       '</div>' +
-      '<div id="la-role-tabs" role="tablist" aria-label="User View Selector">' + tabsHtml + '</div>' +
-      '<div id="la-role-grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">' + cardsHtml + '</div>' +
-      '<div style="display:flex;justify-content:flex-end;margin-top:8px;"><button type="button" class="la-ac-chip" data-role-tool="' + view.viewMoreKey + '" style="background:#fffdf8!important;border-color:#c99b32!important;color:#651d26!important;padding:5px 12px!important;">' + view.viewMoreLabel + '</button></div>';
+      '<div id="la-role-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px;">' + buildSecCards(vGen) + '</div>' +
+      '<div style="display:flex;justify-content:flex-end;margin:6px 0 14px;"><button type="button" class="la-ac-chip" data-role-tool="' + vGen.viewMoreKey + '" style="background:#fffdf8!important;border-color:#c99b32!important;color:#651d26!important;padding:5px 12px!important;">' + vGen.viewMoreLabel + '</button></div>' +
+      '<div id="la-role-panel-banner" style="background:linear-gradient(135deg,#5c1620 0%,#822126 100%)!important;margin-top:6px;">' +
+      '<div class="la-banner-main"><h2>' + vAst.bannerTitle + '</h2><p>' + vAst.bannerDesc + '</p></div>' +
+      '<div class="la-banner-right">' +
+      '<button type="button" class="la-role-cta" data-role-tool="' + vAst.ctaKey + '">' + vAst.ctaLabel + '</button>' +
+      '</div>' +
+      '</div>' +
+      '<div id="la-role-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px;">' + buildSecCards(vAst) + '</div>' +
+      '<div style="display:flex;justify-content:flex-end;margin:6px 0 12px;"><button type="button" class="la-ac-chip" data-role-tool="' + vAst.viewMoreKey + '" style="background:#fffdf8!important;border-color:#c99b32!important;color:#651d26!important;padding:5px 12px!important;">' + vAst.viewMoreLabel + '</button></div>';
 
     wrap.querySelectorAll("[data-role-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -15854,15 +15867,16 @@ body>section .makanTradDir{
     border-color: #54151d !important;
   }
   .la-ac-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 10px !important;
   }
-  @media (max-width: 960px) {
-    .la-ac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 900px) {
+    .la-ac-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    #la-role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   }
   @media (max-width: 520px) {
-    .la-ac-grid { grid-template-columns: 1fr; }
+    .la-ac-grid { grid-template-columns: 1fr !important; }
   }
   .la-ac-card {
     background: #ffffff;
@@ -16272,18 +16286,18 @@ body>section .makanTradDir{
     sec.id = "la-astro-consult-sec";
     sec.setAttribute("aria-label", "Live Astrologer Consultation");
     sec.innerHTML = `
+      <div class="la-ac-head">
+        <div class="la-ac-title">
+          <h3>🔮 चुनें अपना एस्ट्रोलॉजर · लाइव परामर्श</h3>
+          <p style="color:#82654c;">वैदिक · लाल किताब · वास्तु · अंकशास्त्र · टैरो · रेकी — सीधे विशेषज्ञ से जुड़ें</p>
+        </div>
+      </div>
       <div class="la-ac-offer-banner">
         <div class="la-ac-offer-left">
           <strong>🌟 100% सीधा परामर्श · ज़ीरो प्लेटफॉर्म कमीशन · सत्यापित ज्योतिषी</strong>
           <span>✓ बिना किसी बिचौलिए के सीधे WhatsApp पर सलाह &nbsp;·&nbsp; ✓ किफायती शुल्क (FREE / ₹20 / ₹50 से शुरू) &nbsp;·&nbsp; ✓ 100% फ़ीस सीधे ज्योतिषी के खाते में</span>
         </div>
         <button type="button" class="la-ac-join" id="laAcJoinBtn" style="background:#ffe7ad!important;color:#5c1620!important;border-color:#ffe7ad!important;">✨ ज्योतिषी बनें (15-दिन फ्री ट्रायल)</button>
-      </div>
-      <div class="la-ac-head">
-        <div class="la-ac-title">
-          <h3>🔮 चुनें अपना एस्ट्रोलॉजर (लाइव परामर्श)</h3>
-          <p style="color:#82654c;">अपनी समस्या के अनुसार विशेषज्ञ चुनें—वैदिक, लाल किताब, वास्तु, अंकशास्त्र, टैरो व रेकी हीलिंग।</p>
-        </div>
       </div>
       <div class="la-ac-filters">
         <button type="button" class="la-ac-chip isActive" data-ac-flt="all">सभी</button>
