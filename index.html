@@ -15770,4 +15770,525 @@ body>section .makanTradDir{
   }
 })();
 </script>
+<style>
+  #la-astro-consult-sec {
+    margin: 16px auto 10px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1px solid #dcc39a;
+    background: linear-gradient(180deg, #fffdf8 0%, #faf1df 100%);
+    box-shadow: 0 4px 14px rgba(101, 29, 38, 0.07);
+    display: grid;
+    gap: 12px;
+  }
+  .la-ac-offer-banner {
+    background: linear-gradient(135deg, #651d26 0%, #8b2630 55%, #a14b1c 100%);
+    color: #fff8eb;
+    border-radius: 12px;
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    box-shadow: 0 3px 10px rgba(101, 29, 38, 0.18);
+  }
+  .la-ac-offer-left strong { display: block; font-size: 14px; color: #ffe7ad; }
+  .la-ac-offer-left span { display: block; font-size: 11.5px; color: #fff5e2; margin-top: 2px; }
+  .la-ac-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+  .la-ac-tag {
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #f8eed9;
+    border: 1px solid #dec28f;
+    color: #651d26;
+    font-size: 10.5px;
+    font-weight: 750;
+  }
+  .la-ac-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .la-ac-title h3 {
+    margin: 0;
+    font-size: 16.5px;
+    color: #5c1620;
+    font-weight: 850;
+  }
+  .la-ac-title p {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #6f4b2a;
+  }
+  .la-ac-join {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 7px 13px !important;
+    border-radius: 9px !important;
+    border: 1px solid #54151d !important;
+    background: linear-gradient(135deg, #8b2630 0%, #651d26 100%) !important;
+    color: #fff8eb !important;
+    font-size: 12px !important;
+    font-weight: 750 !important;
+    cursor: pointer !important;
+    white-space: nowrap;
+  }
+  .la-ac-filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .la-ac-chip {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 4px 10px !important;
+    border-radius: 8px !important;
+    border: 1px solid #d4bc90 !important;
+    background: #ffffff !important;
+    color: #58351c !important;
+    font-size: 11.5px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+  }
+  .la-ac-chip.isActive {
+    background: #651d26 !important;
+    color: #fff8eb !important;
+    border-color: #54151d !important;
+  }
+  .la-ac-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+    gap: 10px;
+  }
+  .la-ac-card {
+    background: #ffffff;
+    border: 1px solid #e2cfa9;
+    border-radius: 12px;
+    padding: 11px 12px;
+    display: grid;
+    gap: 8px;
+    box-shadow: 0 2px 6px rgba(88, 53, 28, 0.05);
+    transition: transform 0.14s ease, border-color 0.14s ease;
+  }
+  .la-ac-card:hover {
+    transform: translateY(-2px);
+    border-color: #9e222e;
+  }
+  .la-ac-card-top {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+  .la-ac-av {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #fdf2dc;
+    border: 1px solid #dec28f;
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    flex: 0 0 40px;
+    position: relative;
+  }
+  .la-ac-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    position: absolute;
+    right: -2px;
+    bottom: -2px;
+    border: 1.5px solid #fff;
+    background: #9ca3af;
+  }
+  .la-ac-dot.online { background: #16a34a; }
+  .la-ac-info { flex: 1; min-width: 0; }
+  .la-ac-info strong {
+    display: block;
+    font-size: 13.5px;
+    color: #2b1518;
+    line-height: 1.25;
+  }
+  .la-ac-info small {
+    display: block;
+    font-size: 11px;
+    color: #7c1c25;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .la-ac-meta {
+    font-size: 11px;
+    color: #5c4632;
+    line-height: 1.35;
+  }
+  .la-ac-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px dashed #ead8b8;
+  }
+  .la-ac-fee {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .la-ac-fee.free { background: #e8f7ef; color: #166534; border: 1px solid #a7dfc0; }
+  .la-ac-fee.paid { background: #fdf3df; color: #7c1c25; border: 1px solid #dec28f; }
+  .la-ac-chat {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 5px 11px !important;
+    border-radius: 7px !important;
+    border: 1px solid #15803d !important;
+    background: #16a34a !important;
+    color: #ffffff !important;
+    font-size: 11.5px !important;
+    font-weight: 750 !important;
+    cursor: pointer !important;
+  }
+  .la-ac-chat:hover { filter: brightness(0.95); }
+  .la-ac-modal-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(24, 12, 14, 0.58);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .la-ac-modal-bg[hidden] { display: none !important; }
+  .la-ac-modal {
+    width: 100%;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #fffdf8;
+    border: 1.5px solid #c99b32;
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    display: grid;
+    gap: 10px;
+  }
+  .la-ac-modal h4 { margin: 0; font-size: 15.5px; color: #5c1620; }
+  .la-ac-modal label { display: grid; gap: 3px; font-size: 11.5px; font-weight: 700; color: #4a301a; margin: 0 !important; }
+  .la-ac-modal input, .la-ac-modal select, .la-ac-modal textarea {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 7px 9px !important;
+    border-radius: 8px !important;
+    border: 1px solid #d4bc90 !important;
+    background: #ffffff !important;
+    font-size: 12.5px !important;
+    margin: 0 !important;
+  }
+  .la-ac-upi-box {
+    padding: 9px 10px;
+    border-radius: 9px;
+    background: #fdf3df;
+    border: 1px dashed #c99b32;
+    font-size: 12px;
+    color: #4a301a;
+    display: grid;
+    gap: 6px;
+  }
+</style>
+<script>
+(function () {
+  if (window.__laAstroConsultInit) return;
+  window.__laAstroConsultInit = true;
+
+  const SAMPLE_ASTROLOGERS = [
+    { id: null, name: "आचार्य राघव शर्मा", specialty: "वैदिक, लाल किताब", experience_years: 12, languages: "हिंदी, English", bio: "करियर, विवाह और लाल किताब के सरल घरेलू उपायों के विशेषज्ञ।", fee_inr: 0, upi_id: "", whatsapp_number: "919876543210", avatar_emoji: "🔱", rating: 4.9, is_online: true },
+    { id: null, name: "पंडित अनिरुद्ध जोशी", specialty: "KP, प्रश्न कुंडली", experience_years: 9, languages: "हिंदी, मराठी", bio: "सटीक समय निर्धारण, नौकरी व व्यापारिक निर्णय।", fee_inr: 20, upi_id: "aniruddh@upi", whatsapp_number: "919876543211", avatar_emoji: "🪐", rating: 4.8, is_online: true },
+    { id: null, name: "डॉ. मीरा कुलकर्णी", specialty: "वास्तु, अंकशास्त्र", experience_years: 11, languages: "हिंदी, मराठी, English", bio: "घर/ऑफिस वास्तु, नाम सुधार व न्यूमरोलॉजी।", fee_inr: 50, upi_id: "meera@upi", whatsapp_number: "919876543212", avatar_emoji: "🧭", rating: 4.9, is_online: true },
+    { id: null, name: "आचार्य विवेक त्रिपाठी", specialty: "भृगु चक्र, सर्वतोभद्र", experience_years: 15, languages: "हिंदी", bio: "वार्षिक गोचर, दशा और वेध आधारित गहन मार्गदर्शन।", fee_inr: 50, upi_id: "vivek@upi", whatsapp_number: "919876543213", avatar_emoji: "📜", rating: 5.0, is_online: true },
+    { id: null, name: "दिव्या शर्मा", specialty: "टैरो, रेकी हीलिंग", experience_years: 7, languages: "हिंदी, English", bio: "टैरो कार्ड रीडिंग, रिलेशनशिप व पॉजिटिव एनर्जी हीलिंग।", fee_inr: 20, upi_id: "divya@upi", whatsapp_number: "919876543214", avatar_emoji: "🔮", rating: 4.8, is_online: true },
+    { id: null, name: "शास्त्री कमल नयन", specialty: "पंचांग, मुहूर्त", experience_years: 8, languages: "हिंदी", bio: "गृह प्रवेश, व्यापार मुहूर्त व सामान्य उपाय।", fee_inr: 0, upi_id: "", whatsapp_number: "919876543215", avatar_emoji: "🪔", rating: 4.8, is_online: false }
+  ];
+
+  let astroList = SAMPLE_ASTROLOGERS.slice();
+  let activeFilter = "all";
+
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+
+  function supaCfg() {
+    return {
+      url: (window.SUPABASE_URL || window.LAL_SUPABASE_CONFIG?.url || "").replace(/\/$/, ""),
+      key: window.SUPABASE_ANON_KEY || window.LAL_SUPABASE_CONFIG?.anonKey || ""
+    };
+  }
+
+  async function fetchAstrologers(sec) {
+    const { url, key } = supaCfg();
+    if (!url || !key) return;
+    try {
+      const r = await fetch(`${url}/rest/v1/astrologers?status=eq.approved&order=is_online.desc,rating.desc`, {
+        headers: { apikey: key, Authorization: `Bearer ${key}` }
+      });
+      if (!r.ok) return;
+      const rows = await r.json();
+      if (Array.isArray(rows) && rows.length) {
+        astroList = rows;
+        renderCards(sec);
+      }
+    } catch (_) {}
+  }
+
+  function filteredList() {
+    if (activeFilter === "all") return astroList;
+    if (activeFilter === "free") return astroList.filter(a => !Number(a.fee_inr));
+    return astroList.filter(a => (a.specialty || "").toLowerCase().includes(activeFilter.toLowerCase()));
+  }
+
+  function renderCards(sec) {
+    const grid = sec.querySelector(".la-ac-grid");
+    if (!grid) return;
+    const items = filteredList();
+    if (!items.length) {
+      grid.innerHTML = '<div style="font-size:12.5px;color:#6f4b2a;padding:8px;">इस श्रेणी में अभी कोई एस्ट्रोलॉजर उपलब्ध नहीं है।</div>';
+      return;
+    }
+    grid.innerHTML = items.map((a, idx) => {
+      const fee = Number(a.fee_inr) || 0;
+      const feeTag = fee === 0 ? '<span class="la-ac-fee free">FREE</span>' : `<span class="la-ac-fee paid">₹${fee} · सीधा पे</span>`;
+      const tagsHtml = String(a.specialty || "वैदिक")
+        .split(/[,/·|]+| एवं | व /)
+        .map(t => t.trim())
+        .filter(Boolean)
+        .slice(0, 3)
+        .map(t => `<span class="la-ac-tag">${esc(t)}</span>`)
+        .join("");
+      return `
+        <article class="la-ac-card" data-ac-idx="${idx}">
+          <div class="la-ac-card-top">
+            <div class="la-ac-av">${esc(a.avatar_emoji || "🧘")}<span class="la-ac-dot ${a.is_online ? "online" : ""}" title="${a.is_online ? "ऑनलाइन" : "ऑफ़लाइन"}"></span></div>
+            <div class="la-ac-info">
+              <strong>${esc(a.name)} <span title="सत्यापित ज्योतिषी" style="color:#16a34a;font-size:12px;">✔</span></strong>
+              <small>${Number(a.experience_years || 5)}+ वर्ष अनुभव · ⭐ ${esc(a.rating || "4.8")}</small>
+            </div>
+          </div>
+          <div class="la-ac-tags">${tagsHtml}</div>
+          <div class="la-ac-meta">🗣️ ${esc(a.languages || "हिंदी")}<br>${esc(a.bio || "")}</div>
+          <div class="la-ac-foot">
+            ${feeTag}
+            <button type="button" class="la-ac-chat" data-ac-open="${idx}">💬 परामर्श लें</button>
+          </div>
+        </article>`;
+    }).join("");
+
+    grid.querySelectorAll("[data-ac-open]").forEach(btn => {
+      btn.onclick = () => openConsultModal(items[Number(btn.dataset.acOpen)]);
+    });
+  }
+
+  function ensureModals() {
+    let bg = document.getElementById("laAcModalBg");
+    if (bg) return bg;
+    bg = document.createElement("div");
+    bg.id = "laAcModalBg";
+    bg.className = "la-ac-modal-bg";
+    bg.hidden = true;
+    bg.onclick = e => { if (e.target === bg) bg.hidden = true; };
+    document.body.appendChild(bg);
+    return bg;
+  }
+
+  function openConsultModal(astro) {
+    const bg = ensureModals();
+    const fee = Number(astro.fee_inr) || 0;
+    const upiUri = astro.upi_id
+      ? `upi://pay?pa=${encodeURIComponent(astro.upi_id)}&pn=${encodeURIComponent(astro.name)}&am=${fee}&cu=INR&tn=${encodeURIComponent("LalAstro Consultation")}`
+      : "";
+    bg.innerHTML = `
+      <div class="la-ac-modal" role="dialog" aria-modal="true">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h4>${esc(astro.avatar_emoji || "🧘")} ${esc(astro.name)} से परामर्श</h4>
+          <button type="button" id="laAcCls" style="width:auto!important;padding:2px 8px!important;margin:0!important;border-radius:6px!important;">✕</button>
+        </div>
+        <div style="font-size:12px;color:#6f4b2a;">${esc(astro.specialty)} · शुल्क: <b>${fee === 0 ? "FREE" : "₹" + fee + " (100% सीधे ज्योतिषी के खाते में)"}</b></div>
+        ${fee > 0 ? `
+          <div class="la-ac-upi-box">
+            <div><b>सीधे ज्योतिषी की UPI ID:</b> <code>${esc(astro.upi_id || "उपलब्ध नहीं")}</code></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${astro.upi_id ? `<button type="button" id="laAcCopyUpi" style="width:auto!important;padding:4px 9px!important;margin:0!important;font-size:11px!important;">📋 UPI कॉपी करें</button>` : ""}
+              ${upiUri ? `<a href="${upiUri}" style="padding:4px 9px;border-radius:6px;background:#651d26;color:#fff8eb;text-decoration:none;font-size:11px;font-weight:700;">💳 UPI ऐप से ₹${fee} पे करें</a>` : ""}
+              ${astro.payment_link ? `<a href="${esc(astro.payment_link)}" target="_blank" rel="noopener" style="padding:4px 9px;border-radius:6px;background:#203745;color:#fff;text-decoration:none;font-size:11px;font-weight:700;">🔗 Payment Link</a>` : ""}
+            </div>
+            <label>पेमेंट के बाद UTR / Transaction ID (वैकल्पिक)<input type="text" id="laAcUtr" placeholder="जैसे: 401234567890"></label>
+          </div>
+        ` : ""}
+        <label>आपका नाम *<input type="text" id="laAcName" placeholder="अपना नाम लिखें"></label>
+        <label>आपका WhatsApp नंबर *<input type="tel" id="laAcPhone" placeholder="10 अंकों का मोबाइल नंबर"></label>
+        <label>आपका सवाल / जन्म विवरण *<textarea id="laAcQ" rows="3" placeholder="जन्म तिथि, समय, स्थान व अपना मुख्य सवाल लिखें..."></textarea></label>
+        <button type="button" id="laAcGo" class="la-ac-chat" style="width:100%!important;padding:9px!important;font-size:13px!important;">💬 कन्फ़र्म करें व WhatsApp चैट खोलें →</button>
+      </div>
+    `;
+    bg.hidden = false;
+    bg.querySelector("#laAcCls").onclick = () => { bg.hidden = true; };
+    const cp = bg.querySelector("#laAcCopyUpi");
+    if (cp) cp.onclick = () => { navigator.clipboard?.writeText(astro.upi_id); cp.textContent = "✓ कॉपी हो गया"; };
+
+    bg.querySelector("#laAcGo").onclick = async () => {
+      const cName = bg.querySelector("#laAcName").value.trim();
+      const cPhone = bg.querySelector("#laAcPhone").value.trim();
+      const cQ = bg.querySelector("#laAcQ").value.trim();
+      const utr = (bg.querySelector("#laAcUtr")?.value || "").trim();
+      if (!cName || !cQ) { alert("कृपया अपना नाम और सवाल लिखें।"); return; }
+
+      const { url, key } = supaCfg();
+      if (url && key) {
+        fetch(`${url}/rest/v1/astrologer_consultations`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", apikey: key, Authorization: `Bearer ${key}` },
+          body: JSON.stringify({
+            astrologer_id: astro.id || null,
+            astrologer_name: astro.name,
+            client_name: cName,
+            client_phone: cPhone,
+            question: cQ,
+            fee_inr: fee,
+            utr_ref: utr
+          })
+        }).catch(() => {});
+      }
+
+      const waNum = String(astro.whatsapp_number || "").replace(/\D/g, "");
+      const msg = `नमस्ते ${astro.name} जी,\nमैं LalAstro ऐप से परामर्श के लिए जुड़ रहा हूँ।\nनाम: ${cName}\nमोबाइल: ${cPhone || "-"}\nशुल्क: ${fee === 0 ? "Free" : "₹" + fee}${utr ? " (UTR: " + utr + ")" : ""}\nसवाल: ${cQ}`;
+      bg.hidden = true;
+      window.open(`https://wa.me/${waNum}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    };
+  }
+
+  function openJoinModal(sec) {
+    const bg = ensureModals();
+    bg.innerHTML = `
+      <div class="la-ac-modal" role="dialog" aria-modal="true">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h4>✨ ज्योतिषी बनें (15-दिन फ्री ट्रायल)</h4>
+          <button type="button" id="laAcCls2" style="width:auto!important;padding:2px 8px!important;margin:0!important;border-radius:6px!important;">✕</button>
+        </div>
+        <div style="font-size:11.5px;color:#6f4b2a;">0% कमीशन! क्लाइंट की पूरी फ़ीस सीधे आपकी UPI पर आएगी। पहले 15 दिन बिल्कुल फ्री।</div>
+        <label>पूरा नाम *<input type="text" id="laJName" placeholder="जैसे: आचार्य राजेंद्र शर्मा"></label>
+        <label>विशेषज्ञता *<input type="text" id="laJSpec" placeholder="जैसे: वैदिक, लाल किताब, वास्तु, KP"></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <label>अनुभव (वर्ष)<input type="number" id="laJExp" value="5" min="0"></label>
+          <label>परामर्श शुल्क (₹)<input type="number" id="laJFee" value="20" min="0" placeholder="0 = Free"></label>
+        </div>
+        <label>भाषाएँ<input type="text" id="laJLang" value="हिंदी, English"></label>
+        <label>आपकी UPI ID (सीधे पेमेंट पाने के लिए)<input type="text" id="laJUpi" placeholder="yourname@upi"></label>
+        <label>WhatsApp नंबर (91 सहित) *<input type="tel" id="laJWa" placeholder="9198XXXXXXXX"></label>
+        <label>सब्सक्रिप्शन प्लान
+          <select id="laJPlan">
+            <option value="trial_15d">15-दिन फ्री ट्रायल (₹0)</option>
+            <option value="monthly">मासिक प्लान (₹299/माह)</option>
+            <option value="yearly">वार्षिक प्लान (₹2499/वर्ष)</option>
+          </select>
+        </label>
+        <button type="button" id="laJSub" class="la-ac-join" style="width:100%!important;padding:9px!important;">रजिस्ट्रेशन सबमिट करें →</button>
+      </div>
+    `;
+    bg.hidden = false;
+    bg.querySelector("#laAcCls2").onclick = () => { bg.hidden = true; };
+    bg.querySelector("#laJSub").onclick = async () => {
+      const name = bg.querySelector("#laJName").value.trim();
+      const specialty = bg.querySelector("#laJSpec").value.trim() || "वैदिक ज्योतिष";
+      const experience_years = Number(bg.querySelector("#laJExp").value) || 5;
+      const fee_inr = Number(bg.querySelector("#laJFee").value) || 0;
+      const languages = bg.querySelector("#laJLang").value.trim() || "हिंदी";
+      const upi_id = bg.querySelector("#laJUpi").value.trim();
+      const whatsapp_number = bg.querySelector("#laJWa").value.trim().replace(/\D/g, "");
+      const plan_type = bg.querySelector("#laJPlan").value;
+      if (!name || !whatsapp_number) { alert("कृपया नाम और WhatsApp नंबर भरें।"); return; }
+
+      const { url, key } = supaCfg();
+      if (url && key) {
+        try {
+          const r = await fetch(`${url}/rest/v1/astrologers`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", apikey: key, Authorization: `Bearer ${key}` },
+            body: JSON.stringify({ name, specialty, experience_years, languages, fee_inr, upi_id, whatsapp_number, plan_type, status: "pending" })
+          });
+          if (!r.ok) throw new Error(await r.text());
+          alert("आपका रजिस्ट्रेशन प्राप्त हो गया है! एडमिन अप्रूवल के बाद आपका प्रोफाइल लाइव हो जाएगा।");
+          bg.hidden = true;
+          return;
+        } catch (err) {
+          alert("रजिस्ट्रेशन सेव करने में त्रुटि: " + (err?.message || err));
+          return;
+        }
+      }
+      alert("Supabase कनेक्शन उपलब्ध नहीं है।");
+    };
+  }
+
+  function mountAstroConsultSection() {
+    const home = document.getElementById("lal682Home");
+    const wrap = document.getElementById("la-role-view-wrap");
+    if (!home || !wrap) return;
+    if (document.getElementById("la-astro-consult-sec")) return;
+
+    const sec = document.createElement("section");
+    sec.id = "la-astro-consult-sec";
+    sec.setAttribute("aria-label", "Live Astrologer Consultation");
+    sec.innerHTML = `
+      <div class="la-ac-offer-banner">
+        <div class="la-ac-offer-left">
+          <strong>🌟 100% सीधा परामर्श · ज़ीरो प्लेटफॉर्म कमीशन · सत्यापित ज्योतिषी</strong>
+          <span>✓ बिना किसी बिचौलिए के सीधे WhatsApp पर सलाह &nbsp;·&nbsp; ✓ किफायती शुल्क (FREE / ₹20 / ₹50 से शुरू) &nbsp;·&nbsp; ✓ 100% राशि सीधे ज्योतिषी के खाते में</span>
+        </div>
+        <button type="button" class="la-ac-join" id="laAcJoinBtn" style="background:#ffe7ad!important;color:#5c1620!important;border-color:#ffe7ad!important;">✨ ज्योतिषी बनें (15-दिन फ्री ट्रायल)</button>
+      </div>
+      <div class="la-ac-head">
+        <div class="la-ac-title">
+          <h3>🔮 चुनें अपना एस्ट्रोलॉजर (लाइव परामर्श)</h3>
+          <p>अपनी समस्या के अनुसार विशेषज्ञ चुनें—वैदिक, लाल किताब, वास्तु, अंकशास्त्र, टैरो व रेकी हीलिंग।</p>
+        </div>
+      </div>
+      <div class="la-ac-filters">
+        <button type="button" class="la-ac-chip isActive" data-ac-flt="all">सभी</button>
+        <button type="button" class="la-ac-chip" data-ac-flt="free">Free</button>
+        <button type="button" class="la-ac-chip" data-ac-flt="वैदिक">वैदिक</button>
+        <button type="button" class="la-ac-chip" data-ac-flt="लाल किताब">लाल किताब</button>
+        <button type="button" class="la-ac-chip" data-ac-flt="वास्तु">वास्तु</button>
+        <button type="button" class="la-ac-chip" data-ac-flt="अंकशास्त्र">अंकशास्त्र</button>
+        <button type="button" class="la-ac-chip" data-ac-flt="टैरो">टैरो</button>
+        <button type="button" class="la-ac-chip" data-ac-flt="रेकी">रेकी</button>
+        <button type="button" class="la-ac-chip" data-ac-flt="KP">KP</button>
+      </div>
+      <div class="la-ac-grid"></div>
+    `;
+    wrap.insertAdjacentElement("afterend", sec);
+
+    sec.querySelector("#laAcJoinBtn").onclick = () => openJoinModal(sec);
+    sec.querySelectorAll("[data-ac-flt]").forEach(btn => {
+      btn.onclick = () => {
+        activeFilter = btn.dataset.acFlt;
+        sec.querySelectorAll("[data-ac-flt]").forEach(b => b.classList.toggle("isActive", b === btn));
+        renderCards(sec);
+      };
+    });
+
+    renderCards(sec);
+    fetchAstrologers(sec);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      setTimeout(mountAstroConsultSection, 350);
+      setInterval(mountAstroConsultSection, 2000);
+    });
+  } else {
+    setTimeout(mountAstroConsultSection, 350);
+    setInterval(mountAstroConsultSection, 2000);
+  }
+})();
+</script>
 <!-- Lal Astro 3-View Role-Based Home Layout End -->
