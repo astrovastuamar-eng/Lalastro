@@ -1787,7 +1787,7 @@ $('jvCompare').onclick=()=>{$('jvMixError').hidden=true;$('jvMixError').textCont
 let saved=el('section','<div class="la748SavedHero"><div><small>SAVED PROFILES</small><h2>Saved Kundali</h2><p id="la748SavedCount">कुल सेव कुंडली: 0</p></div><button type="button" id="la748AddNew" class="la748AddBtn">＋ नई कुंडली</button></div><div class="la748SavedToolbar"><input id="jvSearch" type="search" placeholder="नाम, नक्षत्र, राशि या जन्म तिथि खोजें…"></div><div id="jvSaved" class="la748SavedGrid"></div><div class="la748BackupBar"><button type="button" id="jvExport">⬇ Export Backup</button><label class="la748ImportLbl">⬆ Restore Backup<input type="file" id="jvImport" accept=".json"></label></div>',document.body);saved.id='la748SavedSection';let records=[];try{records=JSON.parse(localStorage.getItem('jv47charts')||'[]')}catch(e){}function persist(){localStorage.setItem('jv47charts',JSON.stringify(records));list();renderReminders()} $('jvSave').onclick=()=>{let name=prompt('Chart name');if(!name)return;let t=master.base;records.push({name,date:t.slice(0,10),time:t.slice(11),lat:master.lat,lon:master.lon,tz:master.tz,notes:''});persist()};$('jvExport').onclick=()=>{let txt=JSON.stringify(records);if(window.AndroidBackup)AndroidBackup.save('Jyotirvigyanam-charts.json',txt);else{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt]));a.download='charts.json';a.click()}};$('jvImport').onchange=async()=>{try{let r=JSON.parse(await $('jvImport').files[0].text());if(!Array.isArray(r)||r.some(x=>typeof x.name!=='string'||typeof x.date!=='string'||typeof x.time!=='string'))throw Error('Invalid backup');if(confirm('Replace saved charts?')){records=r;persist()}}catch(e){alert(e.message)}};
 let master={mode:'prashna',base:'',chart:null,lat:18.5204,lon:73.8567,tz:'Asia/Kolkata',node:'mean'}, active=-1, currentPage='home', entryMode='birth', birthProfile=null, editIndex=-1, entryBackPage='picker', lastBirthContext=null;
 let landing=el('section','<div class="jvHero"><small>LALASTRO</small><h2>Astrology Dashboard</h2><p>Choose your analysis module</p></div><div class="jvtiles" id="jvTiles"></div>',document.body), picker=el('section','<div class="jvHero"><small>JANM KUNDALI</small><h2>Select Person</h2><p>Open a saved chart or create a new one.</p></div><div class="jvactions"><button id="addPerson" type="button">＋ नई कुंडली</button> <button id="clearBirthSelection" type="button" hidden>चुनी कुंडली हटाएँ</button></div><p id="selectedBirthLabel" hidden></p><details id="savedPicker"><summary>Saved Kundali</summary><label>Search by name<input id="personSearch" type="search" placeholder="Search saved people"></label><div id="personList"></div></details>',document.body), individual=el('section','<div class="jvHero"><small>PERSONAL ANALYSIS</small><h2 id="individualTitle">Janm Kundali</h2><p id="personSummary"></p></div><div class="jvactions"><button id="editPerson">Edit Details</button><button id="refreshPerson">Refresh</button></div><div class="jvtiles" id="individualTiles"></div>',document.body);
-let varga=el('section','<h2>Varga Kundali</h2>',document.body), entry=el('section','<div class="jvHero"><small>CHART PROFILE</small><h2 id="entryTitle">Birth Details</h2><p>Enter accurate date, time and place.</p></div><label id="nameLabel">Full name<input id="personName" autocomplete="off"></label><label id="genderLabel">Gender <select id="personGender"><option value="">Select (optional)</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select></label>',document.body), extra=el('section','<h2 id="extraTitle"></h2><p>This module is not yet implemented.</p>',document.body);
+let varga=el('section','<h2>Varga Kundali</h2>',document.body), entry=el('section','<div class="jvHero"><small>CHART PROFILE</small><h2 id="entryTitle">Birth Details</h2><p>Enter accurate date, time and place.</p></div><label id="nameLabel">Full name<input id="personName" autocomplete="off" placeholder="नाम दर्ज करें..."></label><label id="genderLabel">Gender <select id="personGender"><option value="">Select (optional)</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select></label>',document.body), extra=el('section','<h2 id="extraTitle"></h2><p>This module is not yet implemented.</p>',document.body);
 let cards=dash.querySelectorAll('.jvcard');varga.append(cards[1]);dash.querySelector('.jvgrid').style.gridTemplateColumns='1fr';dash.querySelector('small')?.remove();$('jvLal').hidden=true;$('jvCycle').hidden=true;$('jvSave').hidden=true;
 for(let e of [$('birthDate').closest('.grid'),$('birthReadable'),$('advanced'),$('generate').parentElement])entry.append(e);
 $('generate').before(el('label','<input type="checkbox" id="saveProfile"> Save Details',entry));
@@ -13288,7 +13288,7 @@ body>section .makanTradDir{
       cards: [
         { k: "panchang", icon: "📅", title: "दैनिक पंचांग", sub: "तिथि, नक्षत्र, योग, राहुकाल" },
         { k: "grahGochar", icon: "🪐", title: "ग्रह गोचर (आगामी)", sub: "राशि व नक्षत्र परिवर्तन समय" },
-        { k: "transit", icon: "🌙", title: "वर्तमान गोचर स्थिति", sub: "लाइव ग्रह व चंद्र गोचर" },
+        { k: "grahGochar", icon: "🌙", title: "वर्तमान गोचर स्थिति", sub: "प्लैनेटरी ट्रांज़िट शेड्यूल" },
         { k: "muh", icon: "⏰", title: "मुहूर्त व होरा", sub: "आज के शुभ समय व चौघड़िया" },
         { k: "prashna", icon: "🔮", title: "प्रश्न कुंडली", sub: "तुरंत प्रश्न विचार व उत्तर" },
         { k: "match", icon: "💞", title: "कुंडली मिलान", sub: "विवाह व गुण मिलान अनुरोध" },
@@ -13915,4 +13915,374 @@ body>section .makanTradDir{
     color: #392700 !important;
   }
 </style>
+<style id="la-birth-modal-polish">
+  #vg655Dialog {
+    border: 1.5px solid #c99b32 !important;
+    border-radius: 16px !important;
+    background: #fffdf8 !important;
+    box-shadow: 0 18px 48px rgba(20, 38, 52, 0.28) !important;
+    max-width: min(560px, 94vw) !important;
+    width: 100% !important;
+    padding: 18px !important;
+  }
+  #vg655Dialog::backdrop {
+    background: rgba(16, 33, 46, 0.62) !important;
+    backdrop-filter: blur(3px);
+  }
+  #vg655Dialog .vg655ModalHead strong {
+    color: #701522 !important;
+    font-size: 19px !important;
+    font-weight: 850 !important;
+  }
+  #vg655Dialog #vg655Form section {
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 4px 0 0 !important;
+    margin: 0 !important;
+  }
+  #vg655Dialog #vg655Form .jvHero {
+    display: none !important;
+  }
+  #vg655Dialog #vg655Form .grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+  @media (max-width: 520px) {
+    #vg655Dialog #vg655Form .grid {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  #vg655Dialog #nameLabel,
+  #vg655Dialog #genderLabel {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5b4319;
+  }
+  #vg655Dialog #personName {
+    margin-top: 4px;
+    border-radius: 10px !important;
+    border: 1.5px solid #d4b87c !important;
+    background: #fff !important;
+    padding: 10px 12px !important;
+  }
+  .la-gender-pills {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+  }
+  .la-gender-pill {
+    width: auto !important;
+    flex: 1 1 0;
+    min-width: 90px;
+    padding: 8px 10px !important;
+    border-radius: 999px !important;
+    border: 1.5px solid #d4b87c !important;
+    background: #fffaf0 !important;
+    color: #203b49 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    transition: all .15s ease;
+  }
+  .la-gender-pill.is-active {
+    background: linear-gradient(135deg, #701522, #962233) !important;
+    color: #fff8e7 !important;
+    border-color: #701522 !important;
+    box-shadow: 0 3px 10px rgba(112, 21, 34, 0.22);
+  }
+  .la-sr-select {
+    position: absolute !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    width: 0 !important;
+    height: 0 !important;
+  }
+  #vg655Dialog #place {
+    display: none !important;
+  }
+  .la-place-box {
+    grid-column: 1 / -1 !important;
+    position: relative;
+  }
+  .la-place-row {
+    display: flex;
+    gap: 6px;
+    align-items: stretch;
+    margin-top: 4px;
+  }
+  .la-place-row input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border-radius: 10px !important;
+    border: 1.5px solid #d4b87c !important;
+    background: #fff !important;
+    padding: 10px 12px !important;
+    font-size: 13.5px !important;
+  }
+  .la-place-auto {
+    width: auto !important;
+    flex: none;
+    padding: 0 12px !important;
+    border-radius: 10px !important;
+    background: #f6ead0 !important;
+    border: 1.5px solid #c99b32 !important;
+    color: #4a3512 !important;
+    font-size: 12px !important;
+    font-weight: 800 !important;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .la-place-auto:hover {
+    background: #eedbb2 !important;
+  }
+  .la-place-results {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 40;
+    background: #fffdf8;
+    border: 1.5px solid #c99b32;
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba(20, 38, 52, 0.22);
+    max-height: 220px;
+    overflow: auto;
+    display: grid;
+  }
+  .la-place-results[hidden] {
+    display: none !important;
+  }
+  .la-place-opt {
+    text-align: left !important;
+    padding: 9px 12px !important;
+    border: 0 !important;
+    border-bottom: 1px solid #f0e3c6 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    color: #1f3948 !important;
+    font-size: 12.5px !important;
+    font-weight: 650 !important;
+    cursor: pointer;
+  }
+  .la-place-opt:hover {
+    background: #fdf3dc !important;
+  }
+  .la-place-opt small {
+    display: block;
+    font-size: 10.5px;
+    color: #7c602e;
+    font-weight: 600;
+  }
+  #vg655Dialog #generate {
+    background: linear-gradient(135deg, #701522, #962233) !important;
+    color: #fff8e7 !important;
+    border: 1.5px solid #c99b32 !important;
+    border-radius: 12px !important;
+    padding: 12px 16px !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    box-shadow: 0 6px 18px rgba(112, 21, 34, 0.22);
+  }
+  #vg655Dialog #birthReadable {
+    background: #f8f0dc;
+    border: 1px solid #dec184;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    margin: 8px 0;
+  }
+</style>
+<script>
+(function () {
+  function initBirthFormEnhancements() {
+    const genderSel = document.getElementById("personGender");
+    const genderLbl = document.getElementById("genderLabel");
+    if (genderSel && genderLbl && !genderLbl.querySelector(".la-gender-pills")) {
+      genderSel.classList.add("la-sr-select");
+      const pills = document.createElement("div");
+      pills.className = "la-gender-pills";
+      [
+        { val: "Male", label: "👨 Male" },
+        { val: "Female", label: "👩 Female" },
+        { val: "Prefer not to say", label: "Prefer not to say" }
+      ].forEach(function (opt) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "la-gender-pill";
+        b.dataset.gval = opt.val;
+        b.textContent = opt.label;
+        b.onclick = function () {
+          genderSel.value = genderSel.value === opt.val ? "" : opt.val;
+          genderSel.dispatchEvent(new Event("change", { bubbles: true }));
+          syncGenderPills();
+        };
+        pills.appendChild(b);
+      });
+      genderLbl.appendChild(pills);
+      function syncGenderPills() {
+        pills.querySelectorAll(".la-gender-pill").forEach(function (btn) {
+          btn.classList.toggle("is-active", genderSel.value === btn.dataset.gval);
+        });
+      }
+      genderSel.addEventListener("change", syncGenderPills);
+      setInterval(syncGenderPills, 500);
+    }
+
+    const placeSel = document.getElementById("place");
+    const placeLbl = placeSel ? placeSel.closest("label") : null;
+    if (placeSel && placeLbl && !placeLbl.querySelector("#laPlaceSearch")) {
+      placeLbl.classList.add("la-place-box");
+      const row = document.createElement("div");
+      row.className = "la-place-row";
+      const inp = document.createElement("input");
+      inp.type = "search";
+      inp.id = "laPlaceSearch";
+      inp.autocomplete = "off";
+      inp.placeholder = "शहर या देश लिखें (जैसे Mumbai, London, Dubai...)";
+      const autoBtn = document.createElement("button");
+      autoBtn.type = "button";
+      autoBtn.id = "laPlaceAuto";
+      autoBtn.className = "la-place-auto";
+      autoBtn.textContent = "📍 Auto";
+      autoBtn.title = "वर्तमान लोकेशन स्वतः पहचानें";
+      const resBox = document.createElement("div");
+      resBox.id = "laPlaceResults";
+      resBox.className = "la-place-results";
+      resBox.hidden = true;
+      row.append(inp, autoBtn);
+      placeLbl.append(row, resBox);
+
+      function syncInputFromSelect() {
+        if (document.activeElement === inp) return;
+        const opt = placeSel.options[placeSel.selectedIndex];
+        if (opt && opt.textContent) {
+          inp.value = opt.textContent;
+        }
+      }
+      syncInputFromSelect();
+      placeSel.addEventListener("change", syncInputFromSelect);
+      setInterval(syncInputFromSelect, 600);
+
+      function applyLocation(label, lat, lon, tz) {
+        const val = lat + "," + lon + "," + tz;
+        let opt = [...placeSel.options].find(o => o.value === val);
+        if (!opt) {
+          opt = new Option(label, val, true, true);
+          placeSel.add(opt);
+        }
+        placeSel.value = val;
+        const gcPlace = document.getElementById("gcPlace");
+        if (gcPlace) {
+          let gOpt = [...gcPlace.options].find(o => o.value === val);
+          if (!gOpt) gcPlace.add(new Option(label, val));
+        }
+        const latEl = document.getElementById("lat"), lonEl = document.getElementById("lon"), tzEl = document.getElementById("tz");
+        if (latEl) latEl.value = lat;
+        if (lonEl) lonEl.value = lon;
+        if (tzEl) tzEl.value = tz;
+        inp.value = label;
+        resBox.hidden = true;
+        placeSel.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+
+      function renderOptions(items) {
+        resBox.replaceChildren();
+        if (!items.length) {
+          resBox.hidden = true;
+          return;
+        }
+        items.forEach(function (it) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "la-place-opt";
+          b.innerHTML = it.label + "<small>" + it.tz + " · " + Number(it.lat).toFixed(2) + ", " + Number(it.lon).toFixed(2) + "</small>";
+          b.onclick = function () { applyLocation(it.label, it.lat, it.lon, it.tz); };
+          resBox.appendChild(b);
+        });
+        resBox.hidden = false;
+      }
+
+      let geoTimer = null;
+      inp.addEventListener("input", function () {
+        const q = inp.value.trim();
+        if (!q) { resBox.hidden = true; return; }
+        const ql = q.toLowerCase();
+        const localMatches = [...placeSel.options]
+          .filter(o => o.textContent.toLowerCase().includes(ql))
+          .slice(0, 6)
+          .map(o => {
+            const [la, lo, tz] = o.value.split(",");
+            return { label: o.textContent, lat: la, lon: lo, tz: tz || "Asia/Kolkata" };
+          });
+        renderOptions(localMatches);
+        clearTimeout(geoTimer);
+        if (q.length < 2) return;
+        geoTimer = setTimeout(async function () {
+          try {
+            const r = await fetch("https://geocoding-api.open-meteo.com/v1/search?name=" + encodeURIComponent(q) + "&count=8&language=en&format=json");
+            const data = await r.json();
+            if (!data || !Array.isArray(data.results)) return;
+            const remote = data.results.map(x => ({
+              label: [x.name, x.admin1, x.country].filter(Boolean).join(", "),
+              lat: Number(x.latitude).toFixed(4),
+              lon: Number(x.longitude).toFixed(4),
+              tz: x.timezone || "UTC"
+            }));
+            const seen = new Set(remote.map(x => x.label.toLowerCase()));
+            const merged = [...remote, ...localMatches.filter(x => !seen.has(x.label.toLowerCase()))].slice(0, 8);
+            if (document.activeElement === inp || inp.value.trim() === q) {
+              renderOptions(merged);
+            }
+          } catch (_) {}
+        }, 260);
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!placeLbl.contains(e.target)) resBox.hidden = true;
+      });
+
+      autoBtn.addEventListener("click", function () {
+        if (!navigator.geolocation) {
+          alert("इस ब्राउज़र में ऑटो-डिटेक्ट उपलब्ध नहीं है। कृपया शहर का नाम टाइप करें।");
+          return;
+        }
+        autoBtn.disabled = true;
+        autoBtn.textContent = "⏳...";
+        navigator.geolocation.getCurrentPosition(async function (pos) {
+          const lat = pos.coords.latitude.toFixed(4);
+          const lon = pos.coords.longitude.toFixed(4);
+          const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Kolkata";
+          let label = "Current Location (" + lat + ", " + lon + ")";
+          try {
+            const r = await fetch("https://nominatim.openstreetmap.org/reverse?format=json&lat=" + lat + "&lon=" + lon);
+            const j = await r.json();
+            const a = j && j.address;
+            if (a) {
+              const city = a.city || a.town || a.village || a.state_district || a.state;
+              label = [city, a.state, a.country].filter(Boolean).join(", ") || label;
+            }
+          } catch (_) {}
+          applyLocation(label, lat, lon, tz);
+          autoBtn.disabled = false;
+          autoBtn.textContent = "📍 Auto";
+        }, function () {
+          autoBtn.disabled = false;
+          autoBtn.textContent = "📍 Auto";
+          alert("लोकेशन अनुमति नहीं मिली। कृपया शहर का नाम टाइप करके चुनें।");
+        }, { timeout: 8000 });
+      });
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initBirthFormEnhancements);
+  } else {
+    initBirthFormEnhancements();
+  }
+})();
+</script>
 <!-- Lal Astro 3-View Role-Based Home Layout End -->
