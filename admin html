@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LalAstro Admin Panel</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./config.js"></script>
+  <style>
+    :root { --bg:#0f172a; --card:#1e293b; --border:#334155; --text:#f8fafc; --muted:#94a3b8; --accent:#f59e0b; --green:#10b981; --red:#ef4444; --blue:#3b82f6; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    header { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:14px 20px; background:var(--card); border-bottom:1px solid var(--border); flex-wrap:wrap; }
+    header h1 { margin:0; font-size:18px; color:var(--accent); }
+    .container { max-width:1120px; margin:20px auto; padding:0 16px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px; margin-bottom:18px; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+    .tab-btn { padding:10px 16px; border:1px solid var(--border); background:var(--card); color:var(--text); border-radius:8px; cursor:pointer; font-weight:600; }
+    .tab-btn.active { background:var(--accent); color:#0f172a; border-color:var(--accent); }
+    .btn { padding:8px 12px; border:none; border-radius:6px; cursor:pointer; font-weight:600; font-size:13px; color:#fff; background:var(--blue); text-decoration:none; display:inline-block; }
+    .btn-green { background:var(--green); } .btn-red { background:var(--red); } .btn-amber { background:var(--accent); color:#0f172a; } .btn-sm { padding:5px 9px; font-size:12px; }
+    input, select { width:100%; padding:9px 11px; border-radius:6px; border:1px solid var(--border); background:#0f172a; color:var(--text); margin-top:4px; margin-bottom:12px; }
+    label { font-size:13px; color:var(--muted); font-weight:600; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:700; }
+    .b-prem { background:rgba(16,185,129,0.2); color:#34d399; } .b-free { background:rgba(148,163,184,0.2); color:#cbd5e1; } .b-admin { background:rgba(245,158,11,0.2); color:#fbbf24; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px; }
+    .hidden { display:none !important; } .table-wrap { overflow-x:auto; }
+    .msg { padding:10px 12px; border-radius:6px; margin-bottom:12px; font-size:13px; }
+    .msg-ok { background:rgba(16,185,129,0.2); color:#6ee7b7; } .msg-err { background:rgba(239,68,68,0.2); color:#fca5a5; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>LalAstro Admin Panel</h1>
+    <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+      <a class="btn btn-sm" href="./index.html">Open App</a>
+      <div id="adminInfo" class="hidden">
+        <span id="adminEmailLabel" style="margin-right:8px; font-size:13px; color:#94a3b8;"></span>
+        <button class="btn btn-red btn-sm" onclick="logoutAdmin()">Logout</button>
+      </div>
+    </div>
+  </header>
+  <div class="container">
+    <div id="statusBox" class="msg hidden"></div>
+    <div id="loginView" class="card" style="max-width:430px; margin:40px auto;">
+      <h2 style="margin-top:0;">Admin Login</h2>
+      <p style="font-size:13px; color:#94a3b8;">Pehli baar setup kar rahe hain toh Register First Admin button use karein.</p>
+      <label>Admin Email</label>
+      <input type="email" id="loginEmail" value="astrovastu.amar@gmail.com" />
+      <label>Password (min 6 characters)</label>
+      <input type="password" id="loginPass" placeholder="********" />
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-amber" onclick="loginAdmin()">Login</button>
+        <button class="btn" onclick="registerFirstAdmin()">Register First Admin</button>
+      </div>
+    </div>
+    <div id="dashView" class="hidden">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('users', this)">Users & Premium</button>
+        <button class="tab-btn" onclick="switchTab('access', this)">Access Rules</button>
+        <button class="tab-btn" onclick="switchTab('payment', this)">Payment Link & Proofs</button>
+        <button class="tab-btn" onclick="switchTab('requests', this)">Client Requests</button>
+      </div>
+      <div id="tab-users" class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h3 style="margin:0;">Registered Users</h3>
+          <input type="text" id="userSearch" placeholder="Search Email / Name / Customer ID..." style="max-width:290px; margin:0;" oninput="renderUsers()" />
+        </div>
+        <div class="table-wrap" style="margin-top:12px;">
+          <table><thead><tr><th>Customer ID</th><th>Email / Name</th><th>Status</th><th>PDF Count</th><th>Premium Action</th></tr></thead><tbody id="usersBody"></tbody></table>
+        </div>
+      </div>
+      <div id="tab-access" class="card hidden">
+        <h3 style="margin-top:0;">Tool Access Rules (free / premium / admin / hidden)</h3>
+        <div id="accessList"></div>
+        <div class="grid-2" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
+          <div><label>Add Tool Key</label><input type="text" id="newRuleKey" placeholder="jaimini" /></div>
+          <div><label>Access Level</label><select id="newRuleVal"><option value="free">free</option><option value="premium">premium</option><option value="admin">admin</option><option value="hidden">hidden</option></select></div>
+        </div>
+        <button class="btn" onclick="addAccessRule()">+ Add Rule</button>
+        <button class="btn btn-green" onclick="saveAccessRules()">Save Access Rules</button>
+      </div>
+      <div id="tab-payment" class="card hidden">
+        <h3 style="margin-top:0;">Payment Link & Offer Settings</h3>
+        <div class="grid-2">
+          <div><label>Payment Link (BharatPe / MobiKwik / Paytm)</label><input type="url" id="payLink" placeholder="https://..." /></div>
+          <div><label>Plan Price (INR)</label><input type="text" id="payPrice" placeholder="499" /></div>
+          <div><label>Plan Duration (Days)</label><input type="number" id="payDays" placeholder="30" /></div>
+          <div><label>Trial Coupon Code</label><input type="text" id="payCoupon" placeholder="VASTU7" /></div>
+          <div><label>WhatsApp Number (91xxxxxxxxxx)</label><input type="text" id="payWhatsapp" placeholder="91..." /></div>
+        </div>
+        <label>Offer Banner Text</label>
+        <input type="text" id="payOffer" placeholder="Special Offer: Unlock all Astro + Vastu tools" />
+        <button class="btn btn-green" onclick="savePaymentSettings()">Save Payment Settings</button>
+        <h4 style="margin-top:24px;">Manual Payment Proofs</h4>
+        <div class="table-wrap"><table><thead><tr><th>Email</th><th>Amount</th><th>Days</th><th>UTR / Ref</th><th>Status</th><th>Action</th></tr></thead><tbody id="paymentsBody"></tbody></table></div>
+      </div>
+      <div id="tab-requests" class="card hidden">
+        <h3 style="margin-top:0;">Consultation & Support Requests</h3>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Client</th><th>Type</th><th>Details</th><th>Status & Notes</th></tr></thead><tbody id="requestsBody"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const rawCfg = window.LAL_SUPABASE_CONFIG || window.LALASTRO_SUPABASE_CONFIG || window.SUPABASE_CONFIG || {};
+    const url = rawCfg.url || rawCfg.supabaseUrl || rawCfg.SUPABASE_URL || "";
+    const anonKey = rawCfg.anonKey || rawCfg.publishableKey || rawCfg.supabaseAnonKey || rawCfg.SUPABASE_ANON_KEY || "";
+    function escAttr(s) { return String(s || "").replace(/"/g, "\x26quot;"); }
+    function showMsg(text, isErr = false) {
+      const box = document.getElementById("statusBox");
+      box.textContent = text;
+      box.className = "msg " + (isErr ? "msg-err" : "msg-ok");
+      box.classList.remove("hidden");
+      setTimeout(() => box.classList.add("hidden"), 6000);
+    }
+    const sb = (url && anonKey && !url.includes("YOUR_PROJECT")) ? window.supabase.createClient(url, anonKey) : null;
+    if (!sb) showMsg("Pehle config.js mein apna Supabase URL aur Publishable Key dalein.", true);
+    let allUsers = [], currentAccessRules = {};
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      ["users", "access", "payment", "requests"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== name));
+    }
+    async function registerFirstAdmin() {
+      if (!sb) return showMsg("config.js set karein.", true);
+      const email = document.getElementById("loginEmail").value.trim(), password = document.getElementById("loginPass").value;
+      if (password.length < 6) return showMsg("Password min 6 characters ka rakhein.", true);
+      const { error } = await sb.auth.signUp({ email, password });
+      if (error) return showMsg("Error: " + error.message, true);
+      showMsg("Admin account ban gaya! Ab Login karein.");
+    }
+    async function loginAdmin() {
+      if (!sb) return showMsg("config.js set karein.", true);
+      const email = document.getElementById("loginEmail").value.trim(), password = document.getElementById("loginPass").value;
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) return showMsg("Login failed: " + error.message, true);
+      await checkAdminSession();
+    }
+    async function logoutAdmin() { if (sb) await sb.auth.signOut(); location.reload(); }
+    async function checkAdminSession() {
+      if (!sb) return;
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) return;
+      const { data: profile, error } = await sb.from("profiles").select("*").eq("id", session.user.id).single();
+      if (error || !profile || profile.role !== "admin") { await sb.auth.signOut(); return showMsg("Is account ko Admin permission nahi hai.", true); }
+      document.getElementById("loginView").classList.add("hidden");
+      document.getElementById("dashView").classList.remove("hidden");
+      document.getElementById("adminInfo").classList.remove("hidden");
+      document.getElementById("adminEmailLabel").textContent = profile.email;
+      await Promise.all([loadUsers(), loadAccessRules(), loadPaymentData(), loadRequests()]);
+    }
+    async function loadUsers() {
+      const { data, error } = await sb.from("profiles").select("*").order("created_at", { ascending: false });
+      if (error) return showMsg(error.message, true);
+      allUsers = data || []; renderUsers();
+    }
+    function renderUsers() {
+      const q = (document.getElementById("userSearch").value || "").toLowerCase();
+      const rows = allUsers.filter(u => (u.email||"").toLowerCase().includes(q) || (u.customer_id||"").toLowerCase().includes(q) || (u.full_name||"").toLowerCase().includes(q));
+      document.getElementById("usersBody").innerHTML = rows.map(u => {
+        const exp = u.premium_until ? new Date(u.premium_until).toLocaleDateString("en-IN") : "No limit";
+        const badge = u.role === "admin" ? `<span class="badge b-admin">ADMIN</span>` : (u.is_premium ? `<span class="badge b-prem">PREMIUM (${exp})</span>` : `<span class="badge b-free">FREE</span>`);
+        return `<tr><td><code>${u.customer_id||"-"}</code></td><td>${u.email}<br><small style="color:#94a3b8;">${u.full_name||""}</small></td><td>${badge}</td><td>${u.pdf_count||0}</td><td><button class="btn btn-green btn-sm" onclick="setPremium('${u.id}',30)">+30 Days</button> <button class="btn btn-amber btn-sm" onclick="setPremium('${u.id}',365)">+1 Year</button> <button class="btn btn-red btn-sm" onclick="revokePremium('${u.id}')">Revoke</button></td></tr>`;
+      }).join("");
+    }
+    async function setPremium(userId, days) {
+      const until = new Date(); until.setDate(until.getDate() + days);
+      const { error } = await sb.from("profiles").update({ is_premium: true, premium_until: until.toISOString() }).eq("id", userId);
+      if (error) return showMsg(error.message, true);
+      showMsg(`User ko ${days} days ka Premium mil gaya.`); loadUsers();
+    }
+    async function revokePremium(userId) {
+      const { error } = await sb.from("profiles").update({ is_premium: false, premium_until: null }).eq("id", userId);
+      if (error) return showMsg(error.message, true);
+      showMsg("Premium hata diya gaya."); loadUsers();
+    }
+    const DEFAULT_ACCESS_RULES = {
+      "nadi.jupiter": "free", "nadi.saturn": "free", "nadi.rahu": "premium", "nadi.ketu": "premium",
+      "cycle.level.0": "free", "cycle.level.1": "free", "cycle.level.2": "free", "cycle.level.3": "free",
+      "cycle.level.4": "premium", "cycle.level.5": "premium", "cycle.level.6": "premium", "cycle.deep": "admin",
+      "sbc.combined": "free", "sbc.latta": "free", "sbc.up": "free", "sbc.karmadi": "free",
+      "sbc.advanced": "premium", "sbc.gati": "premium", "sbc.kalansh": "premium", "sbc.drishti": "premium"
+    };
+    async function loadAccessRules() {
+      const { data } = await sb.from("app_settings").select("value").eq("key", "access_rules").single();
+      currentAccessRules = Object.assign({}, DEFAULT_ACCESS_RULES, (data && data.value) ? data.value : {});
+      renderAccessRules();
+    }
+    function renderAccessRules() {
+      document.getElementById("accessList").innerHTML = Object.keys(currentAccessRules).map(k => `<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap;"><strong style="min-width:180px;">${k}</strong><select style="max-width:180px;margin:0;" onchange="currentAccessRules['${k}']=this.value">${["free","premium","admin","hidden"].map(o=>`<option value="${o}" ${currentAccessRules[k]===o?"selected":""}>${o}</option>`).join("")}</select><button class="btn btn-red btn-sm" onclick="delete currentAccessRules['${k}'];renderAccessRules();">Remove</button></div>`).join("");
+    }
+    function addAccessRule() {
+      const k = document.getElementById("newRuleKey").value.trim(), v = document.getElementById("newRuleVal").value;
+      if (!k) return; currentAccessRules[k] = v; document.getElementById("newRuleKey").value = ""; renderAccessRules();
+    }
+    async function saveAccessRules() {
+      const { error } = await sb.from("app_settings").upsert({ key: "access_rules", value: currentAccessRules, updated_at: new Date().toISOString() });
+      if (error) return showMsg(error.message, true); showMsg("Access Rules save ho gaye!");
+    }
+    async function loadPaymentData() {
+      const { data } = await sb.from("app_settings").select("value").eq("key", "subscription_config").single();
+      const s = (data && data.value) || {};
+      document.getElementById("payLink").value = s.payment_link || "";
+      document.getElementById("payPrice").value = s.plan_price || "";
+      document.getElementById("payDays").value = s.plan_days || 30;
+      document.getElementById("payCoupon").value = s.trial_coupon || "";
+      document.getElementById("payWhatsapp").value = s.whatsapp_number || "";
+      document.getElementById("payOffer").value = s.offer_text || "";
+      const { data: pays } = await sb.from("payments").select("*").order("created_at", { ascending: false });
+      document.getElementById("paymentsBody").innerHTML = (pays || []).map(p => `<tr><td>${p.email}</td><td>INR ${p.amount}</td><td>${p.plan_days} days</td><td><code>${p.utr_reference||"-"}</code></td><td>${p.status}</td><td>${p.status==="pending"?`<button class="btn btn-green btn-sm" onclick="approvePayment(${p.id},'${p.user_id}',${p.plan_days})">Approve + Premium</button>`:"-"}</td></tr>`).join("");
+    }
+    async function savePaymentSettings() {
+      const value = { payment_link: document.getElementById("payLink").value.trim(), plan_price: document.getElementById("payPrice").value.trim(), plan_days: Number(document.getElementById("payDays").value)||30, trial_coupon: document.getElementById("payCoupon").value.trim(), whatsapp_number: document.getElementById("payWhatsapp").value.trim(), offer_text: document.getElementById("payOffer").value.trim() };
+      const { error } = await sb.from("app_settings").upsert({ key: "subscription_config", value, updated_at: new Date().toISOString() });
+      if (error) return showMsg(error.message, true); showMsg("Payment settings save ho gayi!");
+    }
+    async function approvePayment(paymentId, userId, days) {
+      await sb.from("payments").update({ status: "approved" }).eq("id", paymentId);
+      if (userId && userId !== "null") await setPremium(userId, days || 30);
+      loadPaymentData();
+    }
+    async function loadRequests() {
+      const { data } = await sb.from("requests").select("*").order("created_at", { ascending: false });
+      document.getElementById("requestsBody").innerHTML = (data || []).map(r => `<tr><td>${new Date(r.created_at).toLocaleDateString("en-IN")}</td><td><strong>${r.name||"-"}</strong><br>${r.email}<br><small>${r.phone||""}</small></td><td>${r.request_type}</td><td>${r.details}</td><td><select id="req-st-${r.id}" style="margin-bottom:6px;">${["pending","in_progress","completed","cancelled"].map(st=>`<option value="${st}" ${r.status===st?"selected":""}>${st}</option>`).join("")}</select><input type="text" id="req-nt-${r.id}" value="${escAttr(r.admin_notes)}" placeholder="Admin note..." style="margin-bottom:6px;" /><button class="btn btn-sm" onclick="updateRequest(${r.id})">Save</button></td></tr>`).join("");
+    }
+    async function updateRequest(id) {
+      const status = document.getElementById("req-st-"+id).value, admin_notes = document.getElementById("req-nt-"+id).value;
+      const { error } = await sb.from("requests").update({ status, admin_notes }).eq("id", id);
+      if (error) return showMsg(error.message, true); showMsg("Request update ho gayi!");
+    }
+    checkAdminSession();
+  </script>
+</body>
+</html>
