@@ -4255,7 +4255,7 @@ $('gcPickNatal').onclick=()=>requestBirthProfile(()=>go('transit'),'transit');
 
 const cycleHost=el('div','',cyc);
 const cycleSwipe=makeSwipe(cycleHost,['Chart & Periods','Deep Analysis']);
-const sc642Layout=el('div','',cycleSwipe.panes[0]);sc642Layout.id='sc642Layout';sc642Layout.append($('cycleChart'),$('cycleRows'));
+const sc642Layout=el('div','',cycleSwipe.panes[0]);sc642Layout.id='sc642Layout';sc642Layout.append($('cycleRows'),$('cycleChart'));
 bc643Mount(cycleSwipe.panes[0]);
 const bc676Panel=el('div',`<div class="bc676Top"><label for="bc676Method">Calculation Method</label><select id="bc676Method"><option value="author">Author’s Method (Default)</option><option value="fixed">Fixed Time Method</option><option value="manual">Manual Method</option></select></div><div id="bc676Manual" hidden><label for="bc676Offset">Offset from midnight (minutes)</label><div class="bc676ManualRow"><input type="number" min="-1439" max="1439" step="1" id="bc676Offset" inputmode="numeric"><button type="button" id="bc676Apply">Apply</button></div><small>−60 = previous day, 11:00 PM · 0 = 12:00 AM · +60 = 1:00 AM</small><span id="bc676Error" role="status"></span></div><div id="bc676Hint" class="bc676Hint"></div><details class="bc676Guide"><summary>How to Read BCP</summary><p>हर समय चक्र में एक भाव सक्रिय रहता है। प्रथम वर्ष में प्रथम भाव, दूसरे वर्ष में द्वितीय भाव, और इसी क्रम में आगे के वर्ष चलते हैं। मासिक और छोटे समय चक्रों के सक्रिय भाव अलग-अलग रंगों से दिखते हैं। Checkbox से चुने हुए भाव कुंडली में देखें।</p><p><b>अध्ययन सुझाव:</b> सक्रिय भाव का उसके अरूढ़ (Arudha) और अर्गला (Argala) के संदर्भ में अध्ययन करने से गहन विश्लेषण में सहायता मिल सकती है।</p></details>` ,cycleSwipe.panes[0]);bc676Panel.id='bc676Panel';sc642Layout.before(bc676Panel);
 function bc676RefreshControls(){const m=bc676Prefs.method;$('bc676Method').value=m;$('bc676Manual').hidden=m!=='manual';$('bc676Hint').textContent=m==='author'?'लेखक के व्यक्तिगत ज्योतिषीय शोध पर आधारित पद्धति · पिछली रात 11:00 PM से गणना।':m==='fixed'?'English Calendar · निर्धारित तारीख की रात 12:00 AM से गणना।':'अपनी अध्ययन पद्धति के अनुसार आधी रात से समय का अंतर निर्धारित करें।';}
@@ -15295,13 +15295,17 @@ body>section .makanTradDir{
       if (!document.getElementById("laExtraBar_cycle")) {
         const bar = document.createElement("div");
         bar.id = "laExtraBar_cycle";
-        bar.style.cssText = "margin:0 0 8px;display:flex;gap:6px;flex-wrap:wrap;";
+        bar.style.cssText = "margin:0;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;";
         bar.innerHTML = '<label class="la741ChkPill"><input type="checkbox" id="laChkP_cycle"><span>🔭 Planet Aspect</span></label>';
         const pnl = document.createElement("div");
         pnl.id = "laPanel_cycle";
         pnl.className = "la-extra-asp-panel";
         pnl.hidden = true;
-        cycChart.before(bar, pnl);
+        const wrap = document.createElement("div");
+        wrap.className = "la-cycle-col";
+        wrap.style.cssText = "display:flex;flex-direction:column;gap:8px;min-width:0;";
+        cycChart.parentNode.insertBefore(wrap, cycChart);
+        wrap.append(bar, pnl, cycChart);
         const chk = bar.querySelector("#laChkP_cycle");
         chk.addEventListener("change", function () {
           chk.closest("label").classList.toggle("isChecked", chk.checked);
