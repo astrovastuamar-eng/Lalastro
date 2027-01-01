@@ -12670,92 +12670,100 @@ body>section .makanTradDir{
     msg.style.display = "block";
   }
 
-  function updateAuthBar() {
-    const bar = document.getElementById("la-auth-bar");
-    if (!bar) return;
-    bar.innerHTML = "";
-
+  function renderAuthContent(container) {
+    if (!container) return;
+    container.innerHTML = "";
     if (currentUser) {
       const displayName =
         currentUser.user_metadata?.full_name ||
         currentUser.email ||
         "User";
-      const span = document.createElement("span");
-      span.textContent = displayName;
-      span.title = currentUser.email || displayName;
-      span.style.cssText =
-        "font-size:12px;font-weight:700;color:#651d26;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+      const info = document.createElement("div");
+      info.style.cssText =
+        "display:flex;flex-direction:column;min-width:0;flex:1 1 auto;text-align:left;";
+      const nameEl = document.createElement("strong");
+      nameEl.textContent = displayName;
+      nameEl.style.cssText =
+        "font-size:13.5px;color:#651d26;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+      const mailEl = document.createElement("small");
+      mailEl.textContent = currentUser.email || "";
+      mailEl.style.cssText =
+        "font-size:11px;color:#5b6d77;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+      info.append(nameEl, mailEl);
 
       const btn = document.createElement("button");
       btn.type = "button";
       btn.textContent = "Logout";
       btn.onclick = window.laLogout;
       btn.style.cssText =
-        "background:#fffdf8;color:#651d26;border:1px solid #651d26;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2;white-space:nowrap;";
+        "width:auto!important;flex:0 0 auto;margin:0;background:#fffdf8;color:#651d26;border:1px solid #651d26;padding:7px 13px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2;white-space:nowrap;";
 
-      bar.append(span, btn);
+      container.append(info, btn);
     } else {
+      const label = document.createElement("span");
+      label.textContent = "Account";
+      label.style.cssText = "font-size:13px;font-weight:700;color:#243b48;margin-right:auto;";
+
       const loginBtn = document.createElement("button");
       loginBtn.type = "button";
       loginBtn.textContent = "Login";
-      loginBtn.onclick = function () { window.laOpenAuthModal("login"); };
+      loginBtn.onclick = function () {
+        document.getElementById("lal682Settings")?.close?.();
+        window.laOpenAuthModal("login");
+      };
       loginBtn.style.cssText =
-        "background:#fffdf8;color:#651d26;border:1px solid #d6bf9c;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;line-height:1.2;white-space:nowrap;";
+        "width:auto!important;flex:0 0 auto;margin:0;background:#fffdf8;color:#651d26;border:1px solid #d6bf9c;padding:7px 13px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.2;white-space:nowrap;";
 
       const signupBtn = document.createElement("button");
       signupBtn.type = "button";
       signupBtn.textContent = "Sign Up";
-      signupBtn.onclick = function () { window.laOpenAuthModal("signup"); };
+      signupBtn.onclick = function () {
+        document.getElementById("lal682Settings")?.close?.();
+        window.laOpenAuthModal("signup");
+      };
       signupBtn.style.cssText =
-        "background:#651d26;color:#fffdf8;border:1px solid #651d26;padding:7px 12px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;line-height:1.2;white-space:nowrap;";
+        "width:auto!important;flex:0 0 auto;margin:0;background:#651d26;color:#fffdf8;border:1px solid #651d26;padding:7px 13px;border-radius:8px;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.2;white-space:nowrap;";
 
-      bar.append(loginBtn, signupBtn);
+      container.append(label, loginBtn, signupBtn);
     }
+  }
+
+  function updateAuthBar() {
+    renderAuthContent(document.getElementById("la-auth-bar"));
+    renderAuthContent(document.getElementById("la-drawer-auth"));
   }
 
   function mountButtons() {
     ensureModal();
-    const existing = document.getElementById("la-auth-bar");
-    if (existing && existing.getBoundingClientRect().width > 0) return;
-    if (existing) existing.remove();
+    // Remove any auth bar from the top header so header stays clean
+    const oldHeaderBar = document.querySelector(".la684homeHead #la-auth-bar");
+    if (oldHeaderBar) oldHeaderBar.remove();
 
-    const menuBtn = findMenuButton();
-    if (!menuBtn || !menuBtn.parentElement) return;
-
-    const bar = document.createElement("div");
-    bar.id = "la-auth-bar";
-    bar.style.cssText =
-      "display:inline-flex;align-items:center;gap:6px;flex-shrink:0;font-family:sans-serif;vertical-align:middle;";
-
-    const parent = menuBtn.parentElement;
-    const pStyle = getComputedStyle(parent);
-    const mStyle = getComputedStyle(menuBtn);
-
-    if (mStyle.position === "fixed" || mStyle.position === "absolute") {
-      const r = menuBtn.getBoundingClientRect();
-      bar.style.position = mStyle.position;
-      bar.style.top = (mStyle.position === "fixed" ? r.top : menuBtn.offsetTop) + "px";
-      bar.style.right = (window.innerWidth - r.left + 8) + "px";
-      bar.style.zIndex = mStyle.zIndex !== "auto" ? mStyle.zIndex : "9999";
-      parent.appendChild(bar);
-    } else if (pStyle.display.includes("grid")) {
-      if (pStyle.position === "static") parent.style.position = "relative";
-      const pr = parent.getBoundingClientRect();
-      const mr = menuBtn.getBoundingClientRect();
-      bar.style.position = "absolute";
-      bar.style.top = (mr.top - pr.top + (mr.height - 32) / 2) + "px";
-      bar.style.right = (pr.right - mr.left + 8) + "px";
-      parent.appendChild(bar);
-    } else if (pStyle.display.includes("flex")) {
-      if (parent.offsetWidth > window.innerWidth * 0.5) bar.style.marginLeft = "auto";
-      bar.style.marginRight = "8px";
-      parent.insertBefore(bar, menuBtn);
-    } else {
-      bar.style.marginRight = "8px";
-      parent.insertBefore(bar, menuBtn);
+    // 1. Mount inside Home Menu dialog (#lal682Settings)
+    const dlg = document.getElementById("lal682Settings");
+    if (dlg && dlg.children.length > 0 && !dlg.querySelector("#la-auth-bar")) {
+      const bar = document.createElement("div");
+      bar.id = "la-auth-bar";
+      bar.style.cssText =
+        "display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;margin:0 0 12px;background:#faf5e8;border:1px solid #d6bf9c;border-radius:10px;font-family:sans-serif;";
+      const hdr = dlg.querySelector(".la764PrefsHeader");
+      if (hdr) hdr.insertAdjacentElement("afterend", bar);
+      else dlg.prepend(bar);
+      updateAuthBar();
     }
 
-    updateAuthBar();
+    // 2. Mount inside Tools Drawer (#la727ToolsDrawer)
+    const drawer = document.getElementById("la727ToolsDrawer");
+    if (drawer && !drawer.querySelector("#la-drawer-auth")) {
+      const dBar = document.createElement("div");
+      dBar.id = "la-drawer-auth";
+      dBar.style.cssText =
+        "display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;margin:6px 10px;background:#faf5e8;border:1px solid #d6bf9c;border-radius:10px;font-family:sans-serif;";
+      const dHead = drawer.querySelector(".la725DrawerHead");
+      if (dHead) dHead.insertAdjacentElement("afterend", dBar);
+      else drawer.prepend(dBar);
+      updateAuthBar();
+    }
   }
 
   window.laOpenAuthModal = function (mode) {
