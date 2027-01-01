@@ -4050,6 +4050,7 @@ function la712ChartData(d,value,ascValue,arChoice,upagrahas=[]){
  const arRows=o.ars.map((h,i)=>({label:i===0?'AL':i===11?'UL':'A'+(i+1),house:h+1}));
  const actualAsc=division(d.asc,n);return {n,o,ps,up,arRows,arChoice,actualAsc,chartTitle:moonView?'Vedic Chandra Kundali':`D${n} · ${vnames[n]}`};
 }
+window.la701ActiveDivChart=()=>{const ctx=activeChartContext();if(!ctx?.chart)return null;const d=la712ChartData(ctx.chart,vg649Division?.value||'1',vg649Asc?.value||'auto','off',[]);return d?{ascSign:d.o.a,planets:d.ps.map(p=>({name:p.name,house:p.house,signIdx:p.sign}))}:null;};
 function la712Graphic(data,selection=null,slot=''){
  const {n,o,ps,up,arRows,arChoice,chartTitle,actualAsc}=data;
  const selectedHouse=selection?.type==='planet'?ps.find(p=>p.name===selection.value)?.house:selection?.type==='arudha'?arRows.find(p=>p.label===selection.value)?.house:selection?.type==='house'?+selection.value:null;
@@ -14495,7 +14496,20 @@ body>section .makanTradDir{
 </script>
 <style id="la-aspects-css">
   #vg651Host .la741ChartChkRow {
-    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)) !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  #vg651Host .la741AdvChartRow {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin-top: 6px;
+  }
+  @media (max-width: 460px) {
+    #vg651Host .la741AdvChartRow {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
   }
   #laChartAspPanel {
     margin: 0 0 10px;
@@ -14648,34 +14662,21 @@ body>section .makanTradDir{
   const selectedPlanets = new Set();
   const selectedSigns = new Set();
 
+  let lastPanelSig = "";
+  let lastHouseHits = new Map();
+  let lastPositedSet = new Set();
+
   function getActiveDivChart() {
     try {
-      const ctx = typeof activeChartContext === "function" ? activeChartContext() : (typeof master !== "undefined" ? master : null);
-      const ch = ctx && ctx.chart;
-      if (!ch || !Array.isArray(ch.planets)) return null;
-      const divEl = document.getElementById("vg649Division");
-      const ascEl = document.getElementById("vg649Asc");
-      const divVal = divEl ? divEl.value : "1";
-      const ascVal = ascEl ? ascEl.value : "auto";
-      if (typeof la712ChartData === "function") {
-        const d = la712ChartData(ch, divVal, ascVal, "off", []);
-        if (d && Array.isArray(d.ps)) {
-          return {
-            ascSign: d.o ? d.o.a : SIGNS.indexOf(ch.lagna),
-            planets: d.ps.map(p => ({ name: p.name, house: p.house, signIdx: p.sign }))
-          };
-        }
-      }
-      return {
-        ascSign: SIGNS.indexOf(ch.lagna),
-        planets: ch.planets.map(p => ({ name: p.name, house: p.house, signIdx: SIGNS.indexOf(p.sign) }))
-      };
+      return typeof window.la701ActiveDivChart === "function" ? window.la701ActiveDivChart() : null;
     } catch (_) {
       return null;
     }
   }
 
   function applyChartHighlights(houseHits, positedSet) {
+    lastHouseHits = houseHits;
+    lastPositedSet = positedSet;
     document.querySelectorAll("#jvD2 svg polygon[data-vg649-house], #la712ChartB svg polygon[data-vg649-house]").forEach(function (poly) {
       const h = Number(poly.dataset.vg649House);
       const hits = houseHits.get(h) || [];
@@ -14694,7 +14695,7 @@ body>section .makanTradDir{
     });
   }
 
-  function renderChartAspPanel() {
+  function renderChartAspPanel(force) {
     const chkP = document.getElementById("la741ChkPlanetAsp");
     const chkS = document.getElementById("la741ChkSignAsp");
     const chartBar = document.getElementById("la741ChartBar");
@@ -14703,6 +14704,7 @@ body>section .makanTradDir{
     let panel = document.getElementById("laChartAspPanel");
     if (!chkP.checked && !chkS.checked) {
       if (panel) panel.hidden = true;
+      lastPanelSig = "off";
       applyChartHighlights(new Map(), new Set());
       return;
     }
@@ -14714,6 +14716,20 @@ body>section .makanTradDir{
     panel.hidden = false;
 
     const data = getActiveDivChart();
+    const sig = [
+      chkP.checked ? 1 : 0,
+      chkS.checked ? 1 : 0,
+      [...selectedPlanets].join(","),
+      [...selectedSigns].join(","),
+      data ? data.ascSign + ":" + data.planets.map(p => p.name + p.house).join(",") : "none"
+    ].join("|");
+
+    if (!force && sig === lastPanelSig) {
+      applyChartHighlights(lastHouseHits, lastPositedSet);
+      return;
+    }
+    lastPanelSig = sig;
+
     const houseHits = new Map();
     const positedSet = new Set();
     const legendRows = [];
@@ -14795,7 +14811,7 @@ body>section .makanTradDir{
         const pn = btn.dataset.pchip;
         if (selectedPlanets.has(pn)) selectedPlanets.delete(pn);
         else selectedPlanets.add(pn);
-        renderChartAspPanel();
+        renderChartAspPanel(true);
       };
     });
     panel.querySelectorAll("[data-schip]").forEach(btn => {
@@ -14803,18 +14819,25 @@ body>section .makanTradDir{
         const si = Number(btn.dataset.schip);
         if (selectedSigns.has(si)) selectedSigns.delete(si);
         else selectedSigns.add(si);
-        renderChartAspPanel();
+        renderChartAspPanel(true);
       };
     });
     const clrP = panel.querySelector("#laClrP");
-    if (clrP) clrP.onclick = function () { selectedPlanets.clear(); renderChartAspPanel(); };
+    if (clrP) clrP.onclick = function () { selectedPlanets.clear(); renderChartAspPanel(true); };
     const clrS = panel.querySelector("#laClrS");
-    if (clrS) clrS.onclick = function () { selectedSigns.clear(); renderChartAspPanel(); };
+    if (clrS) clrS.onclick = function () { selectedSigns.clear(); renderChartAspPanel(true); };
   }
 
   function mountChartAspectToggles() {
-    const row = document.querySelector("#vg651Host .la741ChartChkRow");
-    if (row && !document.getElementById("la741LblPlanetAsp")) {
+    const chartBar = document.getElementById("la741ChartBar");
+    const row = chartBar ? chartBar.querySelector(".la741ChartChkRow") : null;
+    if (row && !document.getElementById("la741AdvChartRow")) {
+      const advRow = document.createElement("div");
+      advRow.id = "la741AdvChartRow";
+      advRow.className = "la741ChkRow la741AdvChartRow";
+      advRow.setAttribute("role", "group");
+      advRow.setAttribute("aria-label", "Advanced chart overlays");
+
       const lblP = document.createElement("label");
       lblP.className = "la741ChkPill";
       lblP.id = "la741LblPlanetAsp";
@@ -14823,30 +14846,43 @@ body>section .makanTradDir{
       lblS.className = "la741ChkPill";
       lblS.id = "la741LblSignAsp";
       lblS.innerHTML = '<input type="checkbox" id="la741ChkSignAsp"><span>♈ Sign Aspect</span>';
-      row.append(lblP, lblS);
+      advRow.append(lblP, lblS);
+
+      const arudhaInp = document.getElementById("la741ChkArudha");
+      const arudhaLbl = arudhaInp ? arudhaInp.closest("label") : null;
+      if (arudhaLbl) advRow.append(arudhaLbl);
+
+      row.insertAdjacentElement("afterend", advRow);
 
       const chkP = lblP.querySelector("#la741ChkPlanetAsp");
       const chkS = lblS.querySelector("#la741ChkSignAsp");
       chkP.addEventListener("change", function () {
         lblP.classList.toggle("isChecked", chkP.checked);
-        renderChartAspPanel();
+        renderChartAspPanel(true);
       });
       chkS.addEventListener("change", function () {
         lblS.classList.toggle("isChecked", chkS.checked);
-        renderChartAspPanel();
+        renderChartAspPanel(true);
       });
     }
-    renderChartAspPanel();
+    const jvD2 = document.getElementById("jvD2");
+    if (jvD2 && !jvD2.__laAspObs) {
+      jvD2.__laAspObs = new MutationObserver(function () {
+        renderChartAspPanel(false);
+      });
+      jvD2.__laAspObs.observe(jvD2, { childList: true });
+    }
+    renderChartAspPanel(false);
   }
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () {
       setTimeout(mountChartAspectToggles, 200);
-      setInterval(mountChartAspectToggles, 1200);
+      setInterval(mountChartAspectToggles, 2000);
     });
   } else {
     setTimeout(mountChartAspectToggles, 200);
-    setInterval(mountChartAspectToggles, 1200);
+    setInterval(mountChartAspectToggles, 2000);
   }
 })();
 </script>
