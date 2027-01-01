@@ -14873,6 +14873,293 @@ body>section .makanTradDir{
       jvD2.__laAspObs.observe(jvD2, { childList: true });
     }
     renderChartAspPanel(false);
+    mountExtraChartAspects();
+  }
+
+  // Universal helper for Dasha, Bhrigu Chakra, Daily Panchang, and Mixed Planetary Transit
+  const extraState = new Map();
+  function getExtraState(key) {
+    if (!extraState.has(key)) extraState.set(key, { p: new Set(), s: new Set(), sig: "" });
+    return extraState.get(key);
+  }
+  function getLiveWallChart(placeId, dateId) {
+    try {
+      if (typeof offline !== "function") return null;
+      const pEl = document.getElementById(placeId) || document.getElementById("place");
+      const pVal = (pEl?.value || "18.5204,73.8567,Asia/Kolkata").split(",");
+      const lat = Number(pVal[0]) || 18.5204, lon = Number(pVal[1]) || 73.8567, tz = pVal[2] || "Asia/Kolkata";
+      let wall = "";
+      const dEl = dateId ? document.getElementById(dateId) : null;
+      if (dEl && dEl.value) {
+        wall = dEl.value.length === 10 ? dEl.value + "T12:00:00" : dEl.value;
+      } else {
+        const d = new Date();
+        const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(d).map(x => [x.type, x.value]));
+        wall = `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}`;
+      }
+      const ch = offline(wall, lat, lon, tz, "false");
+      if (!ch || !Array.isArray(ch.planets)) return null;
+      return {
+        ascSign: SIGNS.indexOf(ch.lagna),
+        planets: ch.planets.map(p => ({ name: p.name, house: p.house, signIdx: SIGNS.indexOf(p.sign) }))
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+  function highlightSvgContainer(containerSel, houseHits, positedSet) {
+    document.querySelectorAll(containerSel + " svg").forEach(function (svg) {
+      const vgPolys = svg.querySelectorAll("polygon[data-vg649-house]");
+      const polys = vgPolys.length >= 12 ? [...vgPolys] : [...svg.querySelectorAll("polygon")].slice(0, 12);
+      if (polys.length < 12) return;
+      polys.forEach(function (poly, idx) {
+        const h = poly.dataset.vg649House ? Number(poly.dataset.vg649House) : (idx + 1);
+        const hits = houseHits.get(h) || [];
+        poly.classList.remove("la-asp-posited", "la-asp-target", "la-asp-multi");
+        poly.style.removeProperty("--la-hi-fill");
+        poly.style.removeProperty("--la-hi-stroke");
+        if (!hits.length) return;
+        if (hits.length > 1) {
+          poly.classList.add("la-asp-multi");
+        } else {
+          const hInfo = hits[0];
+          poly.style.setProperty("--la-hi-fill", hInfo.fill);
+          poly.style.setProperty("--la-hi-stroke", hInfo.col);
+          poly.classList.add(positedSet.has(h) ? "la-asp-posited" : "la-asp-target");
+        }
+      });
+    });
+  }
+  function renderExtraPanel(cfg, force) {
+    const chkP = cfg.allowP ? document.getElementById("laChkP_" + cfg.id) : null;
+    const chkS = cfg.allowS ? document.getElementById("laChkS_" + cfg.id) : null;
+    const panel = document.getElementById("laPanel_" + cfg.id);
+    if (!panel) return;
+    const onP = !!(chkP && chkP.checked);
+    const onS = !!(chkS && chkS.checked);
+    if (!onP && !onS) {
+      panel.hidden = true;
+      getExtraState(cfg.id).sig = "off";
+      highlightSvgContainer(cfg.svgScope, new Map(), new Set());
+      return;
+    }
+    panel.hidden = false;
+    const st = getExtraState(cfg.id);
+    const data = cfg.getData();
+    const sig = [onP ? 1 : 0, onS ? 1 : 0, [...st.p].join(","), [...st.s].join(","), data ? data.ascSign + ":" + data.planets.map(p => p.name + p.house).join(",") : "none"].join("|");
+    if (!force && sig === st.sig) {
+      if (st.lastHits) highlightSvgContainer(cfg.svgScope, st.lastHits, st.lastPos);
+      return;
+    }
+    st.sig = sig;
+
+    const houseHits = new Map();
+    const positedSet = new Set();
+    const legendRows = [];
+    const addHit = (h, label, col, fill) => {
+      if (!houseHits.has(h)) houseHits.set(h, []);
+      houseHits.get(h).push({ label, col, fill });
+    };
+
+    let pHtml = "";
+    if (onP) {
+      const chips = Object.keys(P_META).map(name => {
+        const m = P_META[name];
+        const on = st.p.has(name);
+        return '<button type="button" class="la-asp-chip' + (on ? ' is-on' : '') + '" style="--la-chip-bg:' + m.col + '" data-ep="' + name + '">' + m.sym + ' ' + m.hi + '</button>';
+      }).join("");
+      pHtml = '<div class="la-asp-grp"><div class="la-asp-grp-head"><small>🔭 Planet Aspects</small>' + (st.p.size ? '<button type="button" class="la-asp-clr" data-eclr="p">Clear</button>' : '') + '</div><div class="la-asp-chips">' + chips + '</div></div>';
+      if (data) {
+        st.p.forEach(name => {
+          const pl = data.planets.find(x => x.name === name);
+          const m = P_META[name];
+          if (!pl || !m) return;
+          positedSet.add(pl.house);
+          const houses = m.asp.map(off => ((pl.house - 1 + (off - 1)) % 12) + 1);
+          houses.forEach(h => addHit(h, m.sym + ' ' + m.hi, m.col, m.fill));
+          legendRows.push('<div class="la-asp-leg-row"><strong style="color:' + m.col + '">' + m.sym + ' ' + m.hi + '</strong> (H' + pl.house + ' से ' + m.asp.join(',') + '): <span>' + houses.map(h => 'H' + h).join(' · ') + '</span></div>');
+        });
+      }
+    }
+
+    let sHtml = "";
+    if (onS) {
+      const chips = SIGN_META.map((sm, idx) => {
+        const on = st.s.has(idx);
+        return '<button type="button" class="la-asp-chip' + (on ? ' is-on' : '') + '" style="--la-chip-bg:' + sm.col + '" data-es="' + idx + '">' + sm.ico + ' ' + sm.hi + ' (' + sm.nat + ')</button>';
+      }).join("");
+      sHtml = '<div class="la-asp-grp"><div class="la-asp-grp-head"><small>♈ Sign Aspects · चर ↔ स्थिर / द्विस्वभाव</small>' + (st.s.size ? '<button type="button" class="la-asp-clr" data-eclr="s">Clear</button>' : '') + '</div><div class="la-asp-chips">' + chips + '</div></div>';
+      if (data) {
+        st.s.forEach(si => {
+          const sm = SIGN_META[si];
+          const srcH = ((si - data.ascSign + 12) % 12) + 1;
+          positedSet.add(srcH);
+          addHit(srcH, sm.ico + ' ' + sm.hi, sm.col, "#fff0c4");
+          const targets = rashiAspectsForSign(si);
+          const tHouses = targets.map(ti => {
+            const h = ((ti - data.ascSign + 12) % 12) + 1;
+            addHit(h, sm.ico + ' ' + sm.hi, sm.col, "#e3f4f5");
+            return 'H' + h + ' ' + SIGN_META[ti].hi;
+          });
+          legendRows.push('<div class="la-asp-leg-row"><strong style="color:' + sm.col + '">' + sm.ico + ' ' + sm.hi + '</strong> (H' + srcH + '): <span>' + tHouses.join(' · ') + '</span></div>');
+        });
+      }
+    }
+
+    const overlaps = [];
+    houseHits.forEach((arr, h) => {
+      if (arr.length > 1) overlaps.push('H' + h + ' (' + arr.map(a => a.label).join(' + ') + ')');
+    });
+    const overlapHtml = overlaps.length ? '<div class="la-asp-overlap">✨ संयुक्त दृष्टि (Overlap): ' + overlaps.join(' | ') + '</div>' : '';
+    const legHtml = (legendRows.length || overlaps.length) ? '<div class="la-asp-legend">' + legendRows.join("") + overlapHtml + '</div>' : '';
+
+    panel.innerHTML = pHtml + sHtml + legHtml;
+    st.lastHits = houseHits;
+    st.lastPos = positedSet;
+    highlightSvgContainer(cfg.svgScope, houseHits, positedSet);
+
+    panel.querySelectorAll("[data-ep]").forEach(btn => {
+      btn.onclick = function () {
+        const pn = btn.dataset.ep;
+        if (st.p.has(pn)) st.p.delete(pn); else st.p.add(pn);
+        renderExtraPanel(cfg, true);
+      };
+    });
+    panel.querySelectorAll("[data-es]").forEach(btn => {
+      btn.onclick = function () {
+        const si = Number(btn.dataset.es);
+        if (st.s.has(si)) st.s.delete(si); else st.s.add(si);
+        renderExtraPanel(cfg, true);
+      };
+    });
+    panel.querySelectorAll("[data-eclr]").forEach(btn => {
+      btn.onclick = function () {
+        if (btn.dataset.eclr === "p") st.p.clear(); else st.s.clear();
+        renderExtraPanel(cfg, true);
+      };
+    });
+  }
+
+  function mountExtraChartAspects() {
+    const configs = [];
+
+    // 1. Dasha (Vimshottari & Yogini = Planet only; Jaimini Chara = Sign only)
+    const dsWs = document.querySelector("#jvaOut .ds656Workspace[data-la705-dasha]");
+    const dsBar = document.getElementById("la741DashaBarA");
+    if (dsWs && dsBar) {
+      const mode = dsWs.dataset.la705Dasha;
+      const allowP = mode === "vim" || mode === "yog";
+      const allowS = mode === "char";
+      if (allowP || allowS) {
+        const cfg = { id: "dasha_" + mode, allowP, allowS, svgScope: "#jvaOut .ds656Chart", getData: getActiveDivChart };
+        configs.push(cfg);
+        if (!dsBar.querySelector("#laDsAdvRow_" + mode)) {
+          const oldAdv = dsBar.querySelector("[id^='laDsAdvRow_']");
+          if (oldAdv) oldAdv.remove();
+          const row = dsBar.querySelector(".la741ChartChkRow");
+          if (row) {
+            const adv = document.createElement("div");
+            adv.id = "laDsAdvRow_" + mode;
+            adv.className = "la741ChkRow la741AdvChartRow";
+            adv.style.cssText = "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px;";
+            if (allowP) adv.innerHTML += '<label class="la741ChkPill"><input type="checkbox" id="laChkP_' + cfg.id + '"><span>🔭 Planet Aspect</span></label>';
+            if (allowS) adv.innerHTML += '<label class="la741ChkPill"><input type="checkbox" id="laChkS_' + cfg.id + '"><span>♈ Sign Aspect</span></label>';
+            const arInp = document.getElementById("la741DsArA");
+            const arLbl = arInp ? arInp.closest("label") : null;
+            if (arLbl) adv.append(arLbl);
+            row.insertAdjacentElement("afterend", adv);
+            let pnl = document.getElementById("laPanel_" + cfg.id);
+            if (!pnl) {
+              pnl = document.createElement("div");
+              pnl.id = "laPanel_" + cfg.id;
+              pnl.className = "la-extra-asp-panel";
+              pnl.hidden = true;
+              dsBar.insertAdjacentElement("afterend", pnl);
+            }
+            adv.querySelectorAll("input[id^='laChk']").forEach(chk => {
+              chk.addEventListener("change", function () {
+                chk.closest("label").classList.toggle("isChecked", chk.checked);
+                renderExtraPanel(cfg, true);
+              });
+            });
+          }
+        }
+      }
+    }
+
+    // 2. Bhrigu Chakra Paddhati (Planet Aspect only)
+    const cycChart = document.getElementById("cycleChart");
+    if (cycChart) {
+      const cfg = { id: "cycle", allowP: true, allowS: false, svgScope: "#cycleChart", getData: getActiveDivChart };
+      configs.push(cfg);
+      if (!document.getElementById("laExtraBar_cycle")) {
+        const bar = document.createElement("div");
+        bar.id = "laExtraBar_cycle";
+        bar.style.cssText = "margin:0 0 8px;display:flex;gap:6px;flex-wrap:wrap;";
+        bar.innerHTML = '<label class="la741ChkPill"><input type="checkbox" id="laChkP_cycle"><span>🔭 Planet Aspect</span></label>';
+        const pnl = document.createElement("div");
+        pnl.id = "laPanel_cycle";
+        pnl.className = "la-extra-asp-panel";
+        pnl.hidden = true;
+        cycChart.before(bar, pnl);
+        const chk = bar.querySelector("#laChkP_cycle");
+        chk.addEventListener("change", function () {
+          chk.closest("label").classList.toggle("isChecked", chk.checked);
+          renderExtraPanel(cfg, true);
+        });
+      }
+    }
+
+    // 3. Daily Panchang Chart (Planet + Sign Aspects)
+    const panchChart = document.getElementById("panchLagnaChart");
+    if (panchChart) {
+      const cfg = { id: "panch", allowP: true, allowS: true, svgScope: "#panchLagnaChart", getData: () => getLiveWallChart("gcPlace", "la731PanchDate") };
+      configs.push(cfg);
+      if (!document.getElementById("laExtraBar_panch")) {
+        const bar = document.createElement("div");
+        bar.id = "laExtraBar_panch";
+        bar.style.cssText = "margin:6px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;";
+        bar.innerHTML = '<label class="la741ChkPill"><input type="checkbox" id="laChkP_panch"><span>🔭 Planet Aspect</span></label><label class="la741ChkPill"><input type="checkbox" id="laChkS_panch"><span>♈ Sign Aspect</span></label>';
+        const pnl = document.createElement("div");
+        pnl.id = "laPanel_panch";
+        pnl.className = "la-extra-asp-panel";
+        pnl.hidden = true;
+        panchChart.before(bar, pnl);
+        bar.querySelectorAll("input").forEach(chk => {
+          chk.addEventListener("change", function () {
+            chk.closest("label").classList.toggle("isChecked", chk.checked);
+            renderExtraPanel(cfg, true);
+          });
+        });
+      }
+    }
+
+    // 4. Mixed Planetary Transit (#gcPositionView) (Planet + Sign Aspects)
+    const trView = document.getElementById("gcPositionView");
+    const trCard = document.getElementById("gc747TransitCard") || trView?.querySelector(".gc657Workspace");
+    if (trView && trCard) {
+      const cfg = { id: "transit", allowP: true, allowS: true, svgScope: "#gcPositionView", getData: () => getLiveWallChart("gcPlace", null) };
+      configs.push(cfg);
+      if (!document.getElementById("laExtraBar_transit")) {
+        const bar = document.createElement("div");
+        bar.id = "laExtraBar_transit";
+        bar.style.cssText = "margin:8px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:360px;";
+        bar.innerHTML = '<label class="la741ChkPill"><input type="checkbox" id="laChkP_transit"><span>🔭 Planet Aspect</span></label><label class="la741ChkPill"><input type="checkbox" id="laChkS_transit"><span>♈ Sign Aspect</span></label>';
+        const pnl = document.createElement("div");
+        pnl.id = "laPanel_transit";
+        pnl.className = "la-extra-asp-panel";
+        pnl.hidden = true;
+        trCard.before(bar, pnl);
+        bar.querySelectorAll("input").forEach(chk => {
+          chk.addEventListener("change", function () {
+            chk.closest("label").classList.toggle("isChecked", chk.checked);
+            renderExtraPanel(cfg, true);
+          });
+        });
+      }
+    }
+
+    configs.forEach(c => renderExtraPanel(c, false));
   }
 
   if (document.readyState === "loading") {
@@ -14886,4 +15173,17 @@ body>section .makanTradDir{
   }
 })();
 </script>
+<style>
+  .la-extra-asp-panel {
+    margin: 0 0 10px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid #dcc1b2;
+    background: #fffdf8;
+    box-shadow: 0 2px 8px rgba(102, 22, 30, 0.06);
+    display: grid;
+    gap: 8px;
+  }
+  .la-extra-asp-panel[hidden] { display: none !important; }
+</style>
 <!-- Lal Astro 3-View Role-Based Home Layout End -->
