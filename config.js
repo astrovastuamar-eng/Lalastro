@@ -1,5 +1,7 @@
+window.SUPABASE_URL = "https://bndvfifpdvrvtjrhlhsg.supabase.co";
+window.SUPABASE_ANON_KEY = "sb_publishable_1EMVNpPLHl6RECfwKTzzLA_yj5RDsFl";
 window.LAL_SUPABASE_CONFIG = {
-  url: "https://bndvfifpdvrvtjrhlhsg.supabase.co",
-  anonKey: "sb_publishable_1EMVNpPLHl6RECfwKTzzLA_yj5RDsFl",
-  publishableKey: "sb_publishable_1EMVNpPLHl6RECfwKTzzLA_yj5RDsFl"
+  url: window.SUPABASE_URL,
+  anonKey: window.SUPABASE_ANON_KEY,
+  publishableKey: window.SUPABASE_ANON_KEY
 };

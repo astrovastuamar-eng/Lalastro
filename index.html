@@ -2056,7 +2056,7 @@ const sbcGrid=[
 ['इ','Vishakha','Swati','Chitra','Hasta','Uttara Phalguni','Purva Phalguni','Magha','आ']];
 const sbcShort={Sun:'Su',Moon:'Mo',Mars:'Ma',Mercury:'Me',Jupiter:'Ju',Venus:'Ve',Saturn:'Sa',Rahu:'Ra',Ketu:'Ke'};
 function sbcStar(x){x=((x%360)+360)%360;return x>=276+40/60&&x<280+53/60+20/3600?'Abhijit':gcNak[Math.floor(x/(40/3))];}
-let sbcCellIndex=-1,sbcSelected='',sbcJanma='',sbcSlide=0,sbcLattaMode='27',sbcUpMode='28',sbcAdhana=19,sbcRahuCount=9,sbcLast=null,sbcAdvanced=false,sbcDrishtiBasis='paksha';
+let sbcCellIndex=-1,sbcSelected='',sbcJanma='',sbcSlide=0,sbcLattaMode='27',sbcUpMode='28',sbcAdhana=19,sbcRahuCount=9,sbcLast=null,sbcAdvanced=false,sbcDrishtiBasis='paksha',sbcGrahaVedhaOn=false,sbcNakVedhaOn=false;
 const sbc753Panels={combined:true,latta:false,up:false,karmadi:false,gati:false,kalansh:false,drishti:false};
 const sbc756PanelKeys=['combined','latta','up','karmadi','gati','kalansh','drishti'];
 let sbc756ShowTime=true,sbc756CombMode='27',sbc756CombFilter='all';
@@ -2577,7 +2577,9 @@ function sbcMarkup(rows,t,tz,la,lo){sbcLast={rows,t,tz,la,lo};
  const solarPosition=positions.find(p=>p.name==='Sun');
  sbcAdvanced=Boolean(sbc753Panels.gati||sbc753Panels.kalansh||sbc753Panels.drishti);
  if(sbc753Panels.gati)positions.forEach(p=>{p.vedha=sbcSpeedVedha(p,solarPosition);});
- let selected=positions.find(p=>p.name===sbcSelected),paths=selected?sbcPaths(selected.star):[];
+ const activeCellVal=sbcCellIndex>=0?sbcGrid.flat()[sbcCellIndex]:'';
+ let selected=positions.find(p=>p.name===sbcSelected);
+ let paths=selected?sbcPaths(selected.star):(sbcNakVedhaOn&&activeCellVal?sbcPaths(activeCellVal):[]);
  if(sbc753Panels.gati&&selected&&selected.vedha)paths=paths.filter((_,i)=>selected.vedha.rays.includes(i));
  const {starFor,sun,lattaRows,upRows}=sbcReferenceRows(positions);
  const vedhaCells=new Set(paths.flat().map(([row,column])=>row*9+column));
@@ -2588,7 +2590,8 @@ function sbcMarkup(rows,t,tz,la,lo){sbcLast={rows,t,tz,la,lo};
   const label=sbcCellHi(v,true);
   const short=sbcCellHi(v,false);
   const type=outer?'sbcStar':arSigns.includes(v)?'sbcRashi':v.includes('|')?'sbcTithi':'sbcLetter';
-  const classes=`sbcCell ${type} ${vedhaCells.has(index)?'sbcVedhaHit':''} ${selected?.star===v?'sbcOrigin':''}`;
+  const isOrigin=selected?selected.star===v:(sbcCellIndex===index&&paths.length>0);
+  const classes=`sbcCell ${type} ${vedhaCells.has(index)?'sbcVedhaHit':''} ${isOrigin?'sbcOrigin':''}`;
   const detailAttributes=`type="button" data-sbc-detail aria-pressed="${sbcCellIndex===index}" aria-label="${label}"`;
   if(!hits.length)return `<button ${detailAttributes} class="${classes}" data-sbc-cell="${index}"><span>${short}</span></button>`;
   const planets=hits.map(p=>{const m=sbcPlanetMeta(p.name);return `<button type="button" data-sbc-cell-planet="${p.name}" style="--graha:${m.color}" title="${m.hi} · वेध" aria-label="${m.hi} · वेध" aria-pressed="${sbcSelected===p.name}"><span class="sbc753CellGlyph" aria-hidden="true">${m.glyph}</span><span>${m.hiShort}</span></button>`;}).join('');
@@ -2599,7 +2602,9 @@ function sbcMarkup(rows,t,tz,la,lo){sbcLast={rows,t,tz,la,lo};
  })).join('');
  const cellValue=sbcCellIndex<0?'':sbcGrid.flat()[sbcCellIndex];
  const cellPlanets=positions.filter(p=>p.star===cellValue);
- const cellDetail=cellValue?`<strong>${sbcCellHi(cellValue,true)}</strong>${cellPlanets.length?'<div class="jvVedhaChips">गोचर ग्रह · '+cellPlanets.map(p=>sbcPlanetBadge(p.name)+' <small>'+sbcMotionHi(p.motion)+'</small>').join(' ')+'</div>':'इस खाने में अभी कोई गोचर ग्रह नहीं है।'}`:'वेध रेखा देखने के लिए किसी ग्रह पर या विवरण के लिए किसी खाने पर क्लिक करें।';
+ const cellVedhaPaths=sbcNakVedhaOn&&cellValue&&!selected?sbcPaths(cellValue):[];
+ const cellVedhaHtml=cellVedhaPaths.length?`<div class="sbc754SelRays" style="margin-top:6px;">${cellVedhaPaths.map((ray,ri)=>`<div class="sbc754SelRay"><b>${sbcVedhaDirections[ri]||'वेध'}:</b> <span>${ray.map(([r,c])=>sbcCellHi(sbcGrid[r][c])).join(' · ')}</span></div>`).join('')}</div>`:'';
+ const cellDetail=cellValue?`<strong>${sbcCellHi(cellValue,true)}</strong>${cellPlanets.length?'<div class="jvVedhaChips">गोचर ग्रह · '+cellPlanets.map(p=>sbcPlanetBadge(p.name)+' <small>'+sbcMotionHi(p.motion)+'</small>').join(' ')+'</div>':'इस खाने में अभी कोई गोचर ग्रह नहीं है।'}${cellVedhaHtml}`:(sbcNakVedhaOn?'वेध रेखा देखने के लिए किसी नक्षत्र या ग्रह पर क्लिक करें।':'वेध रेखा देखने के लिए ग्रह वेध या नक्षत्र वेध चालू करें।');
  let jan=[[1,'Janma'],[10,'Karma'],[16,'Sanghatika'],[18,'Samudayika'],[sbcAdhana,'Adhana'],[23,'Vainashika'],[26,'Jati'],[27,'Desha'],[28,'Abhisheka']];
  let choices=(seq,val)=>seq.map(n=>`<option value="${n}" ${n===val?'selected':''}>${sbcNakHi(n)}</option>`).join('');
  let mode=(id,val)=>`<select id="${id}"><option value="27" ${val==='27'?'selected':''}>27 नक्षत्र</option><option value="28" ${val==='28'?'selected':''}>28 नक्षत्र (अभिजित सहित)</option></select>`;
@@ -2669,8 +2674,8 @@ function sbcMarkup(rows,t,tz,la,lo){sbcLast={rows,t,tz,la,lo};
  return `<div class="sbc753Workspace">
   <div class="sbc753Left">
    <div class="sbc753BoardCard">
-    <div class="sbcDate sbc753DateBar"><span>${dateFmt}</span>${sbcSelected?`<button type="button" class="sbc753ClearSel" id="sbc753ClearVedha">✕ वेध हटाएँ</button>`:''}</div>
-    <div class="sbc753QuickBar" role="group" aria-label="वेध के लिए ग्रह चुनें">${quickPlBtns}</div>
+    <div class="sbcDate sbc753DateBar"><span>${dateFmt}</span><div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;"><button type="button" class="sbc753QuickPl${sbcGrahaVedhaOn?' isActive':''}" id="sbcGrahaVedhaToggle" aria-pressed="${sbcGrahaVedhaOn}"><span>🪐 ग्रह वेध</span></button><button type="button" class="sbc753QuickPl${sbcNakVedhaOn?' isActive':''}" id="sbcNakVedhaToggle" aria-pressed="${sbcNakVedhaOn}"><span>⭐ नक्षत्र वेध</span></button>${(sbcSelected||(sbcNakVedhaOn&&sbcCellIndex>=0))?`<button type="button" class="sbc753ClearSel" id="sbc753ClearVedha">✕ वेध हटाएँ</button>`:''}</div></div>
+    ${sbcGrahaVedhaOn?`<div class="sbc753QuickBar" role="group" aria-label="वेध के लिए ग्रह चुनें">${quickPlBtns}</div>`:''}
     <div class="sbcScroll"><div class="sbcDirection">↑ उत्तर</div><div class="sbcBoard" role="group" aria-label="81 खानों का सर्वतोभद्र चक्र">${cells}</div></div>
     <div class="sbcCellDetail" aria-live="polite">${cellDetail}</div>
    </div>
@@ -2792,8 +2797,12 @@ function sbcMount(rows,t,tz,la,lo){{const stS=k=>window.la705State?window.la705S
    rerender();
   };
  });
+ const grahaToggle=$('sbcGrahaVedhaToggle');
+ if(grahaToggle)grahaToggle.onclick=()=>{sbcGrahaVedhaOn=!sbcGrahaVedhaOn;if(!sbcGrahaVedhaOn)sbcSelected='';rerender();};
+ const nakToggle=$('sbcNakVedhaToggle');
+ if(nakToggle)nakToggle.onclick=()=>{sbcNakVedhaOn=!sbcNakVedhaOn;if(sbcNakVedhaOn)sbcSelected='';else if(!sbcSelected)sbcCellIndex=-1;rerender();};
  const clrBtn=$('sbc753ClearVedha');
- if(clrBtn)clrBtn.onclick=()=>{sbcSelected='';rerender();};
+ if(clrBtn)clrBtn.onclick=()=>{sbcSelected='';sbcCellIndex=-1;rerender();};
  const basisControl=$('sbcDrishtiBasis');
  if(basisControl)basisControl.onchange=()=>{
   sbcDrishtiBasis=basisControl.value;
@@ -2802,8 +2811,14 @@ function sbcMount(rows,t,tz,la,lo){{const stS=k=>window.la705State?window.la705S
  };
  out.querySelectorAll('[data-sbc-cell]').forEach(cell=>cell.onclick=event=>{
   const planet=event.target.closest('[data-sbc-cell-planet]')?.dataset.sbcCellPlanet;
-  sbcCellIndex=+cell.dataset.sbcCell;
-  if(planet)sbcSelected=sbcSelected===planet?'':planet;
+  const clickedIdx=+cell.dataset.sbcCell;
+  if(planet){
+   sbcCellIndex=clickedIdx;
+   sbcSelected=sbcSelected===planet?'':planet;
+  }else{
+   sbcSelected='';
+   sbcCellIndex=sbcCellIndex===clickedIdx?-1:clickedIdx;
+  }
   rerender();
   const updated=out.querySelector('[data-sbc-cell="'+sbcCellIndex+'"]');
   const control=planet?updated?.querySelector('[data-sbc-cell-planet="'+planet+'"]')
@@ -15226,5 +15241,19 @@ body>section .makanTradDir{
     gap: 8px;
   }
   .la-extra-asp-panel[hidden] { display: none !important; }
+  #sbcOut .sbcCell,
+  #sbcOut .sbcCell span,
+  #sbcOut .sbcCellLabel {
+    font-size: clamp(8.5px, 1.35vw, 10.5px) !important;
+    line-height: 1.15 !important;
+    padding: 2px !important;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+  }
+  #sbcOut .sbcCellPlanets button {
+    font-size: 9px !important;
+    padding: 1px 3px !important;
+    line-height: 1.1 !important;
+  }
 </style>
 <!-- Lal Astro 3-View Role-Based Home Layout End -->
