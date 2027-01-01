@@ -15673,23 +15673,22 @@ body>section .makanTradDir{
     box.className = "la-ai-box";
     box.dataset.laAiKey = key;
     const lang = detectLang();
-    const houseBtns = Array.from({ length: 12 }, (_, i) => i + 1)
-      .map(h => `<button type="button" class="la-ai-hbtn" data-h="${h}">H${h}</button>`)
-      .join("");
     box.innerHTML = `
       <div class="la-ai-top">
         <button type="button" class="la-ai-btn"><span>✨</span><span>Get AI Insights</span></button>
         <input type="text" class="la-ai-q" placeholder="${lang === "en" ? "Ask a question (optional)..." : "कोई सवाल पूछें (वैकल्पिक)..."}">
       </div>
-      <div class="la-ai-houses" role="group" aria-label="House AI Analysis">${houseBtns}</div>
       <div class="la-ai-out" hidden></div>
     `;
-    box.querySelector(".la-ai-btn").onclick = () => runAiInsights(box, host, null);
-    box.querySelectorAll(".la-ai-hbtn").forEach(hb => {
-      hb.onclick = () => runAiInsights(box, host, Number(hb.dataset.h));
-    });
+    const runWithQuery = () => {
+      const q = box.querySelector(".la-ai-q")?.value || "";
+      const hm = q.match(/(?:\bhouse\s*([1-9]|1[0-2])\b|\bh([1-9]|1[0-2])\b|\b([1-9]|1[0-2])(?:st|nd|rd|th)?\s*(?:house|भाव)\b)/i);
+      const detectedHouse = hm ? Number(hm[1] || hm[2] || hm[3]) : null;
+      runAiInsights(box, host, detectedHouse);
+    };
+    box.querySelector(".la-ai-btn").onclick = runWithQuery;
     box.querySelector(".la-ai-q").addEventListener("keydown", e => {
-      if (e.key === "Enter") { e.preventDefault(); runAiInsights(box, host, null); }
+      if (e.key === "Enter") { e.preventDefault(); runWithQuery(); }
     });
     return box;
   }
@@ -15718,12 +15717,36 @@ body>section .makanTradDir{
     }
   }
 
+  function bindSvgHouseClicks() {
+    if (window.__laAiSvgClickBound) return;
+    window.__laAiSvgClickBound = true;
+    const style = document.createElement("style");
+    style.textContent = "#vg651Host svg > g, #exOut svg > g, #jvaOut svg > g, #cycleChart svg > g, .la741PairHost svg > g { cursor: pointer; }";
+    document.head.appendChild(style);
+
+    document.addEventListener("click", function (e) {
+      const g = e.target.closest("#vg651Host svg > g, #exOut svg > g, #jvaOut svg > g, #cycleChart svg > g, .la741PairHost svg > g");
+      if (!g) return;
+      const svg = g.closest("svg");
+      if (!svg) return;
+      const groups = [...svg.querySelectorAll(":scope > g")].slice(0, 12);
+      const idx = groups.indexOf(g);
+      if (idx < 0) return;
+      const ws = svg.closest(".vg649Workspace, .kp647Workspace, .ds656Workspace, #sc642Layout, .la741PairHost, section");
+      const box = ws?.querySelector(".la-ai-box");
+      if (!box) return;
+      runAiInsights(box, box.parentElement, idx + 1);
+    });
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", () => {
+      bindSvgHouseClicks();
       setTimeout(mountAiBoxes, 300);
       setInterval(mountAiBoxes, 2000);
     });
   } else {
+    bindSvgHouseClicks();
     setTimeout(mountAiBoxes, 300);
     setInterval(mountAiBoxes, 2000);
   }
