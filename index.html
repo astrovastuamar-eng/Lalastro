@@ -1141,8 +1141,6 @@ function offer(lockedKey){
  const prePhone=(c.userPhone||c.user?.user_metadata?.phone||'').trim();
  form.innerHTML=`
   <label>मोबाइल / WhatsApp नंबर *<input type="tel" name="phone" required placeholder="10-digit mobile / WhatsApp" value="${prePhone.replace(/"/g,'&quot;')}"></label>
-  <label>ईमेल आईडी / Email *<input type="email" name="email" required placeholder="example@gmail.com" value="${preEmail.replace(/"/g,'&quot;')}"></label>
-  <label>पूरा नाम / Full Name<input type="text" name="name" placeholder="आपका नाम (वैकल्पिक)" value="${preName.replace(/"/g,'&quot;')}"></label>
   <label>संदेश / Note (वैकल्पिक)<textarea name="note" placeholder="कोई विशेष जानकारी..."></textarea></label>
  `;
  const submitBtn=document.createElement('button');
@@ -1156,12 +1154,12 @@ function offer(lockedKey){
   e.preventDefault();
   const fd=new FormData(form);
   const phone=String(fd.get('phone')||'').trim();
-  const email=String(fd.get('email')||'').trim();
-  const name=String(fd.get('name')||'').trim();
   const note=String(fd.get('note')||'').trim();
-  if(!phone||!email){
+  const email=preEmail||(phone.replace(/\D+/g,'')||'lead')+'@lead.lalastro.app';
+  const name=preName||(preEmail?preEmail.split('@')[0]:phone);
+  if(!phone){
    statusEl.className='la759LeadStatus err';
-   statusEl.textContent='कृपया मोबाइल नंबर और ईमेल आईडी भरें।';
+   statusEl.textContent='कृपया अपना मोबाइल नंबर भरें।';
    statusEl.hidden=false;
    return;
   }
@@ -1177,7 +1175,7 @@ function offer(lockedKey){
    const payload={
     user_id:c.user?.id||null,
     email,
-    name:name||email.split('@')[0],
+    name,
     phone,
     request_type:'premium_unlock',
     details:details.join(' | '),
