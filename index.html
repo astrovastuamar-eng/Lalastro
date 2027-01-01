@@ -13387,9 +13387,17 @@ body>section .makanTradDir{
     const TITHI_HI = ["प्रतिपदा", "द्वितीया", "तृतीया", "चतुर्थी", "पंचमी", "षष्ठी", "सप्तमी", "अष्टमी", "नवमी", "दशमी", "एकादशी", "द्वादशी", "त्रयोदशी", "चतुर्दशी"];
     const NAK_HI = ["अश्विनी", "भरणी", "कृत्तिका", "रोहिणी", "मृगशिरा", "आर्द्रा", "पुनर्वसु", "पुष्य", "आश्लेषा", "मघा", "पूर्वा फाल्गुनी", "उत्तरा फाल्गुनी", "हस्त", "चित्रा", "स्वाती", "विशाखा", "अनुराधा", "ज्येष्ठा", "मूल", "पूर्वाषाढ़ा", "उत्तराषाढ़ा", "श्रवण", "धनिष्ठा", "शतभिषा", "पूर्व भाद्रपद", "उत्तर भाद्रपद", "रेवती"];
     const RASHI_HI = ["मेष", "वृषभ", "मिथुन", "कर्क", "सिंह", "कन्या", "तुला", "वृश्चिक", "धनु", "मकर", "कुंभ", "मीन"];
+    const RASHI_ICO = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
     const HORA_SEQ = ["सूर्य", "शुक्र", "बुध", "चंद्र", "शनि", "गुरु", "मंगल"];
+    const HORA_ICO = ["☉", "♀", "☿", "☽", "♄", "♃", "♂"];
     const DAY_HORA_START = [0, 3, 6, 2, 5, 1, 4];
     const norm360 = x => ((x % 360) + 360) % 360;
+    function fmtRem(mins) {
+      const m = Math.max(1, Math.round(mins));
+      if (m < 60) return m + "m शेष";
+      const h = Math.floor(m / 60), rm = m % 60;
+      return h + "h " + (rm ? rm + "m " : "") + "शेष";
+    }
     function getQuickPanchang() {
       const now = Date.now();
       const d = new Date(now);
@@ -13398,10 +13406,16 @@ body>section .makanTradDir{
       const minsSinceSun = (minsSinceMid - 360 + 1440) % 1440;
       const horaIdx = Math.floor(minsSinceSun / 60);
       const horaDayIdx = minsSinceMid < 360 ? (d.getDay() + 6) % 7 : d.getDay();
-      const horaLord = HORA_SEQ[(DAY_HORA_START[horaDayIdx] + horaIdx) % 7];
-      const horaPct = Math.max(2, Math.min(100, Math.round(((minsSinceSun % 60) / 60) * 100)));
+      const hSeqIdx = (DAY_HORA_START[horaDayIdx] + horaIdx) % 7;
+      const horaLord = HORA_SEQ[hSeqIdx];
+      const horaIco = HORA_ICO[hSeqIdx];
+      const horaElapsed = minsSinceSun % 60;
+      const horaPct = Math.max(2, Math.min(100, Math.round((horaElapsed / 60) * 100)));
+      const horaRem = fmtRem(60 - horaElapsed);
 
-      let lagnaStr = "—", lagnaPct = 0, tithiStr = "—", tithiPct = 0, nakStr = "—", nakPct = 0;
+      let lagnaStr = "—", lagnaIco = "⌖", lagnaPct = 0, lagnaRem = "";
+      let tithiStr = "—", tithiIco = "🌒", tithiPct = 0, tithiRem = "";
+      let nakStr = "—", nakIco = "✦", nakPct = 0, nakRem = "";
       try {
         if (typeof offline === "function") {
           const pVal = (document.getElementById("place")?.value || "18.5204,73.8567,Asia/Kolkata").split(",");
@@ -13411,8 +13425,12 @@ body>section .makanTradDir{
           const ch = offline(wall, lat, lon, tz, "false");
           if (ch && Number.isFinite(ch.asc)) {
             const asc = norm360(ch.asc);
-            lagnaStr = RASHI_HI[Math.floor(asc / 30)] || ch.lagna || "—";
-            lagnaPct = Math.max(2, Math.min(100, Math.round(((asc % 30) / 30) * 100)));
+            const rIdx = Math.floor(asc / 30);
+            lagnaStr = RASHI_HI[rIdx] || ch.lagna || "—";
+            lagnaIco = RASHI_ICO[rIdx] || "⌖";
+            const degIn = asc % 30;
+            lagnaPct = Math.max(2, Math.min(100, Math.round((degIn / 30) * 100)));
+            lagnaRem = fmtRem((30 - degIn) * 4);
           }
         }
       } catch (_) {}
@@ -13425,20 +13443,33 @@ body>section .makanTradDir{
           const paksha = ti < 15 ? "शुक्ल" : "कृष्ण";
           const tName = ti === 14 ? "पूर्णिमा" : ti === 29 ? "अमावस्या" : (TITHI_HI[ti % 15] || "");
           tithiStr = paksha + " " + tName;
-          tithiPct = Math.max(2, Math.min(100, Math.round(((diff % 12) / 12) * 100)));
+          tithiIco = ti === 14 ? "🌕" : ti === 29 ? "🌑" : ti < 15 ? "🌒" : "🌘";
+          const tDeg = diff % 12;
+          tithiPct = Math.max(2, Math.min(100, Math.round((tDeg / 12) * 100)));
+          tithiRem = fmtRem(((12 - tDeg) / 12) * 1440);
 
           const mNorm = norm360(moon);
           const nakSpan = 40 / 3;
           const ni = Math.floor(mNorm / nakSpan);
           nakStr = NAK_HI[ni] || "—";
-          nakPct = Math.max(2, Math.min(100, Math.round(((mNorm % nakSpan) / nakSpan) * 100)));
+          nakIco = "✦";
+          const nDeg = mNorm % nakSpan;
+          nakPct = Math.max(2, Math.min(100, Math.round((nDeg / nakSpan) * 100)));
+          nakRem = fmtRem(((nakSpan - nDeg) / nakSpan) * 1440);
         }
       } catch (_) {}
-      return { vaar, hora: horaLord + " होरा", horaPct, lagna: lagnaStr, lagnaPct, tithi: tithiStr, tithiPct, nak: nakStr, nakPct };
+      return {
+        vaar,
+        hora: horaIco + " " + horaLord, horaPct, horaRem,
+        lagna: lagnaIco + " " + lagnaStr, lagnaPct, lagnaRem,
+        tithi: tithiIco + " " + tithiStr, tithiPct, tithiRem,
+        nak: nakIco + " " + nakStr, nakPct, nakRem
+      };
     }
     function getClockText() {
       return new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
     }
+    const CLOCK_SVG = '<svg class="la-qs-clk-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 5.5V10l3 2" stroke-linecap="round"/></svg>';
 
     const cloud = window.LAL_CLOUD || {};
     const isPaid = !!(cloud.admin || cloud.premium);
@@ -13447,15 +13478,18 @@ body>section .makanTradDir{
     const clockText = getClockText();
     const summaryHtml =
       '<div id="la-quick-summary" aria-label="संक्षिप्त पंचांग और खाता स्थिति">' +
-      '<button type="button" class="la-qs-item la-qs-panchang" data-role-tool="panchang" title="पूरा पंचांग खोलें">' +
-      '<div class="la-qs-top"><small id="la-qs-vaar">📅 ' + panch.vaar + ' · संक्षिप्त पंचांग</small><span id="la-qs-clock" class="la-qs-clock">🕒 ' + clockText + '</span></div>' +
-      '<div class="la-qs-bars">' +
-      '<div class="la-qs-bar-item"><div class="la-qs-bar-lbl"><span>होरा</span><strong id="la-qs-hora">' + panch.hora + '</strong></div><div class="la-qs-track"><i id="la-qs-hora-bar" style="width:' + panch.horaPct + '%"></i></div></div>' +
-      '<div class="la-qs-bar-item"><div class="la-qs-bar-lbl"><span>उदय लग्न</span><strong id="la-qs-lagna">' + panch.lagna + '</strong></div><div class="la-qs-track"><i id="la-qs-lagna-bar" style="width:' + panch.lagnaPct + '%"></i></div></div>' +
-      '<div class="la-qs-bar-item"><div class="la-qs-bar-lbl"><span>तिथि</span><strong id="la-qs-tithi">' + panch.tithi + '</strong></div><div class="la-qs-track"><i id="la-qs-tithi-bar" style="width:' + panch.tithiPct + '%"></i></div></div>' +
-      '<div class="la-qs-bar-item"><div class="la-qs-bar-lbl"><span>नक्षत्र</span><strong id="la-qs-nak">' + panch.nak + '</strong></div><div class="la-qs-track"><i id="la-qs-nak-bar" style="width:' + panch.nakPct + '%"></i></div></div>' +
+      '<div class="la-qs-item la-qs-panchang">' +
+      '<div class="la-qs-top">' +
+      '<div class="la-qs-head-left"><span id="la-qs-vaar" class="la-qs-vaar-tag">📅 ' + panch.vaar + '</span><button type="button" class="la-qs-panch-btn" data-role-tool="panchang">संक्षिप्त पंचांग · पूरा देखें ›</button></div>' +
+      '<span id="la-qs-clock" class="la-qs-clock">' + CLOCK_SVG + '<i>' + clockText + '</i></span>' +
       '</div>' +
-      '</button>' +
+      '<div class="la-qs-bars">' +
+      '<div class="la-qs-bar-item"><div class="la-qs-bar-lbl"><span class="la-qs-k">होरा:</span><strong id="la-qs-hora">' + panch.hora + '</strong><em id="la-qs-hora-meta">' + panch.horaPct + '% · ' + panch.horaRem + '</em></div><div class="la-qs-track"><i id="la-qs-hora-bar" style="width:' + panch.horaPct + '%"></i></div></div>' +
+      '<div class="la-qs-bar-item"><div class="la-qs-bar-lbl"><span class="la-qs-k">उदय लग्न:</span><strong id="la-qs-lagna">' + panch.lagna + '</strong><em id="la-qs-lagna-meta">' + panch.lagnaPct + '% · ' + panch.lagnaRem + '</em></div><div class="la-qs-track"><i id="la-qs-lagna-bar" style="width:' + panch.lagnaPct + '%"></i></div></div>' +
+      '<div class="la-qs-bar-item"><div class="la-qs-bar-lbl"><span class="la-qs-k">तिथि:</span><strong id="la-qs-tithi">' + panch.tithi + '</strong><em id="la-qs-tithi-meta">' + panch.tithiPct + '% · ' + panch.tithiRem + '</em></div><div class="la-qs-track"><i id="la-qs-tithi-bar" style="width:' + panch.tithiPct + '%"></i></div></div>' +
+      '<div class="la-qs-bar-item"><div class="la-qs-bar-lbl"><span class="la-qs-k">नक्षत्र:</span><strong id="la-qs-nak">' + panch.nak + '</strong><em id="la-qs-nak-meta">' + panch.nakPct + '% · ' + panch.nakRem + '</em></div><div class="la-qs-track"><i id="la-qs-nak-bar" style="width:' + panch.nakPct + '%"></i></div></div>' +
+      '</div>' +
+      '</div>' +
       '<div class="la-qs-item la-qs-account' + (isPaid ? ' is-premium' : '') + '" id="la-qs-account">' +
       '<div class="la-qs-top"><small>' + (isPaid ? '👑 प्रीमियम सदस्यता' : 'खाता स्थिति') + '</small>' + (isPaid ? '<span class="la-qs-badge-ok">✦ सक्रिय</span>' : '<button type="button" id="la-qs-upgrade-btn" class="la-qs-upbtn">🚀 अपग्रेड</button>') + '</div>' +
       '<strong>' + statusTxt + '</strong>' +
@@ -13491,23 +13525,21 @@ body>section .makanTradDir{
 
     if (!window.__laQsTicker) {
       window.__laQsTicker = setInterval(function () {
-        const cl = document.getElementById("la-qs-clock");
-        if (cl) cl.textContent = "🕒 " + getClockText();
+        const cl = document.querySelector("#la-qs-clock i");
+        if (cl) cl.textContent = getClockText();
         const p = getQuickPanchang();
         const vr = document.getElementById("la-qs-vaar");
-        if (vr) vr.textContent = "📅 " + p.vaar + " · संक्षिप्त पंचांग";
-        const hEl = document.getElementById("la-qs-hora"), hb = document.getElementById("la-qs-hora-bar");
-        if (hEl) hEl.textContent = p.hora;
-        if (hb) hb.style.width = p.horaPct + "%";
-        const lEl = document.getElementById("la-qs-lagna"), lb = document.getElementById("la-qs-lagna-bar");
-        if (lEl) lEl.textContent = p.lagna;
-        if (lb) lb.style.width = p.lagnaPct + "%";
-        const tEl = document.getElementById("la-qs-tithi"), tb = document.getElementById("la-qs-tithi-bar");
-        if (tEl) tEl.textContent = p.tithi;
-        if (tb) tb.style.width = p.tithiPct + "%";
-        const nEl = document.getElementById("la-qs-nak"), nb = document.getElementById("la-qs-nak-bar");
-        if (nEl) nEl.textContent = p.nak;
-        if (nb) nb.style.width = p.nakPct + "%";
+        if (vr) vr.textContent = "📅 " + p.vaar;
+        const setRow = (id, val, pct, rem) => {
+          const el = document.getElementById(id), mt = document.getElementById(id + "-meta"), br = document.getElementById(id + "-bar");
+          if (el) el.textContent = val;
+          if (mt) mt.textContent = pct + "% · " + rem;
+          if (br) br.style.width = pct + "%";
+        };
+        setRow("la-qs-hora", p.hora, p.horaPct, p.horaRem);
+        setRow("la-qs-lagna", p.lagna, p.lagnaPct, p.lagnaRem);
+        setRow("la-qs-tithi", p.tithi, p.tithiPct, p.tithiRem);
+        setRow("la-qs-nak", p.nak, p.nakPct, p.nakRem);
       }, 1000);
     }
   }
@@ -13651,22 +13683,76 @@ body>section .makanTradDir{
   }
   .la-qs-bar-lbl {
     display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 4px;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
     font-size: 11px;
+    flex-wrap: wrap;
   }
-  .la-qs-bar-lbl span {
-    font-size: 10px;
+  .la-qs-bar-lbl .la-qs-k {
+    font-size: 10.5px;
     color: #7c602e;
     font-weight: 700;
   }
   .la-qs-bar-lbl strong {
-    font-size: 11.5px;
+    font-size: 12px;
     color: #1c3544;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    font-weight: 800;
+  }
+  .la-qs-bar-lbl em {
+    margin-left: auto;
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 700;
+    color: #701522;
+    font-variant-numeric: tabular-nums;
+  }
+  .la-qs-head-left {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .la-qs-vaar-tag {
+    font-size: 11px !important;
+    font-weight: 800;
+    color: #4a3512 !important;
+  }
+  .la-qs-panch-btn {
+    width: auto !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, #701522, #962233) !important;
+    color: #fff8e7 !important;
+    border: 1px solid #c99b32 !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(112, 21, 34, 0.18);
+  }
+  .la-qs-panch-btn:hover {
+    filter: brightness(1.08);
+  }
+  .la-qs-clock {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px !important;
+    font-weight: 800;
+    color: #fff7e2 !important;
+    background: #1f3948;
+    border: 1px solid #c99b32;
+    border-radius: 999px;
+    padding: 2px 9px;
+    font-variant-numeric: tabular-nums;
+  }
+  .la-qs-clock i { font-style: normal; }
+  .la-qs-clk-svg {
+    width: 13px !important;
+    height: 13px !important;
+    color: #f3cd74;
+    background: transparent !important;
+    flex: none;
   }
   .la-qs-track {
     height: 4px;
