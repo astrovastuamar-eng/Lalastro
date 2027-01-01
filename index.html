@@ -13441,32 +13441,32 @@ body>section .makanTradDir{
     general: {
       tabTitle: "📅 पंचांग, गोचर व प्रेडिक्शन",
       tabSub: "Normal Users · Free & Consultation",
-      bannerTitle: "पंचांग, गोचर व प्रेडिक्शन",
-      bannerDesc: "आज का पंचांग, ग्रह गोचर, शुभ मुहूर्त व प्रश्न कुंडली—आसान और सरल रूप में।",
-      ctaLabel: "आज का पंचांग · View More →",
+      bannerTitle: "पंचांग व गोचर",
+      bannerDesc: "दैनिक पंचांग, गोचर, मुहूर्त व प्रश्न कुंडली",
+      ctaLabel: "पंचांग · View More →",
       ctaKey: "panchang",
       viewMoreLabel: "सभी पंचांग व गोचर देखें (View More →)",
       viewMoreKey: "panchang",
       cards: [
-        { k: "panchang", icon: "📅", title: "दैनिक पंचांग", sub: "तिथि, नक्षत्र, योग, राहुकाल" },
-        { k: "grahGochar", icon: "🪐", title: "ग्रह गोचर", sub: "राशि व नक्षत्र परिवर्तन" },
-        { k: "muh", icon: "⏰", title: "मुहूर्त व होरा", sub: "आज के शुभ समय" },
-        { k: "prashna", icon: "🔮", title: "प्रश्न कुंडली", sub: "तुरंत प्रश्न व उत्तर" }
+        { k: "panchang", icon: "📅", title: "दैनिक पंचांग", sub: "तिथि · नक्षत्र · योग" },
+        { k: "grahGochar", icon: "🪐", title: "ग्रह गोचर", sub: "राशि व नक्षत्र गोचर" },
+        { k: "muh", icon: "⏰", title: "मुहूर्त व होरा", sub: "शुभ समय व होरा" },
+        { k: "prashna", icon: "🔮", title: "प्रश्न कुंडली", sub: "तुरंत प्रश्न उत्तर" }
       ]
     },
     astrologer: {
       tabTitle: "🧭 एस्ट्रोलॉजर पैनल",
       tabSub: "Astrologers · Pro & Admin Tools",
-      bannerTitle: "प्रोफेशनल एस्ट्रोलॉजर वर्कस्पेस",
-      bannerDesc: "वैदिक कुंडली (D1–D60), दशाएँ, लाल किताब, भृगु चक्र पद्धति, सर्वतोभद्र व वास्तु।",
+      bannerTitle: "एस्ट्रोलॉजर वर्कस्पेस",
+      bannerDesc: "वैदिक D1–D60, लाल किताब, चक्र व वास्तु",
       ctaLabel: "स्मार्ट डैशबोर्ड · View More →",
       ctaKey: "smart79",
       viewMoreLabel: "वैदिक कुंडली व सभी टूल्स देखें (View More →)",
       viewMoreKey: "birth",
       cards: [
-        { k: "birth", icon: "📜", title: "वैदिक जन्म कुंडली", sub: "D1–D60, कारक व पंचांग" },
-        { k: "red", icon: "📕", title: "लाल किताब कुंडली", sub: "वर्षफल, माह, दिन व उपाय" },
-        { k: "sbc", icon: "💠", title: "सर्वतोभद्र चक्र", sub: "वेध, लत्ता व उन्नत चक्र" },
+        { k: "birth", icon: "📜", title: "वैदिक जन्म कुंडली", sub: "D1–D60 व कारक" },
+        { k: "red", icon: "📕", title: "लाल किताब कुंडली", sub: "वर्षफल व उपाय" },
+        { k: "sbc", icon: "💠", title: "सर्वतोभद्र चक्र", sub: "वेध व लत्ता चक्र" },
         { k: "vastuChakra", icon: "🏠", title: "वास्तु व चक्र", sub: "फ्लोर प्लान व ऊर्जा" }
       ]
     }
@@ -16284,16 +16284,10 @@ body>section .makanTradDir{
     sec.id = "la-astro-consult-sec";
     sec.setAttribute("aria-label", "Live Astrologer Consultation");
     sec.innerHTML = `
-      <div class="la-ac-head">
-        <div class="la-ac-title">
-          <h3>🔮 चुनें अपना एस्ट्रोलॉजर · लाइव परामर्श</h3>
-          <p style="color:#82654c;">वैदिक · लाल किताब · वास्तु · अंकशास्त्र · टैरो · रेकी — सीधे विशेषज्ञ से जुड़ें</p>
-        </div>
-      </div>
       <div class="la-ac-offer-banner">
         <div class="la-ac-offer-left">
-          <strong>🌟 100% सीधा परामर्श · ज़ीरो प्लेटफॉर्म कमीशन · सत्यापित ज्योतिषी</strong>
-          <span>✓ बिना किसी बिचौलिए के सीधे WhatsApp पर सलाह &nbsp;·&nbsp; ✓ किफायती शुल्क (FREE / ₹20 / ₹50 से शुरू) &nbsp;·&nbsp; ✓ 100% फ़ीस सीधे ज्योतिषी के खाते में</span>
+          <strong style="font-size:15.5px;">🔮 लाइव एस्ट्रोलॉजर परामर्श</strong>
+          <span>सीधा WhatsApp संपर्क · ज़ीरो कमीशन · ₹0 / ₹20 / ₹50 से शुरू</span>
         </div>
         <button type="button" class="la-ac-join" id="laAcViewMore" style="background:#ffe7ad!important;color:#5c1620!important;border-color:#ffe7ad!important;">सभी एस्ट्रोलॉजर्स · View More →</button>
       </div>
