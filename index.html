@@ -12698,7 +12698,17 @@ body>section .makanTradDir{
       btn.style.cssText =
         "width:auto!important;flex:0 0 auto;margin:0;background:#fffdf8;color:#651d26;border:1px solid #651d26;padding:7px 13px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2;white-space:nowrap;";
 
-      container.append(info, btn);
+      if (window.LAL_CLOUD && window.LAL_CLOUD.admin) {
+        const adm = document.createElement("button");
+        adm.type = "button";
+        adm.textContent = "Admin";
+        adm.onclick = function () { location.href = "./admin.html"; };
+        adm.style.cssText =
+          "width:auto!important;flex:0 0 auto;margin:0;background:#1c3443;color:#f8d584;border:1px solid #1c3443;padding:7px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;line-height:1.2;white-space:nowrap;";
+        container.append(info, adm, btn);
+      } else {
+        container.append(info, btn);
+      }
     } else {
       const label = document.createElement("span");
       label.textContent = "Account";
@@ -12854,13 +12864,102 @@ body>section .makanTradDir{
     }
   };
 
+  const DEFAULT_ACCESS_RULES = {
+    "nadi.jupiter": "free",
+    "nadi.saturn": "free",
+    "nadi.rahu": "premium",
+    "nadi.ketu": "premium",
+    "cycle.level.0": "free",
+    "cycle.level.1": "free",
+    "cycle.level.2": "free",
+    "cycle.level.3": "free",
+    "cycle.level.4": "premium",
+    "cycle.level.5": "premium",
+    "cycle.level.6": "premium",
+    "cycle.deep": "admin",
+    "sbc.combined": "free",
+    "sbc.latta": "free",
+    "sbc.up": "free",
+    "sbc.karmadi": "free",
+    "sbc.advanced": "premium",
+    "sbc.gati": "premium",
+    "sbc.kalansh": "premium",
+    "sbc.drishti": "premium"
+  };
+
+  let registryLoaded = false;
+  async function syncCloudAccess(sb, user) {
+    const cloud = (window.LAL_CLOUD = window.LAL_CLOUD || {
+      access: Object.assign({}, DEFAULT_ACCESS_RULES),
+      accessRegistry: {},
+      admin: false,
+      accessAdmin: false,
+      premium: false,
+      professional: false,
+      account: "./account.html"
+    });
+    if (!cloud.access || !Object.keys(cloud.access).length) {
+      cloud.access = Object.assign({}, DEFAULT_ACCESS_RULES);
+    }
+    if (!registryLoaded) {
+      registryLoaded = true;
+      try {
+        const res = await fetch("./access-registry.json", { cache: "no-store" });
+        if (res.ok) {
+          const reg = await res.json();
+          if (reg && typeof reg === "object") cloud.accessRegistry = reg;
+        }
+      } catch (_) {}
+    }
+    if (sb) {
+      try {
+        const { data: ruleRow } = await sb
+          .from("app_settings")
+          .select("value")
+          .eq("key", "access_rules")
+          .maybeSingle();
+        if (ruleRow && ruleRow.value && typeof ruleRow.value === "object") {
+          cloud.access = Object.assign({}, DEFAULT_ACCESS_RULES, ruleRow.value);
+        }
+      } catch (_) {}
+      if (user && user.id) {
+        try {
+          const { data: prof } = await sb
+            .from("profiles")
+            .select("role, is_premium, premium_until")
+            .eq("id", user.id)
+            .maybeSingle();
+          const isAdmin =
+            prof?.role === "admin" ||
+            (user.email || "").toLowerCase() === "astrovastu.amar@gmail.com";
+          const notExpired = !prof?.premium_until || new Date(prof.premium_until) > new Date();
+          const isPrem = isAdmin || (!!prof?.is_premium && notExpired);
+          cloud.admin = isAdmin;
+          cloud.accessAdmin = isAdmin;
+          cloud.premium = isPrem;
+          cloud.professional = isPrem;
+        } catch (_) {}
+      } else {
+        cloud.admin = false;
+        cloud.accessAdmin = false;
+        cloud.premium = false;
+        cloud.professional = false;
+      }
+    }
+    updateAuthBar();
+    if (window.la699Route && window.la699Route !== "home") {
+      window.la79SyncSubnav?.(window.la699Route);
+    }
+    window.dispatchEvent(new CustomEvent("la-access-updated", { detail: cloud }));
+  }
+
   window.laLogout = async function () {
     const sb = getSupabaseClient();
     if (sb) {
       try { await sb.auth.signOut(); } catch (_) {}
     }
     currentUser = null;
-    updateAuthBar();
+    await syncCloudAccess(sb, null);
     window.dispatchEvent(new CustomEvent("la-auth-changed", { detail: { user: null } }));
   };
 
@@ -12870,10 +12969,10 @@ body>section .makanTradDir{
     try {
       const { data } = await sb.auth.getSession();
       currentUser = data?.session?.user || null;
-      updateAuthBar();
+      await syncCloudAccess(sb, currentUser);
       sb.auth.onAuthStateChange(function (_event, session) {
         currentUser = session?.user || null;
-        updateAuthBar();
+        syncCloudAccess(sb, currentUser);
       });
     } catch (_) {}
   }

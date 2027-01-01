@@ -177,9 +177,17 @@
       if (error) return showMsg(error.message, true);
       showMsg("Premium hata diya gaya."); loadUsers();
     }
+    const DEFAULT_ACCESS_RULES = {
+      "nadi.jupiter": "free", "nadi.saturn": "free", "nadi.rahu": "premium", "nadi.ketu": "premium",
+      "cycle.level.0": "free", "cycle.level.1": "free", "cycle.level.2": "free", "cycle.level.3": "free",
+      "cycle.level.4": "premium", "cycle.level.5": "premium", "cycle.level.6": "premium", "cycle.deep": "admin",
+      "sbc.combined": "free", "sbc.latta": "free", "sbc.up": "free", "sbc.karmadi": "free",
+      "sbc.advanced": "premium", "sbc.gati": "premium", "sbc.kalansh": "premium", "sbc.drishti": "premium"
+    };
     async function loadAccessRules() {
       const { data } = await sb.from("app_settings").select("value").eq("key", "access_rules").single();
-      currentAccessRules = (data && data.value) ? data.value : {}; renderAccessRules();
+      currentAccessRules = Object.assign({}, DEFAULT_ACCESS_RULES, (data && data.value) ? data.value : {});
+      renderAccessRules();
     }
     function renderAccessRules() {
       document.getElementById("accessList").innerHTML = Object.keys(currentAccessRules).map(k => `<div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap;"><strong style="min-width:180px;">${k}</strong><select style="max-width:180px;margin:0;" onchange="currentAccessRules['${k}']=this.value">${["free","premium","admin","hidden"].map(o=>`<option value="${o}" ${currentAccessRules[k]===o?"selected":""}>${o}</option>`).join("")}</select><button class="btn btn-red btn-sm" onclick="delete currentAccessRules['${k}'];renderAccessRules();">Remove</button></div>`).join("");
