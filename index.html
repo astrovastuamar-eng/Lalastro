@@ -1112,7 +1112,7 @@ function openPDF(forcedKey){
 window.la706OpenPDF=openPDF;
 
 })();
-</script><script>document.documentElement.classList.add("la697Boot");window.la697Ready=function(){document.documentElement.classList.remove("la697Boot");document.getElementById("lal671Splash")?.remove()};window.addEventListener("load",()=>setTimeout(window.la697Ready,1200),{once:true});</script><style>.la705Hidden,.la705Blocked{display:none!important}.la705Locked::after{content:' 🔒';font-size:12px;color:#ae883c}.la705Placeholder{width:100%;padding:12px!important;border:1px solid #c7ae7d!important;border-radius:10px!important;background:#f6edda!important;color:#263e4b!important;white-space:normal!important}.la705Edition{display:block;font-size:11px;font-weight:800;letter-spacing:1px;color:#987131}.la705LockText{color:#987131}.la705Placeholder[hidden]{display:none!important}#la705Offer{max-width:min(420px,90vw);border:1px solid #c7ae7d;border-radius:14px;padding:20px;background:#fffaf0;color:#203b49}#la705Offer a{display:block;margin:12px 0}#la705Offer::backdrop{background:#142b3c99}</style><script>(()=>{'use strict';let c=window.LAL_CLOUD=window.LAL_CLOUD||{access:{},accessRegistry:{},admin:false,accessAdmin:false,premium:false,professional:false,account:'./account.html'};let rules=c.access||{},registry=c.accessRegistry||{},admin=!!c.admin&&!!c.accessAdmin,premium=!!c.professional&&!!c.premium;function refreshEnv(){c=window.LAL_CLOUD||{};rules=c.access||{};registry=c.accessRegistry||{};admin=!!c.admin&&!!c.accessAdmin;premium=!!c.professional&&!!c.premium;}const aliases={birth:'individual',legacy:'settings',varga:'individual',degree:'individual.karaka',natalPanch:'individual.panchang',smart79:'smart'};function state(key,seen=new Set()){if(key==='settings')return 'free';refreshEnv();key=aliases[key]||key;if(seen.has(key))return 'free';seen.add(key);const own=rules[key]||registry[key]?.default||'free';let states=[own==='hidden'||(own==='admin'&&!admin)?'hidden':own==='premium'&&!premium&&!admin?'locked':'free'];const m=registry[key];for(const k of [m?.parent,m?.depends,...(m?.also||[])])if(k)states.push(state(k,new Set(seen)));return states.includes('hidden')?'hidden':states.includes('locked')?'locked':'free'}window.la705State=state;
+</script><script>document.documentElement.classList.add("la697Boot");window.la697Ready=function(){document.documentElement.classList.remove("la697Boot");document.getElementById("lal671Splash")?.remove()};window.addEventListener("load",()=>setTimeout(window.la697Ready,1200),{once:true});</script><style>.la705Hidden,.la705Blocked{display:none!important}.la705Locked::after{content:' 🔒';font-size:12px;color:#ae883c}.la705Placeholder{width:100%;padding:12px!important;border:1px solid #c7ae7d!important;border-radius:10px!important;background:#f6edda!important;color:#263e4b!important;white-space:normal!important}.la705Edition{display:block;font-size:11px;font-weight:800;letter-spacing:1px;color:#987131}.la705LockText{color:#987131}.la705Placeholder[hidden]{display:none!important}#la705Offer{max-width:min(440px,92vw);border:1px solid #c7ae7d;border-radius:14px;padding:20px;background:#fffaf0;color:#203b49}#la705Offer a{display:block;margin:10px 0}#la705Offer::backdrop{background:#142b3c99}.la759LeadForm{display:grid;gap:10px;margin:12px 0;text-align:left}.la759LeadForm label{display:grid;gap:4px;font-size:12px;font-weight:600;color:#5a4320}.la759LeadForm input,.la759LeadForm textarea{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #c7ae7d;border-radius:8px;background:#fff;color:#203b49;font:inherit;font-size:14px}.la759LeadForm textarea{min-height:56px;resize:vertical}.la759LeadStatus{padding:10px 12px;border-radius:8px;font-size:13px;font-weight:600;margin-top:6px;line-height:1.45}.la759LeadStatus.ok{background:#e7f7ed;color:#145a32;border:1px solid #9bd8b3}.la759LeadStatus.err{background:#fdecea;color:#8b1b25;border:1px solid #eab3b8}</style><script>(()=>{'use strict';let c=window.LAL_CLOUD=window.LAL_CLOUD||{access:{},accessRegistry:{},admin:false,accessAdmin:false,premium:false,professional:false,account:'./account.html'};let rules=c.access||{},registry=c.accessRegistry||{},admin=!!c.admin&&!!c.accessAdmin,premium=!!c.professional&&!!c.premium;function refreshEnv(){c=window.LAL_CLOUD||{};rules=c.access||{};registry=c.accessRegistry||{};admin=!!c.admin&&!!c.accessAdmin;premium=!!c.professional&&!!c.premium;}const aliases={birth:'individual',legacy:'settings',varga:'individual',degree:'individual.karaka',natalPanch:'individual.panchang',smart79:'smart'};function state(key,seen=new Set()){if(key==='settings')return 'free';refreshEnv();key=aliases[key]||key;if(seen.has(key))return 'free';seen.add(key);const own=rules[key]||registry[key]?.default||'free';let states=[own==='hidden'||(own==='admin'&&!admin)?'hidden':own==='premium'&&!premium&&!admin?'locked':'free'];const m=registry[key];for(const k of [m?.parent,m?.depends,...(m?.also||[])])if(k)states.push(state(k,new Set(seen)));return states.includes('hidden')?'hidden':states.includes('locked')?'locked':'free'}window.la705State=state;
 function offer(lockedKey){
  refreshEnv();
  let d=document.getElementById('la705Offer');
@@ -1120,15 +1120,10 @@ function offer(lockedKey){
  d=document.createElement('dialog');
  d.id='la705Offer';
  d.className='la759OfferModal';
- const featLabel=lockedKey?(registry[aliases[lockedKey]||lockedKey]?.label||''):'';
- const payUrl=(c.paymentUrl||'').trim();
- const payLabel=(c.paymentLabel||'').trim()||'🚀 Unlock Premium · Pay Now';
- const titleTxt=(c.offerTitle||'').trim()||'LalAstro Premium';
- const descTxt=(c.offerDesc||'').trim()||'यह प्रीमियम सुविधा LalAstro Astrologer Desk प्लान में उपलब्ध है। नीचे दिए बटन से पेमेंट करके तुरंत सभी प्रीमियम टूल्स अनलॉक करें।';
- const priceParts=[];
- if(c.trialDays>0)priceParts.push(c.trialDays+' दिन फ्री ट्रायल');
- if(c.introPrice>0)priceParts.push('₹'+c.introPrice+' पहला महीना');
- if(c.monthlyPrice>0)priceParts.push('₹'+c.monthlyPrice+'/माह');
+ const resolvedKey=lockedKey?(aliases[lockedKey]||lockedKey):'';
+ const featLabel=resolvedKey?(registry[resolvedKey]?.label||resolvedKey):'';
+ const titleTxt='LalAstro Premium Access';
+ const descTxt='यह प्रीमियम सुविधा अनलॉक करने के लिए अपना मोबाइल नंबर और ईमेल आईडी भरें।';
  const closeX=document.createElement('button');
  closeX.type='button';closeX.className='la759OfferX';closeX.setAttribute('aria-label','Close');closeX.textContent='×';closeX.onclick=()=>d.close();
  const crest=document.createElement('div');
@@ -1138,32 +1133,83 @@ function offer(lockedKey){
  const feat=featLabel?document.createElement('div'):null;
  if(feat){feat.className='la759OfferFeat';feat.textContent='🔒 '+featLabel;}
  const p=document.createElement('p');p.className='la759OfferDesc';p.textContent=descTxt;
- const priceEl=priceParts.length?document.createElement('div'):null;
- if(priceEl){priceEl.className='la759OfferPrice';priceEl.textContent=priceParts.join(' · ');}
+
+ const form=document.createElement('form');
+ form.className='la759LeadForm';
+ const preName=(c.userName||'').trim();
+ const preEmail=(c.userEmail||c.user?.email||'').trim();
+ const prePhone=(c.userPhone||c.user?.user_metadata?.phone||'').trim();
+ form.innerHTML=`
+  <label>मोबाइल / WhatsApp नंबर *<input type="tel" name="phone" required placeholder="10-digit mobile / WhatsApp" value="${prePhone.replace(/"/g,'&quot;')}"></label>
+  <label>ईमेल आईडी / Email *<input type="email" name="email" required placeholder="example@gmail.com" value="${preEmail.replace(/"/g,'&quot;')}"></label>
+  <label>पूरा नाम / Full Name<input type="text" name="name" placeholder="आपका नाम (वैकल्पिक)" value="${preName.replace(/"/g,'&quot;')}"></label>
+  <label>संदेश / Note (वैकल्पिक)<textarea name="note" placeholder="कोई विशेष जानकारी..."></textarea></label>
+ `;
+ const submitBtn=document.createElement('button');
+ submitBtn.type='submit';submitBtn.className='la759PayBtn';
+ submitBtn.textContent='📩 अपग्रेड रिक्वेस्ट भेजें · Request Access';
+ const statusEl=document.createElement('div');
+ statusEl.className='la759LeadStatus';statusEl.hidden=true;
+ form.append(submitBtn,statusEl);
+
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const fd=new FormData(form);
+  const phone=String(fd.get('phone')||'').trim();
+  const email=String(fd.get('email')||'').trim();
+  const name=String(fd.get('name')||'').trim();
+  const note=String(fd.get('note')||'').trim();
+  if(!phone||!email){
+   statusEl.className='la759LeadStatus err';
+   statusEl.textContent='कृपया मोबाइल नंबर और ईमेल आईडी भरें।';
+   statusEl.hidden=false;
+   return;
+  }
+  submitBtn.disabled=true;
+  submitBtn.textContent='भेजा जा रहा है...';
+  statusEl.hidden=true;
+  try{
+   const sb=c.supabase||(window.supabase&&window.LAL_CONFIG?.url&&window.LAL_CONFIG?.anonKey?window.supabase.createClient(window.LAL_CONFIG.url,window.LAL_CONFIG.anonKey):null);
+   if(!sb)throw new Error('Supabase client unavailable');
+   const details=['Feature: '+(featLabel||resolvedKey||'Premium Access')];
+   if(resolvedKey&&featLabel!==resolvedKey)details.push('Key: '+resolvedKey);
+   if(note)details.push('Note: '+note);
+   const payload={
+    user_id:c.user?.id||null,
+    email,
+    name:name||email.split('@')[0],
+    phone,
+    request_type:'premium_unlock',
+    details:details.join(' | '),
+    status:'pending'
+   };
+   const {error}=await sb.from('requests').insert(payload);
+   if(error)throw error;
+   statusEl.className='la759LeadStatus ok';
+   statusEl.textContent='✅ आपकी रिक्वेस्ट सफलतापूर्वक भेज दी गई है (In Process)! आपको 24 से 48 घंटे में कंपनी की तरफ से कॉल आएगा और आपका प्रीमियम एक्सेस एक्टिवेट कर दिया जाएगा।';
+   statusEl.hidden=false;
+   submitBtn.textContent='✅ रिक्वेस्ट भेज दी गई है';
+  }catch(err){
+   statusEl.className='la759LeadStatus err';
+   statusEl.textContent='⚠️ रिक्वेस्ट भेजने में समस्या आई: '+(err?.message||'कृपया दोबारा प्रयास करें।');
+   statusEl.hidden=false;
+   submitBtn.disabled=false;
+   submitBtn.textContent='📩 अपग्रेड रिक्वेस्ट भेजें · Request Access';
+  }
+ });
+
  const act=document.createElement('div');act.className='la759OfferActions';
- const payA=document.createElement('a');
- payA.className='la759PayBtn';
- if(payUrl){
-  payA.href=payUrl;payA.target='_blank';payA.rel='noopener noreferrer';
-  payA.textContent=payLabel;
- }else{
-  payA.href=c.account||(c.signedIn?c.desk:c.login)||'./account.html';
-  payA.textContent=c.signedIn?'🚀 Upgrade / Open Astrologer Desk':'🚀 Login & Unlock Premium';
- }
- act.append(payA);
- if(payUrl){
+ if(!c.signedIn){
   const acc=document.createElement('a');acc.className='la759SecLink';
-  acc.href=c.account||(c.signedIn?c.desk:c.login)||'./account.html';
-  acc.textContent=c.signedIn?'My Account / Check Subscription':'Already paid? Login / Sign in';
+  acc.href=c.account||c.login||'./account.html';
+  acc.textContent='पहले से अकाउंट है? Login / Sign in';
   act.append(acc);
  }
  const b=document.createElement('button');b.type='button';b.className='la759CloseBtn';b.textContent='बंद करें · Close';b.onclick=()=>d.close();
  act.append(b);
  d.append(closeX,crest,h);
  if(feat)d.append(feat);
- d.append(p);
- if(priceEl)d.append(priceEl);
- d.append(act);
+ d.append(p,form,act);
  d.addEventListener('click',e=>{if(e.target===d)d.close();});
  document.body.append(d);
  d.showModal();
@@ -12931,6 +12977,11 @@ body>section .makanTradDir{
           });
         }
       } catch (_) {}
+      cloud.supabase = sb;
+      cloud.user = user || null;
+      cloud.userEmail = user?.email || "";
+      cloud.userName = user?.user_metadata?.full_name || user?.user_metadata?.name || "";
+      cloud.userPhone = user?.user_metadata?.phone || user?.phone || "";
       cloud.signedIn = !!user;
       if (user && user.id) {
         try {
@@ -12956,6 +13007,11 @@ body>section .makanTradDir{
         cloud.professional = false;
       }
     } else {
+      cloud.supabase = null;
+      cloud.user = user || null;
+      cloud.userEmail = user?.email || "";
+      cloud.userName = user?.user_metadata?.full_name || user?.user_metadata?.name || "";
+      cloud.userPhone = user?.user_metadata?.phone || user?.phone || "";
       cloud.signedIn = !!user;
     }
     updateAuthBar();
