@@ -144,8 +144,10 @@
       if (!sb) return;
       const { data: { session } } = await sb.auth.getSession();
       if (!session) return;
-      const { data: profile, error } = await sb.from("profiles").select("*").eq("id", session.user.id).single();
-      if (error || !profile || profile.role !== "admin") { await sb.auth.signOut(); return showMsg("Is account ko Admin permission nahi hai.", true); }
+      const { data: profile, error } = await sb.from("profiles").select("*").eq("id", session.user.id).maybeSingle();
+      if (error) { await sb.auth.signOut(); return showMsg("Profile error: " + error.message, true); }
+      if (!profile) { await sb.auth.signOut(); return showMsg("Profiles table mein is email (" + (session.user.email || "") + ") ki row nahi hai. SQL Editor mein INSERT query run karein.", true); }
+      if (profile.role !== "admin") { await sb.auth.signOut(); return showMsg("Is account (" + profile.email + ") ka role '" + profile.role + "' hai, 'admin' nahi.", true); }
       document.getElementById("loginView").classList.add("hidden");
       document.getElementById("dashView").classList.remove("hidden");
       document.getElementById("adminInfo").classList.remove("hidden");
