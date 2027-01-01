@@ -14096,10 +14096,218 @@ body>section .makanTradDir{
     font-size: 12px;
     margin: 8px 0;
   }
+  .la-dt-box {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+    padding: 5px 8px;
+    border-radius: 10px;
+    border: 1.5px solid #d4b87c;
+    background: #fff;
+  }
+  .la-dt-box input {
+    border: 0 !important;
+    background: transparent !important;
+    padding: 4px 2px !important;
+    text-align: center;
+    font-size: 13.5px !important;
+    font-weight: 700;
+    color: #1f3948 !important;
+    min-width: 0;
+  }
+  .la-dt-box input.la-dt-2 { width: 34px !important; flex: none; }
+  .la-dt-box input.la-dt-4 { width: 52px !important; flex: none; }
+  .la-dt-box span {
+    color: #9e7c3e;
+    font-weight: 800;
+    font-size: 13px;
+  }
+  .la-dt-box select {
+    width: auto !important;
+    border: 1px solid #d4b87c !important;
+    border-radius: 7px !important;
+    background: #fffaf0 !important;
+    color: #701522 !important;
+    font-size: 11.5px !important;
+    font-weight: 800 !important;
+    padding: 4px 6px !important;
+    margin-left: auto;
+  }
+  .la-time-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .la-time-fmt {
+    width: auto !important;
+    padding: 2px 7px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+    border: 1px solid #c99b32 !important;
+    background: #fffaf0 !important;
+    color: #701522 !important;
+  }
 </style>
 <script>
 (function () {
   function initBirthFormEnhancements() {
+    // 1. DD/MM/YYYY Birth Date
+    const bd = document.getElementById("birthDate");
+    const bdLbl = bd ? bd.closest("label") : null;
+    if (bd && bdLbl && !bdLbl.querySelector("#laDmyBox")) {
+      bd.classList.add("la-sr-select");
+      const box = document.createElement("div");
+      box.id = "laDmyBox";
+      box.className = "la-dt-box";
+      box.innerHTML =
+        '<input type="text" inputmode="numeric" maxlength="2" class="la-dt-2" id="laBdD" placeholder="DD" aria-label="Day">' +
+        '<span>/</span>' +
+        '<input type="text" inputmode="numeric" maxlength="2" class="la-dt-2" id="laBdM" placeholder="MM" aria-label="Month">' +
+        '<span>/</span>' +
+        '<input type="text" inputmode="numeric" maxlength="4" class="la-dt-4" id="laBdY" placeholder="YYYY" aria-label="Year">';
+      bdLbl.appendChild(box);
+      const dIn = box.querySelector("#laBdD"), mIn = box.querySelector("#laBdM"), yIn = box.querySelector("#laBdY");
+      function syncDmyFromNative() {
+        if (box.contains(document.activeElement)) return;
+        const v = bd.value || "";
+        const m = v.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+        if (m) {
+          yIn.value = m[1]; mIn.value = m[2]; dIn.value = m[3];
+        } else if (!v) {
+          dIn.value = ""; mIn.value = ""; yIn.value = "";
+        }
+      }
+      function pushDmyToNative() {
+        const d = dIn.value.replace(/\D/g, ""), m = mIn.value.replace(/\D/g, ""), y = yIn.value.replace(/\D/g, "");
+        if (d.length >= 1 && m.length >= 1 && y.length === 4) {
+          const dd = d.padStart(2, "0"), mm = m.padStart(2, "0");
+          bd.value = y + "-" + mm + "-" + dd;
+          bd.dispatchEvent(new Event("input", { bubbles: true }));
+          bd.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      }
+      dIn.addEventListener("input", function () {
+        dIn.value = dIn.value.replace(/\D/g, "");
+        if (dIn.value.length === 2) mIn.focus();
+        pushDmyToNative();
+      });
+      mIn.addEventListener("input", function () {
+        mIn.value = mIn.value.replace(/\D/g, "");
+        if (mIn.value.length === 2) yIn.focus();
+        pushDmyToNative();
+      });
+      yIn.addEventListener("input", function () {
+        yIn.value = yIn.value.replace(/\D/g, "");
+        pushDmyToNative();
+      });
+      [dIn, mIn, yIn].forEach(el => el.addEventListener("blur", pushDmyToNative));
+      syncDmyFromNative();
+      bd.addEventListener("change", syncDmyFromNative);
+      setInterval(syncDmyFromNative, 600);
+    }
+
+    // 2. 12h / 24h Birth Time
+    const bt = document.getElementById("birthTime");
+    const btLbl = bt ? bt.closest("label") : null;
+    if (bt && btLbl && !btLbl.querySelector("#laTimeBox")) {
+      bt.classList.add("la-sr-select");
+      const head = document.createElement("div");
+      head.className = "la-time-head";
+      const fmtSel = document.createElement("select");
+      fmtSel.id = "laTimeFmt";
+      fmtSel.className = "la-time-fmt";
+      fmtSel.innerHTML = '<option value="12">12 Hour</option><option value="24">24 Hour</option>';
+      head.appendChild(fmtSel);
+      // Move label text into head
+      const firstTxt = btLbl.firstChild;
+      if (firstTxt && firstTxt.nodeType === 3) {
+        const sp = document.createElement("span");
+        sp.textContent = firstTxt.textContent.trim();
+        firstTxt.remove();
+        head.prepend(sp);
+      }
+      const box = document.createElement("div");
+      box.id = "laTimeBox";
+      box.className = "la-dt-box";
+      box.innerHTML =
+        '<input type="text" inputmode="numeric" maxlength="2" class="la-dt-2" id="laBtH" placeholder="HH" aria-label="Hours">' +
+        '<span>:</span>' +
+        '<input type="text" inputmode="numeric" maxlength="2" class="la-dt-2" id="laBtM" placeholder="MM" aria-label="Minutes">' +
+        '<span>:</span>' +
+        '<input type="text" inputmode="numeric" maxlength="2" class="la-dt-2" id="laBtS" placeholder="SS" value="00" aria-label="Seconds">' +
+        '<select id="laBtAp" aria-label="AM or PM"><option value="AM">AM</option><option value="PM">PM</option></select>';
+      btLbl.prepend(head);
+      btLbl.appendChild(box);
+
+      const hIn = box.querySelector("#laBtH"), mIn = box.querySelector("#laBtM"), sIn = box.querySelector("#laBtS"), apSel = box.querySelector("#laBtAp");
+      function syncTimeFromNative() {
+        if (box.contains(document.activeElement) || document.activeElement === fmtSel) return;
+        const v = bt.value || "";
+        const m = v.match(/^(\d{2}):(\d{2})(?::(\d{2}))?/);
+        if (!m) {
+          hIn.value = ""; mIn.value = ""; sIn.value = "00";
+          return;
+        }
+        const h24 = parseInt(m[1], 10);
+        mIn.value = m[2];
+        sIn.value = m[3] || "00";
+        if (fmtSel.value === "12") {
+          apSel.hidden = false;
+          apSel.value = h24 >= 12 ? "PM" : "AM";
+          const h12 = h24 % 12 || 12;
+          hIn.value = String(h12).padStart(2, "0");
+        } else {
+          apSel.hidden = true;
+          hIn.value = String(h24).padStart(2, "0");
+        }
+      }
+      function pushTimeToNative() {
+        let h = parseInt(hIn.value.replace(/\D/g, ""), 10);
+        let m = parseInt(mIn.value.replace(/\D/g, ""), 10);
+        let s = parseInt((sIn.value || "0").replace(/\D/g, ""), 10);
+        if (Number.isNaN(h) || Number.isNaN(m)) return;
+        if (Number.isNaN(s)) s = 0;
+        m = Math.max(0, Math.min(59, m));
+        s = Math.max(0, Math.min(59, s));
+        if (fmtSel.value === "12") {
+          h = Math.max(1, Math.min(12, h));
+          if (apSel.value === "PM" && h < 12) h += 12;
+          if (apSel.value === "AM" && h === 12) h = 0;
+        } else {
+          h = Math.max(0, Math.min(23, h));
+        }
+        bt.value = String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+        bt.dispatchEvent(new Event("input", { bubbles: true }));
+        bt.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      fmtSel.addEventListener("change", function () {
+        apSel.hidden = fmtSel.value === "24";
+        syncTimeFromNative();
+      });
+      hIn.addEventListener("input", function () {
+        hIn.value = hIn.value.replace(/\D/g, "");
+        if (hIn.value.length === 2) mIn.focus();
+        pushTimeToNative();
+      });
+      mIn.addEventListener("input", function () {
+        mIn.value = mIn.value.replace(/\D/g, "");
+        if (mIn.value.length === 2) sIn.focus();
+        pushTimeToNative();
+      });
+      sIn.addEventListener("input", function () {
+        sIn.value = sIn.value.replace(/\D/g, "");
+        pushTimeToNative();
+      });
+      apSel.addEventListener("change", pushTimeToNative);
+      [hIn, mIn, sIn].forEach(el => el.addEventListener("blur", pushTimeToNative));
+      syncTimeFromNative();
+      bt.addEventListener("change", syncTimeFromNative);
+      setInterval(syncTimeFromNative, 600);
+    }
+
     const genderSel = document.getElementById("personGender");
     const genderLbl = document.getElementById("genderLabel");
     if (genderSel && genderLbl && !genderLbl.querySelector(".la-gender-pills")) {
@@ -14282,6 +14490,363 @@ body>section .makanTradDir{
     document.addEventListener("DOMContentLoaded", initBirthFormEnhancements);
   } else {
     initBirthFormEnhancements();
+  }
+})();
+</script>
+<style id="la-aspects-css">
+  #vg651Host .la741ChartChkRow {
+    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)) !important;
+  }
+  #laChartAspPanel {
+    margin: 0 0 10px;
+    padding: 9px 10px;
+    border-radius: 10px;
+    border: 1px solid #dcc1b2;
+    background: #fffdf8;
+    box-shadow: 0 2px 8px rgba(102, 22, 30, 0.06);
+    display: grid;
+    gap: 8px;
+  }
+  #laChartAspPanel[hidden] { display: none !important; }
+  .la-asp-grp {
+    display: grid;
+    gap: 5px;
+  }
+  .la-asp-grp-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .la-asp-grp-head small {
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #781722;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+  .la-asp-clr {
+    width: auto !important;
+    padding: 2px 8px !important;
+    font-size: 10.5px !important;
+    font-weight: 700 !important;
+    border-radius: 999px !important;
+    background: #f5e6cf !important;
+    color: #5b4319 !important;
+    border: 1px solid #d4b87c !important;
+    cursor: pointer;
+  }
+  .la-asp-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .la-asp-chip {
+    width: auto !important;
+    padding: 4px 9px !important;
+    border-radius: 999px !important;
+    border: 1.5px solid #dcc4a2 !important;
+    background: #fff !important;
+    color: #203b49 !important;
+    font-size: 11.5px !important;
+    font-weight: 750 !important;
+    cursor: pointer;
+    display: inline-flex !important;
+    align-items: center;
+    gap: 4px;
+    transition: all .14s ease;
+  }
+  .la-asp-chip.is-on {
+    background: var(--la-chip-bg, #781722) !important;
+    border-color: var(--la-chip-bg, #781722) !important;
+    color: #fff !important;
+    box-shadow: 0 2px 6px rgba(0,0,0,.15);
+  }
+  .la-asp-legend {
+    display: grid;
+    gap: 4px;
+    padding-top: 5px;
+    border-top: 1px dashed #e5cfc2;
+    font-size: 11.5px;
+    color: #203b49;
+  }
+  .la-asp-leg-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 6px;
+  }
+  .la-asp-leg-row strong {
+    font-weight: 800;
+  }
+  .la-asp-overlap {
+    padding: 4px 8px;
+    border-radius: 7px;
+    background: #fff4d6;
+    border: 1px solid #d4a63c;
+    color: #5c3d00;
+    font-size: 11.5px;
+    font-weight: 750;
+  }
+  polygon.la-asp-posited {
+    fill: var(--la-hi-fill, #f7d88c) !important;
+    stroke: var(--la-hi-stroke, #8f2432) !important;
+    stroke-width: 2.3 !important;
+  }
+  polygon.la-asp-target {
+    fill: var(--la-hi-fill, #e4f3f6) !important;
+    stroke: var(--la-hi-stroke, #0e6f78) !important;
+    stroke-width: 1.9 !important;
+  }
+  polygon.la-asp-multi {
+    fill: #ffe29a !important;
+    stroke: #8f2432 !important;
+    stroke-width: 2.5 !important;
+  }
+</style>
+<script>
+(function () {
+  const SIGNS = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
+  const SIGN_META = [
+    { ico: "♈", hi: "मेष",    nat: "चर",   col: "#b51e29" },
+    { ico: "♉", hi: "वृषभ",   nat: "स्थिर", col: "#8a6500" },
+    { ico: "♊", hi: "मिथुन",  nat: "द्वि",  col: "#087438" },
+    { ico: "♋", hi: "कर्क",   nat: "चर",   col: "#2c5f8a" },
+    { ico: "♌", hi: "सिंह",   nat: "स्थिर", col: "#a94d00" },
+    { ico: "♍", hi: "कन्या",  nat: "द्वि",  col: "#147a5e" },
+    { ico: "♎", hi: "तुला",   nat: "चर",   col: "#a32670" },
+    { ico: "♏", hi: "वृश्चिक", nat: "स्थिर", col: "#781722" },
+    { ico: "♐", hi: "धनु",    nat: "द्वि",  col: "#7044a0" },
+    { ico: "♑", hi: "मकर",   nat: "चर",   col: "#364b65" },
+    { ico: "♒", hi: "कुंभ",   nat: "स्थिर", col: "#0f6e78" },
+    { ico: "♓", hi: "मीन",    nat: "द्वि",  col: "#8c5230" }
+  ];
+  const P_META = {
+    Sun:     { sym: "☉", hi: "सूर्य",  col: "#c25900", fill: "#ffe7c2", asp: [1, 5, 9] },
+    Moon:    { sym: "☽", hi: "चंद्र",  col: "#3f5870", fill: "#e3edf7", asp: [1, 7] },
+    Mars:    { sym: "♂", hi: "मंगल",  col: "#b51e29", fill: "#fde0e2", asp: [1, 4, 7, 8] },
+    Mercury: { sym: "☿", hi: "बुध",   col: "#087438", fill: "#dff5e8", asp: [1, 7] },
+    Jupiter: { sym: "♃", hi: "गुरु",  col: "#9c6d00", fill: "#fff0c4", asp: [1, 5, 7, 9] },
+    Venus:   { sym: "♀", hi: "शुक्र", col: "#a32670", fill: "#fce2f0", asp: [1, 7] },
+    Saturn:  { sym: "♄", hi: "शनि",   col: "#2b4159", fill: "#dde7f2", asp: [1, 3, 7, 10] },
+    Rahu:    { sym: "☊", hi: "राहु",  col: "#7044a0", fill: "#ede4f7", asp: [1, 5, 7, 9] },
+    Ketu:    { sym: "☋", hi: "केतु",  col: "#a04730", fill: "#f7e5df", asp: [1, 5, 7, 9] }
+  };
+
+  function rashiAspectsForSign(sIdx) {
+    const mod = sIdx % 3;
+    const out = [];
+    for (let i = 0; i < 12; i++) {
+      if (i === sIdx) continue;
+      if (mod === 0 && i % 3 === 1 && i !== (sIdx + 1) % 12) out.push(i);
+      else if (mod === 1 && i % 3 === 0 && i !== (sIdx + 11) % 12) out.push(i);
+      else if (mod === 2 && i % 3 === 2) out.push(i);
+    }
+    return out;
+  }
+
+  const selectedPlanets = new Set();
+  const selectedSigns = new Set();
+
+  function getActiveDivChart() {
+    try {
+      const ctx = typeof activeChartContext === "function" ? activeChartContext() : (typeof master !== "undefined" ? master : null);
+      const ch = ctx && ctx.chart;
+      if (!ch || !Array.isArray(ch.planets)) return null;
+      const divEl = document.getElementById("vg649Division");
+      const ascEl = document.getElementById("vg649Asc");
+      const divVal = divEl ? divEl.value : "1";
+      const ascVal = ascEl ? ascEl.value : "auto";
+      if (typeof la712ChartData === "function") {
+        const d = la712ChartData(ch, divVal, ascVal, "off", []);
+        if (d && Array.isArray(d.ps)) {
+          return {
+            ascSign: d.o ? d.o.a : SIGNS.indexOf(ch.lagna),
+            planets: d.ps.map(p => ({ name: p.name, house: p.house, signIdx: p.sign }))
+          };
+        }
+      }
+      return {
+        ascSign: SIGNS.indexOf(ch.lagna),
+        planets: ch.planets.map(p => ({ name: p.name, house: p.house, signIdx: SIGNS.indexOf(p.sign) }))
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function applyChartHighlights(houseHits, positedSet) {
+    document.querySelectorAll("#jvD2 svg polygon[data-vg649-house], #la712ChartB svg polygon[data-vg649-house]").forEach(function (poly) {
+      const h = Number(poly.dataset.vg649House);
+      const hits = houseHits.get(h) || [];
+      poly.classList.remove("la-asp-posited", "la-asp-target", "la-asp-multi");
+      poly.style.removeProperty("--la-hi-fill");
+      poly.style.removeProperty("--la-hi-stroke");
+      if (!hits.length) return;
+      if (hits.length > 1) {
+        poly.classList.add("la-asp-multi");
+      } else {
+        const hInfo = hits[0];
+        poly.style.setProperty("--la-hi-fill", hInfo.fill);
+        poly.style.setProperty("--la-hi-stroke", hInfo.col);
+        poly.classList.add(positedSet.has(h) ? "la-asp-posited" : "la-asp-target");
+      }
+    });
+  }
+
+  function renderChartAspPanel() {
+    const chkP = document.getElementById("la741ChkPlanetAsp");
+    const chkS = document.getElementById("la741ChkSignAsp");
+    const chartBar = document.getElementById("la741ChartBar");
+    if (!chkP || !chkS || !chartBar) return;
+
+    let panel = document.getElementById("laChartAspPanel");
+    if (!chkP.checked && !chkS.checked) {
+      if (panel) panel.hidden = true;
+      applyChartHighlights(new Map(), new Set());
+      return;
+    }
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = "laChartAspPanel";
+      chartBar.insertAdjacentElement("afterend", panel);
+    }
+    panel.hidden = false;
+
+    const data = getActiveDivChart();
+    const houseHits = new Map();
+    const positedSet = new Set();
+    const legendRows = [];
+
+    const addHit = (h, label, col, fill) => {
+      if (!houseHits.has(h)) houseHits.set(h, []);
+      houseHits.get(h).push({ label, col, fill });
+    };
+
+    let pHtml = "";
+    if (chkP.checked) {
+      const chips = Object.keys(P_META).map(name => {
+        const m = P_META[name];
+        const on = selectedPlanets.has(name);
+        return '<button type="button" class="la-asp-chip' + (on ? ' is-on' : '') + '" style="--la-chip-bg:' + m.col + '" data-pchip="' + name + '">' + m.sym + ' ' + m.hi + '</button>';
+      }).join("");
+      pHtml =
+        '<div class="la-asp-grp">' +
+        '<div class="la-asp-grp-head"><small>🔭 Planet Aspects (एक या अधिक चुनें)</small>' + (selectedPlanets.size ? '<button type="button" class="la-asp-clr" id="laClrP">Clear</button>' : '') + '</div>' +
+        '<div class="la-asp-chips">' + chips + '</div>' +
+        '</div>';
+
+      if (data) {
+        selectedPlanets.forEach(name => {
+          const pl = data.planets.find(x => x.name === name);
+          const m = P_META[name];
+          if (!pl || !m) return;
+          positedSet.add(pl.house);
+          const houses = m.asp.map(off => ((pl.house - 1 + (off - 1)) % 12) + 1);
+          houses.forEach(h => addHit(h, m.sym + ' ' + m.hi, m.col, m.fill));
+          legendRows.push('<div class="la-asp-leg-row"><strong style="color:' + m.col + '">' + m.sym + ' ' + m.hi + '</strong> (H' + pl.house + ' से ' + m.asp.join(',') + '): <span>' + houses.map(h => 'H' + h).join(' · ') + '</span></div>');
+        });
+      }
+    }
+
+    let sHtml = "";
+    if (chkS.checked) {
+      const chips = SIGN_META.map((sm, idx) => {
+        const on = selectedSigns.has(idx);
+        return '<button type="button" class="la-asp-chip' + (on ? ' is-on' : '') + '" style="--la-chip-bg:' + sm.col + '" data-schip="' + idx + '">' + sm.ico + ' ' + sm.hi + ' (' + sm.nat + ')</button>';
+      }).join("");
+      sHtml =
+        '<div class="la-asp-grp">' +
+        '<div class="la-asp-grp-head"><small>♈ Sign Aspects · चर ↔ स्थिर / द्विस्वभाव</small>' + (selectedSigns.size ? '<button type="button" class="la-asp-clr" id="laClrS">Clear</button>' : '') + '</div>' +
+        '<div class="la-asp-chips">' + chips + '</div>' +
+        '</div>';
+
+      if (data) {
+        selectedSigns.forEach(si => {
+          const sm = SIGN_META[si];
+          const srcH = ((si - data.ascSign + 12) % 12) + 1;
+          positedSet.add(srcH);
+          addHit(srcH, sm.ico + ' ' + sm.hi, sm.col, "#fff0c4");
+          const targets = rashiAspectsForSign(si);
+          const tHouses = targets.map(ti => {
+            const h = ((ti - data.ascSign + 12) % 12) + 1;
+            addHit(h, sm.ico + ' ' + sm.hi, sm.col, "#e3f4f5");
+            return 'H' + h + ' ' + SIGN_META[ti].hi;
+          });
+          legendRows.push('<div class="la-asp-leg-row"><strong style="color:' + sm.col + '">' + sm.ico + ' ' + sm.hi + '</strong> (H' + srcH + '): <span>' + tHouses.join(' · ') + '</span></div>');
+        });
+      }
+    }
+
+    const overlaps = [];
+    houseHits.forEach((arr, h) => {
+      if (arr.length > 1) {
+        overlaps.push('H' + h + ' (' + arr.map(a => a.label).join(' + ') + ')');
+      }
+    });
+    const overlapHtml = overlaps.length ? '<div class="la-asp-overlap">✨ संयुक्त दृष्टि (Overlap): ' + overlaps.join(' | ') + '</div>' : '';
+    const legHtml = (legendRows.length || overlaps.length) ? '<div class="la-asp-legend">' + legendRows.join("") + overlapHtml + '</div>' : '';
+
+    panel.innerHTML = pHtml + sHtml + legHtml;
+    applyChartHighlights(houseHits, positedSet);
+
+    panel.querySelectorAll("[data-pchip]").forEach(btn => {
+      btn.onclick = function () {
+        const pn = btn.dataset.pchip;
+        if (selectedPlanets.has(pn)) selectedPlanets.delete(pn);
+        else selectedPlanets.add(pn);
+        renderChartAspPanel();
+      };
+    });
+    panel.querySelectorAll("[data-schip]").forEach(btn => {
+      btn.onclick = function () {
+        const si = Number(btn.dataset.schip);
+        if (selectedSigns.has(si)) selectedSigns.delete(si);
+        else selectedSigns.add(si);
+        renderChartAspPanel();
+      };
+    });
+    const clrP = panel.querySelector("#laClrP");
+    if (clrP) clrP.onclick = function () { selectedPlanets.clear(); renderChartAspPanel(); };
+    const clrS = panel.querySelector("#laClrS");
+    if (clrS) clrS.onclick = function () { selectedSigns.clear(); renderChartAspPanel(); };
+  }
+
+  function mountChartAspectToggles() {
+    const row = document.querySelector("#vg651Host .la741ChartChkRow");
+    if (row && !document.getElementById("la741LblPlanetAsp")) {
+      const lblP = document.createElement("label");
+      lblP.className = "la741ChkPill";
+      lblP.id = "la741LblPlanetAsp";
+      lblP.innerHTML = '<input type="checkbox" id="la741ChkPlanetAsp"><span>🔭 Planet Aspect</span>';
+      const lblS = document.createElement("label");
+      lblS.className = "la741ChkPill";
+      lblS.id = "la741LblSignAsp";
+      lblS.innerHTML = '<input type="checkbox" id="la741ChkSignAsp"><span>♈ Sign Aspect</span>';
+      row.append(lblP, lblS);
+
+      const chkP = lblP.querySelector("#la741ChkPlanetAsp");
+      const chkS = lblS.querySelector("#la741ChkSignAsp");
+      chkP.addEventListener("change", function () {
+        lblP.classList.toggle("isChecked", chkP.checked);
+        renderChartAspPanel();
+      });
+      chkS.addEventListener("change", function () {
+        lblS.classList.toggle("isChecked", chkS.checked);
+        renderChartAspPanel();
+      });
+    }
+    renderChartAspPanel();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      setTimeout(mountChartAspectToggles, 200);
+      setInterval(mountChartAspectToggles, 1200);
+    });
+  } else {
+    setTimeout(mountChartAspectToggles, 200);
+    setInterval(mountChartAspectToggles, 1200);
   }
 })();
 </script>
