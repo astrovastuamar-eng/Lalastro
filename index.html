@@ -15634,12 +15634,26 @@ body>section .makanTradDir{
       out.textContent = "";
       const meta = document.createElement("div");
       meta.className = "la-ai-meta";
+      meta.style.cssText = "display:flex;justify-content:space-between;align-items:center;gap:8px;";
       const hTag = selectedHouse ? (lang === "en" ? ` · House ${selectedHouse}` : ` · भाव ${selectedHouse}`) : "";
-      meta.textContent = (json.cached
+      const metaTxt = document.createElement("span");
+      metaTxt.textContent = (json.cached
         ? (lang === "en" ? "✨ AI Insights (Cached)" : "✨ AI संक्षिप्त विश्लेषण (कैश से)")
         : (lang === "en" ? "✨ AI Insights" : "✨ AI संक्षिप्त विश्लेषण")) + hTag;
+      const clsBtn = document.createElement("button");
+      clsBtn.type = "button";
+      clsBtn.textContent = "✕";
+      clsBtn.style.cssText = "width:auto!important;margin:0!important;padding:1px 6px!important;border-radius:5px!important;border:1px solid #d4bc90!important;background:#fffaf0!important;color:#651d26!important;font-size:11px!important;cursor:pointer!important;";
+      clsBtn.onclick = () => {
+        out.hidden = true;
+        box.querySelectorAll(".la-ai-hbtn").forEach(hb => hb.classList.remove("isActive"));
+      };
+      meta.append(metaTxt, clsBtn);
       const body = document.createElement("div");
-      body.textContent = json.answer;
+      const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]));
+      body.innerHTML = esc(json.answer)
+        .replace(/^\s*[\*\-]\s+/gm, "• ")
+        .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
       out.append(meta, body);
     } catch (err) {
       out.textContent = "";
