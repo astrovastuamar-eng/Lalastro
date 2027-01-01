@@ -1214,7 +1214,7 @@ function offer(lockedKey){
 }
 window.la702Allow=k=>{const v=state(k);if(v==='locked')offer(k);return v==='free'};
 function decorate(n,k){if(!n)return;n.dataset.la705Key=k;const v=state(k);n.classList.toggle('la705Hidden',v==='hidden');n.classList.toggle('la705Locked',v==='locked');if(v==='locked')n.setAttribute('aria-label',(n.textContent||'').trim()+' · Premium');}
-function block(n,k){if(!n)return;refreshEnv();const v=state(k);n.classList.toggle('la705Hidden',v==='hidden');n.classList.toggle('la705Blocked',v==='locked');let placeholder=n.nextElementSibling;if(placeholder?.dataset.la705Placeholder&&placeholder.dataset.la705Placeholder!==k){placeholder.remove();placeholder=null;}if(placeholder?.dataset.la705Placeholder!==k)placeholder=null;if(v==='locked'&&!placeholder){placeholder=document.createElement('button');placeholder.type='button';placeholder.dataset.la705Placeholder=k;placeholder.className='la705Placeholder';placeholder.textContent='🔒 '+(registry[k]?.label||'Premium analysis')+' · Unlock Premium';placeholder.onclick=()=>offer(k);n.after(placeholder)}if(placeholder)placeholder.hidden=v!=='locked'||n.hidden||!!n.closest('[hidden]');}
+function block(n,k){if(!n)return;refreshEnv();const v=state(k);n.classList.toggle('la705Hidden',v==='hidden');n.classList.toggle('la705Blocked',v==='locked');let placeholder=n.nextElementSibling;if(placeholder?.dataset.la705Placeholder&&placeholder.dataset.la705Placeholder!==k){placeholder.remove();placeholder=null;}if(placeholder?.dataset.la705Placeholder!==k)placeholder=null;if(v==='locked'&&!placeholder){const lbl=registry[k]?.label||'Premium Analysis';placeholder=document.createElement('button');placeholder.type='button';placeholder.dataset.la705Placeholder=k;placeholder.className='la705Placeholder';placeholder.innerHTML='<div class="la705TeaserBlur" aria-hidden="true"><span></span><span></span><span></span></div><div class="la705TeaserInner"><span class="la705TeaserBadge">🔒 '+lbl+'</span><small class="la705TeaserSub">प्रीमियम विश्लेषण अनलॉक करने के लिए रिक्वेस्ट भेजें</small><span class="la705TeaserBtn">📩 अनलॉक रिक्वेस्ट भेजें</span></div>';placeholder.onclick=()=>offer(k);n.after(placeholder)}if(placeholder)placeholder.hidden=v!=='locked'||n.hidden||!!n.closest('[hidden]');}
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];let scheduled=false;
 function sync(){scheduled=false;refreshEnv();
 for(const n of all('[data-tool],[data-k]')){let k=n.dataset.tool||n.dataset.k;if(n.matches('.la684menu')||k==='home'||k==='planned'||k==='settings'&&n.closest('#lal682Home'))continue;if(k==='rulebook'&&n.textContent.includes('उपाय'))k='guidance';if(registry[aliases[k]||k])decorate(n,k)}
@@ -13383,8 +13383,22 @@ body>section .makanTradDir{
       return '<button type="button" class="la-role-card" data-role-tool="' + c.k + '"><span class="la-role-ico" aria-hidden="true">' + c.icon + '</span><strong>' + c.title + '</strong><small>' + c.sub + '</small></button>';
     }).join("");
 
+    const bd = document.getElementById("birthDate")?.value || "";
+    const bt = document.getElementById("birthTime")?.value || "";
+    const kh = document.getElementById("kundaliHeading")?.textContent?.trim() || "प्रश्‍न / जन्म कुंडली";
+    const cloud = window.LAL_CLOUD || {};
+    const statusTxt = cloud.admin ? "Admin · पूर्ण एक्सेस" : cloud.premium ? "Premium · सक्रिय" : cloud.signedIn ? "Free · अपग्रेड उपलब्ध" : "Guest · लॉगिन करें";
+    const todayStr = new Date().toLocaleDateString("hi-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+    const summaryHtml =
+      '<div id="la-quick-summary" aria-label="आज का मुख्य निष्कर्ष">' +
+      '<div class="la-qs-item"><small>सक्रिय कुंडली</small><strong>' + kh + '</strong><span>' + (bd ? bd + (bt ? ' · ' + bt : '') : 'लाइव समय सक्रिय') + '</span></div>' +
+      '<div class="la-qs-item"><small>आज का दिन</small><strong>' + todayStr + '</strong><span>तुरंत पंचांग और गोचर देखें</span></div>' +
+      '<div class="la-qs-item"><small>खाता स्थिति</small><strong>' + statusTxt + '</strong><span>' + (cloud.premium || cloud.admin ? 'सभी प्रीमियम टूल्स खुले हैं' : 'प्रीमियम अनलॉक रिक्वेस्ट उपलब्ध') + '</span></div>' +
+      '</div>';
+
     wrap.innerHTML =
       '<div id="la-role-tabs" role="tablist" aria-label="User View Selector">' + tabsHtml + '</div>' +
+      summaryHtml +
       '<div id="la-role-panel-banner"><div><h2>' + view.bannerTitle + '</h2><p>' + view.bannerDesc + '</p></div><button type="button" class="la-role-cta" data-role-tool="' + view.ctaKey + '">' + view.ctaLabel + '</button></div>' +
       '<div id="la-role-grid">' + cardsHtml + '</div>';
 
@@ -13422,6 +13436,169 @@ body>section .makanTradDir{
     setTimeout(initRoleLayout, 50);
   }
   setInterval(initRoleLayout, 800);
+
+  // Simple Interactive SVG Planet Highlighting (clean, non-complicated)
+  const PLANET_MAP = {
+    sun: "सूर्य (Sun)", su: "सूर्य (Sun)", सूर्य: "सूर्य (Sun)",
+    moon: "चंद्र (Moon)", mo: "चंद्र (Moon)", चंद्र: "चंद्र (Moon)",
+    mars: "मंगल (Mars)", ma: "मंगल (Mars)", मंगल: "मंगल (Mars)",
+    mercury: "बुध (Mercury)", me: "बुध (Mercury)", बुध: "बुध (Mercury)",
+    jupiter: "गुरु (Jupiter)", ju: "गुरु (Jupiter)", गुरु: "गुरु (Jupiter)",
+    venus: "शुक्र (Venus)", ve: "शुक्र (Venus)", शुक्र: "शुक्र (Venus)",
+    saturn: "शनि (Saturn)", sa: "शनि (Saturn)", शनि: "शनि (Saturn)",
+    rahu: "राहु (Rahu)", ra: "राहु (Rahu)", राहु: "राहु (Rahu)",
+    ketu: "केतु (Ketu)", ke: "केतु (Ketu)", केतु: "केतु (Ketu)"
+  };
+  document.addEventListener("click", function (e) {
+    const txt = e.target && e.target.closest ? e.target.closest("svg text") : null;
+    if (!txt) return;
+    const svg = txt.closest("svg");
+    if (!svg) return;
+    const raw = (txt.textContent || "").trim().replace(/[☉☀☽☾♂☊♃♄☿☋♀*°\d]/g, "").trim().toLowerCase();
+    const token = raw.split(/\s+/)[0];
+    const label = PLANET_MAP[token];
+    if (!label) return;
+    svg.querySelectorAll("text.la-svg-hi").forEach(function (el) { el.classList.remove("la-svg-hi"); });
+    svg.querySelectorAll("text").forEach(function (el) {
+      const t = (el.textContent || "").trim().replace(/[☉☀☽☾♂☊♃♄☿☋♀*°\d]/g, "").trim().toLowerCase().split(/\s+/)[0];
+      if (PLANET_MAP[t] === label) el.classList.add("la-svg-hi");
+    });
+    let pill = svg.parentElement && svg.parentElement.querySelector(".la-svg-pill");
+    if (!pill && svg.parentElement) {
+      pill = document.createElement("div");
+      pill.className = "la-svg-pill";
+      svg.insertAdjacentElement("afterend", pill);
+    }
+    if (pill) {
+      pill.innerHTML = '<span>✨ <strong>' + label + '</strong> चार्ट में हाईलाइट किया गया है</span><button type="button" aria-label="Clear">×</button>';
+      pill.hidden = false;
+      pill.querySelector("button").onclick = function () {
+        svg.querySelectorAll("text.la-svg-hi").forEach(function (el) { el.classList.remove("la-svg-hi"); });
+        pill.hidden = true;
+      };
+    }
+  });
 })();
 </script>
+<style id="la-final-polish-css">
+  #la-quick-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin: 10px 0 14px;
+  }
+  .la-qs-item {
+    background: linear-gradient(180deg, #fffdf6, #fbf3df);
+    border: 1px solid #dcc088;
+    border-radius: 12px;
+    padding: 10px 12px;
+    box-shadow: 0 3px 10px rgba(120, 80, 0, 0.06);
+    display: grid;
+    gap: 2px;
+  }
+  .la-qs-item small {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #8b6520;
+  }
+  .la-qs-item strong {
+    font-size: 14px;
+    color: #1f3948;
+  }
+  .la-qs-item span {
+    font-size: 11px;
+    color: #546672;
+  }
+  .la-role-card {
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease !important;
+  }
+  .la-role-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(120, 80, 0, 0.12) !important;
+    border-color: #c59b45 !important;
+  }
+  .la705Placeholder {
+    position: relative;
+    overflow: hidden;
+    text-align: center !important;
+    padding: 18px 14px !important;
+    background: linear-gradient(180deg, #fffdf7, #f8eed8) !important;
+    border: 1px dashed #c7a25a !important;
+    border-radius: 14px !important;
+    cursor: pointer;
+    display: block !important;
+  }
+  .la705TeaserBlur {
+    display: grid;
+    gap: 8px;
+    filter: blur(5px);
+    opacity: .38;
+    pointer-events: none;
+    margin-bottom: -44px;
+  }
+  .la705TeaserBlur span {
+    display: block;
+    height: 12px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, #d7be8a, #ebd9b4, #d7be8a);
+  }
+  .la705TeaserBlur span:nth-child(2) { width: 82%; }
+  .la705TeaserBlur span:nth-child(3) { width: 64%; }
+  .la705TeaserInner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+  }
+  .la705TeaserBadge {
+    font-size: 14px;
+    font-weight: 800;
+    color: #203b49;
+  }
+  .la705TeaserSub {
+    font-size: 12px;
+    color: #6b5328;
+  }
+  .la705TeaserBtn {
+    display: inline-block;
+    margin-top: 2px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #8f2432;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  svg text { cursor: pointer; }
+  svg text.la-svg-hi {
+    font-weight: 900 !important;
+    filter: drop-shadow(0 0 4px rgba(176, 120, 16, 0.75));
+    text-decoration: underline;
+  }
+  .la-svg-pill {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 6px auto 0;
+    max-width: 390px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    background: #fff7e0;
+    border: 1px solid #d6b15c;
+    color: #42300f;
+    font-size: 12px;
+  }
+  .la-svg-pill button {
+    width: auto !important;
+    padding: 2px 7px !important;
+    font-size: 13px !important;
+    border-radius: 6px !important;
+    background: #ead49e !important;
+    color: #392700 !important;
+  }
+</style>
 <!-- Lal Astro 3-View Role-Based Home Layout End -->
