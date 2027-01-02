@@ -11481,6 +11481,8 @@ body .jvTopTools.v79nav>#topHome:hover svg.la759HomeSvg{transform:scale(1.07)}
   ['🔮 सभी एस्ट्रोलॉजर्स देखें →','🔮 View All Astrologers →','🔮 सर्व ज्योतिषी पहा →','🔮 View All Astrologers →'],
   ['सभी श्रेणी','All Categories','सर्व श्रेणी','All Categories'],
   ['💬 परामर्श लें','💬 Consult','💬 सल्ला घ्या','💬 Consult'],
+  ['बाकी','left','शिल्लक','left'],
+  ['कक्षा','Kaksha','कक्षा','Kaksha'],
 
   // === Weekdays ===
   ['रविवार','Sunday','रविवार','Sunday'],
@@ -13671,28 +13673,47 @@ body>section .makanTradDir{
     const HORA_ICO = ["☉", "♀", "☿", "☽", "♄", "♃", "♂"];
     const DAY_HORA_START = [0, 3, 6, 2, 5, 1, 4];
     const norm360 = x => ((x % 360) + 360) % 360;
+    function fmtRem(mins, withSec) {
+      if (!Number.isFinite(mins) || mins < 0) return "—";
+      const totalSec = Math.max(0, Math.round(mins * 60));
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      if (withSec && h === 0) return `${m}m ${String(s).padStart(2, "0")}s बाकी`;
+      if (h > 0) return `${h}h ${m}m बाकी`;
+      return `${m}m बाकी`;
+    }
     function getQuickPanchang() {
       const now = Date.now();
       const d = new Date(now);
       const vaar = VAAR_HI[d.getDay()] || "";
       const minsSinceMid = d.getHours() * 60 + d.getMinutes() + d.getSeconds() / 60;
+      const vaarRem = "⏱ " + fmtRem(1440 - minsSinceMid, false);
       const minsSinceSun = (minsSinceMid - 360 + 1440) % 1440;
       const horaIdx = Math.floor(minsSinceSun / 60);
       const horaDayIdx = minsSinceMid < 360 ? (d.getDay() + 6) % 7 : d.getDay();
       const hSeqIdx = (DAY_HORA_START[horaDayIdx] + horaIdx) % 7;
       const hora = HORA_ICO[hSeqIdx] + " " + HORA_SEQ[hSeqIdx] + " होरा";
+      const horaRem = "⏱ " + fmtRem(60 - (minsSinceSun % 60), true);
 
-      let lagna = "—", tithi = "—", nak = "—", kaksha = "—";
+      let lagna = "—", lagnaRem = "—", tithi = "—", tithiRem = "—", nak = "—", nakRem = "—", kaksha = "—", kakshaRem = "—";
       try {
         if (typeof offline === "function") {
           const pVal = (document.getElementById("place")?.value || "18.5204,73.8567,Asia/Kolkata").split(",");
           const lat = Number(pVal[0]) || 18.5204, lon = Number(pVal[1]) || 73.8567, tz = pVal[2] || "Asia/Kolkata";
-          const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(d).map(x => [x.type, x.value]));
-          const wall = `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}`;
-          const ch = offline(wall, lat, lon, tz, "false");
+          const mkWall = ts => {
+            const parts = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" }).formatToParts(new Date(ts)).map(x => [x.type, x.value]));
+            return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}`;
+          };
+          const ch = offline(mkWall(now), lat, lon, tz, "false");
           if (ch && Number.isFinite(ch.asc)) {
-            const rIdx = Math.floor(norm360(ch.asc) / 30);
+            const asc0 = norm360(ch.asc);
+            const rIdx = Math.floor(asc0 / 30);
             lagna = (RASHI_ICO[rIdx] || "⌖") + " " + (RASHI_HI[rIdx] || ch.lagna || "—") + " लग्न";
+            const ch2 = offline(mkWall(now + 600000), lat, lon, tz, "false");
+            const dAsc = ch2 && Number.isFinite(ch2.asc) ? norm360(ch2.asc - asc0) : 2.5;
+            const degPerMin = dAsc > 0.2 ? dAsc / 10 : 0.25;
+            lagnaRem = "⏱ " + fmtRem((30 - (asc0 % 30)) / degPerMin, false);
           }
         }
       } catch (_) {}
@@ -13700,19 +13721,30 @@ body>section .makanTradDir{
         const lonFn = window.la701TransitLongitude;
         if (typeof lonFn === "function") {
           const sun = lonFn(now, 0), moon = lonFn(now, 1);
-          const ti = Math.floor(norm360(moon - sun) / 12);
+          const sun2 = lonFn(now + 3600000, 0), moon2 = lonFn(now + 3600000, 1);
+          const diff0 = norm360(moon - sun);
+          const diffSpeedPerMin = Math.max(0.004, norm360((moon2 - sun2) - (moon - sun)) / 60);
+          const ti = Math.floor(diff0 / 12);
           const paksha = ti < 15 ? "शुक्ल" : "कृष्ण";
           const tName = ti === 14 ? "पूर्णिमा" : ti === 29 ? "अमावस्या" : (TITHI_HI[ti % 15] || "");
           const tIco = ti === 14 ? "🌕" : ti === 29 ? "🌑" : ti < 15 ? "🌒" : "🌘";
           tithi = tIco + " " + paksha + " " + tName;
-          const ni = Math.floor(norm360(moon) / (40 / 3));
+          tithiRem = "⏱ " + fmtRem((12 - (diff0 % 12)) / diffSpeedPerMin, false);
+
+          const m0 = norm360(moon);
+          const mSpeedPerMin = Math.max(0.005, norm360(moon2 - moon) / 60);
+          const nakSpan = 40 / 3;
+          const ni = Math.floor(m0 / nakSpan);
           nak = "✦ " + (NAK_HI[ni] || "—");
+          nakRem = "⏱ " + fmtRem((nakSpan - (m0 % nakSpan)) / mSpeedPerMin, false);
+
           const KAKSHA_LORDS = ["शनि", "गुरु", "मंगल", "सूर्य", "शुक्र", "बुध", "चंद्र", "लग्न"];
-          const kIdx = Math.min(7, Math.floor((norm360(moon) % 30) / 3.75));
+          const kIdx = Math.min(7, Math.floor((m0 % 30) / 3.75));
           kaksha = "🌙 " + KAKSHA_LORDS[kIdx] + " कक्षा";
+          kakshaRem = "⏱ " + fmtRem((3.75 - (m0 % 3.75)) / mSpeedPerMin, false);
         }
       } catch (_) {}
-      return { vaar: "📅 " + vaar, hora, lagna, tithi, nak, kaksha };
+      return { vaar: "📅 " + vaar, vaarRem, hora, horaRem, lagna, lagnaRem, tithi, tithiRem, nak, nakRem, kaksha, kakshaRem };
     }
     function getClockText() {
       return new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -13745,7 +13777,7 @@ body>section .makanTradDir{
     const vAst = VIEWS.astrologer;
     wrap.dataset.laRoleSig = "stacked|" + statusTxt;
     wrap.innerHTML =
-      '<style id="la-sec-more-css">.la-sec-more-row{display:flex;justify-content:flex-end;margin:-6px 0 12px;padding:0 2px}.la-sec-more-btn{display:inline-flex!important;align-items:center;gap:5px;width:auto!important;margin:0!important;padding:4px 12px!important;border-radius:999px!important;border:1px solid #d9be89!important;background:#fff8ea!important;color:#6c1421!important;font-size:12px!important;font-weight:800!important;cursor:pointer;box-shadow:0 1px 4px rgba(72,9,18,.06);transition:background .15s ease,transform .15s ease}.la-sec-more-btn:hover{background:#781322!important;color:#fff4d4!important;border-color:#781322!important;transform:translateX(2px)}.la-ast-banner{display:grid!important;grid-template-columns:minmax(210px,0.9fr) minmax(460px,2.3fr)!important;align-items:center!important;gap:16px!important;margin-bottom:14px!important}.la-ast-pro-badge{display:inline-flex;align-items:center;gap:5px;margin-bottom:6px;padding:3px 10px;border-radius:999px;background:rgba(255,231,173,.16);border:1px solid rgba(255,231,173,.42);color:#ffe7ad!important;font-size:11px;font-weight:800}.la-ast-cta-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.la-ast-dash-btn{display:inline-flex!important;align-items:center!important;gap:6px;width:auto!important;margin:0!important;padding:8px 15px!important;border-radius:10px!important;border:1px solid #ffe7ad!important;background:linear-gradient(135deg,#fff3d1 0%,#f4cf7a 100%)!important;color:#520b14!important;font-size:12.5px!important;font-weight:850!important;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:transform .15s ease,filter .15s ease}.la-ast-dash-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.la-ast-sec-btn{display:inline-flex!important;align-items:center!important;gap:6px;width:auto!important;margin:0!important;padding:8px 13px!important;border-radius:10px!important;border:1px solid rgba(255,231,173,.55)!important;background:rgba(255,248,230,.15)!important;color:#ffeab5!important;font-size:12px!important;font-weight:800!important;cursor:pointer;transition:background .15s ease,transform .15s ease}.la-ast-sec-btn:hover{background:rgba(255,231,173,.28)!important;transform:translateY(-1px)}.la-ast-pro-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.la-panch-live-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.la-ast-pro-btn{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:100%!important;min-height:94px!important;margin:0!important;padding:11px 8px!important;border-radius:12px!important;border:1.5px solid #e6c67d!important;background:linear-gradient(135deg,#fffdf8 0%,#fdf2d8 100%)!important;color:#520b14!important;text-align:center!important;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.20);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.la-ast-pro-btn:hover{border-color:#fff!important;transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.30)}.la-ast-pro-ico{font-size:23px;line-height:1;flex:0 0 auto}.la-ast-pro-txt{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;width:100%}.la-ast-pro-txt strong{font-size:12px!important;font-weight:850!important;color:#520b14!important;line-height:1.25;white-space:normal}.la-ast-pro-txt small{font-size:10.5px!important;font-weight:700!important;color:#6e4b2a!important;line-height:1.25;white-space:normal}@media(max-width:920px){.la-ast-banner{grid-template-columns:1fr!important;gap:12px!important}.la-ast-pro-grid,.la-panch-live-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.la-ast-pro-btn{min-height:96px!important;padding:12px 8px!important}}@media(max-width:420px){.la-ast-pro-btn{min-height:90px!important;padding:10px 6px!important;gap:5px!important}.la-ast-pro-ico{font-size:21px}.la-ast-pro-txt strong{font-size:11.5px!important}.la-ast-pro-txt small{font-size:10px!important}}</style>' +
+      '<style id="la-sec-more-css">.la-sec-more-row{display:flex;justify-content:flex-end;margin:-6px 0 12px;padding:0 2px}.la-sec-more-btn{display:inline-flex!important;align-items:center;gap:5px;width:auto!important;margin:0!important;padding:4px 12px!important;border-radius:999px!important;border:1px solid #d9be89!important;background:#fff8ea!important;color:#6c1421!important;font-size:12px!important;font-weight:800!important;cursor:pointer;box-shadow:0 1px 4px rgba(72,9,18,.06);transition:background .15s ease,transform .15s ease}.la-sec-more-btn:hover{background:#781322!important;color:#fff4d4!important;border-color:#781322!important;transform:translateX(2px)}.la-ast-banner{display:grid!important;grid-template-columns:minmax(210px,0.9fr) minmax(460px,2.3fr)!important;align-items:center!important;gap:16px!important;margin-bottom:14px!important}.la-ast-pro-badge{display:inline-flex;align-items:center;gap:5px;margin-bottom:6px;padding:3px 10px;border-radius:999px;background:rgba(255,231,173,.16);border:1px solid rgba(255,231,173,.42);color:#ffe7ad!important;font-size:11px;font-weight:800}.la-ast-cta-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.la-ast-dash-btn{display:inline-flex!important;align-items:center!important;gap:6px;width:auto!important;margin:0!important;padding:8px 15px!important;border-radius:10px!important;border:1px solid #ffe7ad!important;background:linear-gradient(135deg,#fff3d1 0%,#f4cf7a 100%)!important;color:#520b14!important;font-size:12.5px!important;font-weight:850!important;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:transform .15s ease,filter .15s ease}.la-ast-dash-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.la-ast-sec-btn{display:inline-flex!important;align-items:center!important;gap:6px;width:auto!important;margin:0!important;padding:8px 13px!important;border-radius:10px!important;border:1px solid rgba(255,231,173,.55)!important;background:rgba(255,248,230,.15)!important;color:#ffeab5!important;font-size:12px!important;font-weight:800!important;cursor:pointer;transition:background .15s ease,transform .15s ease}.la-ast-sec-btn:hover{background:rgba(255,231,173,.28)!important;transform:translateY(-1px)}.la-ast-pro-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.la-panch-live-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.la-ast-pro-btn{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:100%!important;min-height:94px!important;margin:0!important;padding:11px 8px!important;border-radius:12px!important;border:1.5px solid #e6c67d!important;background:linear-gradient(135deg,#fffdf8 0%,#fdf2d8 100%)!important;color:#520b14!important;text-align:center!important;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.20);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.la-ast-pro-btn:hover{border-color:#fff!important;transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.30)}.la-ast-pro-ico{font-size:23px;line-height:1;flex:0 0 auto}.la-ast-pro-txt{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;width:100%}.la-ast-pro-txt strong{font-size:12px!important;font-weight:850!important;color:#520b14!important;line-height:1.25;white-space:normal}.la-ast-pro-txt small{font-size:10.5px!important;font-weight:700!important;color:#6e4b2a!important;line-height:1.25;white-space:normal}.la-panch-lbl{font-size:10px!important;font-weight:800!important;letter-spacing:.04em;text-transform:uppercase;color:#7a5a33!important;line-height:1.15}.la-panch-val{font-size:14px!important;font-weight:850!important;color:#123347!important;line-height:1.25;white-space:normal}.la-panch-rem{display:inline-block;margin-top:2px;padding:2px 8px;border-radius:999px;background:rgba(120,19,34,.09);color:#781322!important;font-size:10.5px!important;font-weight:800!important;line-height:1.2}@media(max-width:920px){.la-ast-banner{grid-template-columns:1fr!important;gap:12px!important}.la-ast-pro-grid,.la-panch-live-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.la-ast-pro-btn{min-height:96px!important;padding:12px 8px!important}}@media(max-width:420px){.la-ast-pro-btn{min-height:90px!important;padding:10px 6px!important;gap:5px!important}.la-ast-pro-ico{font-size:21px}.la-ast-pro-txt strong{font-size:11.5px!important}.la-ast-pro-txt small{font-size:10px!important}.la-panch-val{font-size:13px!important}.la-panch-rem{font-size:10px!important}}</style>' +
       '<div id="la-role-panel-banner" class="la-ast-banner" style="background:linear-gradient(135deg,#13364b 0%,#1f516b 55%,#173e55 100%)!important;">' +
       '<div class="la-banner-main">' +
       '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px;">' +
@@ -13760,12 +13792,12 @@ body>section .makanTradDir{
       '</div>' +
       '</div>' +
       '<div class="la-ast-pro-grid la-panch-live-grid">' +
-      '<button type="button" class="la-ast-pro-btn" data-role-tool="panchang"><span class="la-ast-pro-ico" aria-hidden="true">📅</span><span class="la-ast-pro-txt"><strong>आज का वार</strong><small id="la-qs-vaar">' + panch.vaar + '</small></span></button>' +
-      '<button type="button" class="la-ast-pro-btn" data-role-tool="muh"><span class="la-ast-pro-ico" aria-hidden="true">⏳</span><span class="la-ast-pro-txt"><strong>वर्तमान होरा</strong><small id="la-qs-hora">' + panch.hora + '</small></span></button>' +
-      '<button type="button" class="la-ast-pro-btn" data-role-tool="panchang"><span class="la-ast-pro-ico" aria-hidden="true">⌖</span><span class="la-ast-pro-txt"><strong>वर्तमान लग्न</strong><small id="la-qs-lagna">' + panch.lagna + '</small></span></button>' +
-      '<button type="button" class="la-ast-pro-btn" data-role-tool="panchang"><span class="la-ast-pro-ico" aria-hidden="true">🌒</span><span class="la-ast-pro-txt"><strong>आज की तिथि</strong><small id="la-qs-tithi">' + panch.tithi + '</small></span></button>' +
-      '<button type="button" class="la-ast-pro-btn" data-role-tool="panchang"><span class="la-ast-pro-ico" aria-hidden="true">✦</span><span class="la-ast-pro-txt"><strong>आज का नक्षत्र</strong><small id="la-qs-nak">' + panch.nak + '</small></span></button>' +
-      '<button type="button" class="la-ast-pro-btn" data-role-tool="av"><span class="la-ast-pro-ico" aria-hidden="true">🌙</span><span class="la-ast-pro-txt"><strong>चंद्र कक्षा</strong><small id="la-qs-kaksha">' + panch.kaksha + '</small></span></button>' +
+      '<button type="button" class="la-ast-pro-btn" data-role-tool="panchang"><span class="la-panch-lbl">आज का वार</span><strong class="la-panch-val" id="la-qs-vaar">' + panch.vaar + '</strong><span class="la-panch-rem" id="la-qs-vaar-rem">' + panch.vaarRem + '</span></button>' +
+      '<button type="button" class="la-ast-pro-btn" data-role-tool="muh"><span class="la-panch-lbl">वर्तमान होरा</span><strong class="la-panch-val" id="la-qs-hora">' + panch.hora + '</strong><span class="la-panch-rem" id="la-qs-hora-rem">' + panch.horaRem + '</span></button>' +
+      '<button type="button" class="la-ast-pro-btn" data-role-tool="panchang"><span class="la-panch-lbl">वर्तमान लग्न</span><strong class="la-panch-val" id="la-qs-lagna">' + panch.lagna + '</strong><span class="la-panch-rem" id="la-qs-lagna-rem">' + panch.lagnaRem + '</span></button>' +
+      '<button type="button" class="la-ast-pro-btn" data-role-tool="panchang"><span class="la-panch-lbl">आज की तिथि</span><strong class="la-panch-val" id="la-qs-tithi">' + panch.tithi + '</strong><span class="la-panch-rem" id="la-qs-tithi-rem">' + panch.tithiRem + '</span></button>' +
+      '<button type="button" class="la-ast-pro-btn" data-role-tool="panchang"><span class="la-panch-lbl">आज का नक्षत्र</span><strong class="la-panch-val" id="la-qs-nak">' + panch.nak + '</strong><span class="la-panch-rem" id="la-qs-nak-rem">' + panch.nakRem + '</span></button>' +
+      '<button type="button" class="la-ast-pro-btn" data-role-tool="av"><span class="la-panch-lbl">चंद्र कक्षा</span><strong class="la-panch-val" id="la-qs-kaksha">' + panch.kaksha + '</strong><span class="la-panch-rem" id="la-qs-kaksha-rem">' + panch.kakshaRem + '</span></button>' +
       '</div>' +
       '</div>' +
       '<div id="la-role-panel-banner" class="la-ast-banner" style="background:linear-gradient(135deg,#4f0b15 0%,#7a1623 55%,#5c1620 100%)!important;margin-top:6px;">' +
@@ -13815,11 +13847,17 @@ body>section .makanTradDir{
         const p = getQuickPanchang();
         const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
         setTxt("la-qs-vaar", p.vaar);
+        setTxt("la-qs-vaar-rem", p.vaarRem);
         setTxt("la-qs-hora", p.hora);
+        setTxt("la-qs-hora-rem", p.horaRem);
         setTxt("la-qs-lagna", p.lagna);
+        setTxt("la-qs-lagna-rem", p.lagnaRem);
         setTxt("la-qs-tithi", p.tithi);
+        setTxt("la-qs-tithi-rem", p.tithiRem);
         setTxt("la-qs-nak", p.nak);
+        setTxt("la-qs-nak-rem", p.nakRem);
         setTxt("la-qs-kaksha", p.kaksha);
+        setTxt("la-qs-kaksha-rem", p.kakshaRem);
       }, 1000);
     }
   }
