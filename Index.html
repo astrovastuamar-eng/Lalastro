@@ -15281,8 +15281,10 @@ body>section .makanTradDir{
     height: 13px !important;
     margin: 0 !important;
   }
+  .la752SwipeHint {
+    display: none !important;
+  }
   @media (min-width: 720px) {
-    .la752SwipeHint,
     .sbc753TblSwipeHint {
       display: none !important;
     }
@@ -15296,6 +15298,41 @@ body>section .makanTradDir{
     }
   }
   @media (max-width: 719px) {
+    #la741DegCtrlSlot #vg650KarakaControl {
+      display: flex !important;
+      flex-wrap: nowrap !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      gap: 6px !important;
+      padding: 5px 7px !important;
+    }
+    #la741DegCtrlSlot #vg650KarakaControl label[for="vg650KarakaMode"] {
+      display: none !important;
+    }
+    #la741DegCtrlSlot #vg650KarakaControl #vg650KarakaMode {
+      flex: 1 1 auto !important;
+      min-width: 0 !important;
+      min-height: 30px !important;
+      height: 30px !important;
+      font-size: 11.5px !important;
+    }
+    #la741DegCtrlSlot #vg650KarakaControl .la740AscToggle {
+      flex: 0 0 auto !important;
+      min-height: 30px !important;
+      padding: 3px 8px !important;
+      font-size: 11px !important;
+      white-space: nowrap !important;
+    }
+    .la741SecDegBox .vg650Note {
+      font-size: 11px !important;
+      line-height: 1.3 !important;
+      margin-bottom: 6px !important;
+    }
+    .la752DegScroll {
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch !important;
+    }
     #la741AnalysisBar .la741AnalysisChkRow {
       display: grid !important;
       grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
