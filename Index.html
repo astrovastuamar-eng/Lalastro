@@ -3826,7 +3826,7 @@ redBookSwipe.panes[2].append($('lkMarathi'));
 
 function la712Pref(key,fallback){try{return localStorage.getItem('la712.'+key)||fallback}catch(_){return fallback}}
 function la712Save(key,value){try{localStorage.setItem('la712.'+key,value)}catch(_){}}
-function la731DefaultAnalysis(){return ['panchang','karaka'].find(k=>la712Access('individual.'+k))||'karaka'}
+function la731DefaultAnalysis(){return (la712Access('individual.panchang')&&la712Access('individual.karaka'))?'both':['panchang','karaka'].find(k=>la712Access('individual.'+k))||'karaka'}
 function la712Access(key){return !window.la705State||window.la705State(key)==='free'}
 function la712Options(items){return items.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}
 function la712View(id,scope){const select=document.createElement('select');select.id=id;select.setAttribute('aria-label','Chart View');const sync=()=>{for(const o of select.options)o.textContent=(o.selected?'✓ ':'')+(o.value==='dual'?'Dual View':'Single Chart View')};select.innerHTML=la712Options([['single','Single Chart View'],['dual','Dual View']]);select.value=la712Pref(scope,'single')==='dual'?'dual':'single';sync();select.addEventListener('change',()=>{la712Save(scope,select.value);sync()});return select}
@@ -3868,7 +3868,7 @@ const la712SourceField=la712Field('Sync Houses',la712AnalysisSource);la712Source
 const la741ModeLabel=vg649Right.querySelector('label[for="vg649Mode"]');if(la741ModeLabel)la741ModeLabel.remove();
 const la741AnalysisBar=document.createElement('div');la741AnalysisBar.id='la741AnalysisBar';la741AnalysisBar.className='la741InlineBar la741AnalysisBar';
 const la741IconSet=window.la741Icons||{};
-la741AnalysisBar.innerHTML='<div class="la741ChkRow la741AnalysisChkRow" role="group" aria-label="Analysis sections"><label class="la741ChkPill la741ChkAnalysis" id="la741LblPanchang"><input type="checkbox" id="la741ChkPanchang" checked><span class="la741ChkIcon" aria-hidden="true">'+(la741IconSet.panchangHead||'')+'</span><span class="la741ChkText">Panchang</span></label><label class="la741ChkPill la741ChkAnalysis" id="la741LblKaraka"><input type="checkbox" id="la741ChkKaraka"><span class="la741ChkIcon" aria-hidden="true">'+(la741IconSet.degreesHead||'')+'</span><span class="la741ChkText">Karakas</span></label></div>'+(window.la741PanchPrefs?window.la741PanchPrefs.html('vedic'):'')+'<div class="la741HiddenBridge" hidden></div>';
+la741AnalysisBar.innerHTML='<div class="la741ChkRow la741AnalysisChkRow" role="group" aria-label="Analysis sections"><label class="la741ChkPill la741ChkAnalysis" id="la741LblPanchang"><input type="checkbox" id="la741ChkPanchang" checked><span class="la741ChkIcon" aria-hidden="true">'+(la741IconSet.panchangHead||'')+'</span><span class="la741ChkText">Panchang</span></label><label class="la741ChkPill la741ChkAnalysis" id="la741LblKaraka"><input type="checkbox" id="la741ChkKaraka" checked><span class="la741ChkIcon" aria-hidden="true">'+(la741IconSet.degreesHead||'')+'</span><span class="la741ChkText">Karakas</span></label></div>'+(window.la741PanchPrefs?window.la741PanchPrefs.html('vedic'):'')+'<div class="la741HiddenBridge" hidden></div>';
 {const row1=la741AnalysisBar.querySelector('.la741AnalysisChkRow');const prefRow=la741AnalysisBar.querySelector('.la741PanchPrefRow');if(row1&&prefRow){prefRow.querySelectorAll('label').forEach(lbl=>row1.append(lbl));prefRow.remove();}}
 la741AnalysisBar.append(la712SourceField);
 la741AnalysisBar.querySelector('.la741HiddenBridge').append($('vg649Mode'));
@@ -5442,7 +5442,7 @@ const opts=(a,sel)=>a.map((x,i)=>`<option value="${i}" ${i===sel?'selected':''}>
 let ctx,mode,mdIndex=-1,adIndex=-1;
 const lk744Hi={Jupiter:'गुरु',Sun:'सूर्य',Moon:'चंद्र',Venus:'शुक्र',Mars:'मंगल',Mercury:'बुध',Saturn:'शनि',Rahu:'राहु',Ketu:'केतु'};
 let lk744ArsaMode='samanya',lk744ManualPlanet=0,lk744ManualYear=null,lk744ManualCtxKey='';
-window.addEventListener('lk744-rulers-changed',()=>{if(mode==='arsa'){const fresh=api.context('arsa');if(fresh&&fresh.chart)ctx=fresh;if(ctx&&ctx.chart)render();}}); window.addEventListener('la-chartstyle-changed',()=>{if(ctx&&ctx.chart)render();}); let ds656View="dasha",ds656Level="md",ds656PD=-1,ds656Kaksha=-1,ds656KakshaMode="transit",ds656KakshaPlanet=-1,ds656KakshaSignOffset=0,ds656KakshaShowAll=true,ds656KakshaOpenList=-1,ds656KakshaOpenSign="",ds656KakshaShowNotes=false; const av644={view:"sav",selected:{sav:true,bav:false,pav:false},bavPlanet:0,pavPlanet:0,contributor:-1,house:-1,transitOn:false,transitPlanets:[],transitDate:""}; const page=document.createElement('section');page.id='jvaPage';page.className='la741CtxSec';page.hidden=true;page.innerHTML='<button id="jvaBack" class="jvaBack">‹ Back to Janm Kundali</button><div class="jvHero"><small id="jvaGroupTitle">PERSONAL ANALYSIS</small><h2 id="jvaTitle"></h2><p id="jvaPerson"></p><div id="la741JvaHeroBar" class="la741HeroBar"><button id="la741JvaCtxBtn" class="la741CtxPill" type="button" title="Click to open Vedic Kundali"></button><button id="la741JvaOptBtn" class="la741OptToggleBtn" type="button" aria-expanded="false" aria-controls="jvaInputs" hidden><span class="la741BtnIco" aria-hidden="true">📅</span><span id="la741JvaOptLabel">Date &amp; Options</span><span class="la741BtnCaret" aria-hidden="true">▾</span></button></div></div><div id="lk660TimingWorkspace"><div id="jvaLalCharts" class="lalChartTabs lk660Panel lk660Left" hidden></div><div id="lk660TimingRight"><div id="la745JvaArsaTabs" class="lk745ArsaTabs" role="tablist" aria-label="लाल किताब अरसा व दशा" hidden></div><div id="jvaInputs" class="la741DropPanel" hidden><div id="jvaOptions"></div></div><div id="jvaOut"></div></div></div>';api.register(page);$id('jvaBack').onclick=()=>api.back(mode);$id('la741JvaCtxBtn').onclick=()=>window.la741OpenVedicFromPill?.();$id('la741JvaOptBtn').onclick=()=>{const box=$id('jvaInputs'),btn=$id('la741JvaOptBtn');if(!box||!btn)return;box.hidden=!box.hidden;const open=!box.hidden;btn.setAttribute('aria-expanded',String(open));btn.classList.toggle('isOpen',open);const c=btn.querySelector('.la741BtnCaret');if(c)c.textContent=open?'▴':'▾';};
+window.addEventListener('lk744-rulers-changed',()=>{if(mode==='arsa'){const fresh=api.context('arsa');if(fresh&&fresh.chart)ctx=fresh;if(ctx&&ctx.chart)render();}}); window.addEventListener('la-chartstyle-changed',()=>{if(ctx&&ctx.chart)render();}); let ds656View="dasha",ds656Level="md",ds656PD=-1,ds656Kaksha=-1,ds656KakshaMode="transit",ds656KakshaPlanet=-1,ds656KakshaSignOffset=0,ds656KakshaShowAll=true,ds656KakshaOpenList=-1,ds656KakshaOpenSign="",ds656KakshaShowNotes=false; const av644={view:"sav",selected:{sav:true,bav:false,pav:false},bavPlanet:0,pavPlanet:0,contributor:-1,house:-1,transitOn:false,transitPlanets:[],transitDate:""}; const page=document.createElement('section');page.id='jvaPage';page.className='la741CtxSec';page.hidden=true;page.innerHTML='<button id="jvaBack" class="jvaBack">‹ Back to Janm Kundali</button><div class="jvHero"><small id="jvaGroupTitle">PERSONAL ANALYSIS</small><h2 id="jvaTitle"></h2><p id="jvaPerson"></p><div id="la741JvaHeroBar" class="la741HeroBar"><button id="la741JvaCtxBtn" class="la741CtxPill" type="button" title="Click to open Vedic Kundali"></button><button id="la741JvaOptBtn" class="la741OptToggleBtn" type="button" aria-expanded="false" aria-controls="jvaInputs" hidden><span class="la741BtnIco" aria-hidden="true">📅</span><span id="la741JvaOptLabel">Date</span><span class="la741BtnCaret" aria-hidden="true">▾</span></button></div></div><div id="lk660TimingWorkspace"><div id="jvaLalCharts" class="lalChartTabs lk660Panel lk660Left" hidden></div><div id="lk660TimingRight"><div id="la745JvaArsaTabs" class="lk745ArsaTabs" role="tablist" aria-label="लाल किताब अरसा व दशा" hidden></div><div id="jvaInputs" class="la741DropPanel" hidden><div id="jvaOptions"></div></div><div id="jvaOut"></div></div></div>';api.register(page);$id('jvaBack').onclick=()=>api.back(mode);$id('la741JvaCtxBtn').onclick=()=>window.la741OpenVedicFromPill?.();$id('la741JvaOptBtn').onclick=()=>{const box=$id('jvaInputs'),btn=$id('la741JvaOptBtn');if(!box||!btn)return;box.hidden=!box.hidden;const open=!box.hidden;btn.setAttribute('aria-expanded',String(open));btn.classList.toggle('isOpen',open);const c=btn.querySelector('.la741BtnCaret');if(c)c.textContent=open?'▴':'▾';};
 window.jvOpenAdvanced=open;window.jvChalitOverview=(d,system='sripati')=>chalitCalc(d.chart,system,d.lat,d.lon);
 function open(k){
  if(window.la702Allow&&!window.la702Allow(k))return;
@@ -5475,7 +5475,7 @@ function open(k){
    <label>कुंभ का स्वामी<select id="jvaAq"><option value="6">Saturn</option><option value="7">Rahu</option></select></label>
    <label>अवधि की गिनती<select id="jvaInc"><option value="0">गिनती से 1 साल घटाएँ</option><option value="1">पूरा गिनें</option></select></label>
    <label>उच्च / नीच समायोजन<select id="jvaAdj"><option value="0">बिना समायोजन</option><option value="1">उच्च +1 साल, नीच −1 साल</option></select></label>
-  </div>`;else if(k==='av'||k==='arsa')o.innerHTML='';else if(k==='chalit')o.innerHTML='<label>House system<select id="jvaHouse"><option value="sripati">Sripati (quadrant trisection)</option><option value="equal">Equal 30° · Ascendant midpoint</option></select></label>';else o.innerHTML='<div class="jvaControls">'+date+'<label>First planet (choose your convention)<select id="jvaLk">'+opts(lk,k==='lkd'?6:0)+'</select></label><label>Cycle begins on<input type="date" id="jvaLkStart"></label></div>';if($id('jvaDate'))$id('jvaDate').value=ctx.mode==='prashna'?ctx.base:previousDate||stamp(new Date()).slice(0,16);if(window.la723DashboardDasha&&$id('jvaYear'))$id('jvaYear').value=window.la723DashboardDasha.year;if($id('jvaLkStart'))$id('jvaLkStart').value=ctx.base.slice(0,10);const jvaHasOpts=$id('jvaOptions').children.length>0;const jvaOptBtn=$id('la741JvaOptBtn');if(jvaOptBtn){jvaOptBtn.hidden=!jvaHasOpts;jvaOptBtn.setAttribute('aria-expanded','false');jvaOptBtn.classList.remove('isOpen');const c=jvaOptBtn.querySelector('.la741BtnCaret');if(c)c.textContent='▾';const lbl=$id('la741JvaOptLabel');if(lbl)lbl.textContent=k==='chalit'?'House System':'Date & Options';}const jvaBox=$id('jvaInputs');if(jvaBox)jvaBox.hidden=true;api.syncHeroBars?.();render();}
+  </div>`;else if(k==='av'||k==='arsa')o.innerHTML='';else if(k==='chalit')o.innerHTML='<label>House system<select id="jvaHouse"><option value="sripati">Sripati (quadrant trisection)</option><option value="equal">Equal 30° · Ascendant midpoint</option></select></label>';else o.innerHTML='<div class="jvaControls">'+date+'<label>First planet (choose your convention)<select id="jvaLk">'+opts(lk,k==='lkd'?6:0)+'</select></label><label>Cycle begins on<input type="date" id="jvaLkStart"></label></div>';if($id('jvaDate'))$id('jvaDate').value=ctx.mode==='prashna'?ctx.base:previousDate||stamp(new Date()).slice(0,16);if(window.la723DashboardDasha&&$id('jvaYear'))$id('jvaYear').value=window.la723DashboardDasha.year;if($id('jvaLkStart'))$id('jvaLkStart').value=ctx.base.slice(0,10);const jvaHasOpts=$id('jvaOptions').children.length>0;const jvaOptBtn=$id('la741JvaOptBtn');if(jvaOptBtn){jvaOptBtn.hidden=!jvaHasOpts;jvaOptBtn.setAttribute('aria-expanded','false');jvaOptBtn.classList.remove('isOpen');const c=jvaOptBtn.querySelector('.la741BtnCaret');if(c)c.textContent='▾';const lbl=$id('la741JvaOptLabel');if(lbl)lbl.textContent=k==='chalit'?'House System':'Date';}const jvaBox=$id('jvaInputs');if(jvaBox)jvaBox.hidden=true;api.syncHeroBars?.();render();}
 $id('jvaOptions').onchange=()=>{
  if(mode==='char')$id('jvaCharCustom').hidden=$id('jvaCharMethod').value!=='custom';
  mdIndex=adIndex=ds656PD=ds656Kaksha=-1;ds656KakshaSignOffset=0;ds656KakshaShowAll=true;ds656KakshaOpenList=-1;ds656KakshaOpenSign="";
@@ -11196,6 +11196,7 @@ body .jvTopTools.v79nav>#topHome:hover svg.la759HomeSvg{transform:scale(1.07)}
   ['वर्तमान समय','Current Time','सध्याची वेळ','Current Time'],
   ['चुना हुआ समय','Selected Time','निवडलेली वेळ','Selected Time'],
   ['चुनी हुई तारीख','Selected Date','निवडलेली तारीख','Selected Date'],
+  ['तारीख','Date','दिनांक','Date'],
   ['समय सीमा','Time Progress','वेळ मर्यादा'],
   ['प्रोग्रेस','Progress','प्रोग्रेस','Progress'],
 
@@ -15098,6 +15099,7 @@ body>section .makanTradDir{
     display: contents !important;
   }
   body>section :is(.la741HeroBar,.vg653Switch.la741HeroBar) .la741CtxPill,
+  body>section.la741CtxSec>:is(.jvHero,.gcHero,.exHead) :is(.la741HeroBar,.vg653Switch.la741HeroBar) .la741CtxPill,
   body>section.la741UnifiedSec>:is(.jvHero,.gcHero,.exHead) :is(.la741HeroBar,.vg653Switch.la741HeroBar) :is(#vg653Birth,#vg653Prashna,#lk663Birth,#lk663Prashna,#kp741Birth,#kp741Prashna):not([hidden]),
   body>section.la741UnifiedSec .jvHero .la741HeroBar :is(#vg653Birth,#vg653Prashna,#lk663Birth,#lk663Prashna)[aria-pressed="true"]:not([hidden]),
   body>section.la741UnifiedSec .jvHero .la741HeroBar :is(#vg653Birth,#vg653Prashna,#lk663Birth,#lk663Prashna)[aria-pressed="false"]:not([hidden]),
@@ -15295,15 +15297,26 @@ body>section .makanTradDir{
   }
   @media (max-width: 719px) {
     #la741AnalysisBar .la741AnalysisChkRow {
-      flex-wrap: wrap !important;
+      display: grid !important;
+      grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
       gap: 5px !important;
+      width: 100% !important;
+    }
+    #la741AnalysisBar .la741AnalysisChkRow > :nth-child(-n+3) {
+      grid-column: span 2 !important;
+    }
+    #la741AnalysisBar .la741AnalysisChkRow > :nth-child(n+4) {
+      grid-column: span 3 !important;
     }
     #la741AnalysisBar .la741ChkPill,
     #la741AnalysisBar .la741PanchPrefs label {
-      min-height: 28px !important;
-      padding: 4px 8px !important;
-      font-size: 11px !important;
+      width: 100% !important;
+      min-height: 29px !important;
+      padding: 4px 5px !important;
+      font-size: 10.5px !important;
       gap: 4px !important;
+      justify-content: center !important;
+      box-sizing: border-box !important;
     }
   }
   #vg655Dialog .vg655Choice {
