@@ -3748,7 +3748,7 @@ window.la741Icons=Object.assign({
 window.la741PanchPrefs=(()=>{
  const keys={progressBar:'la741.pref.progressBar',sunMoonRise:'la741.pref.sunMoonRise',moonSunSign:'la741.pref.moonSunSign'};
  const cls={progressBar:'la741-hide-progress',sunMoonRise:'la741-hide-sunmoon',moonSunSign:'la741-hide-rashisign'};
- const items=[['progressBar','समय सीमा'],['sunMoonRise','Sunrise & Moonrise'],['moonSunSign','Moon & Sun Sign']];
+ const items=[['progressBar','Progress'],['sunMoonRise','Sunrise & Moonrise'],['moonSunSign','Moon & Sun Sign']];
  const isOn=k=>{try{return localStorage.getItem(keys[k])!=='0';}catch(_){return true;}};
  const apply=()=>{
   for(const [k] of items){
@@ -3868,8 +3868,8 @@ const la712SourceField=la712Field('Sync Houses',la712AnalysisSource);la712Source
 const la741ModeLabel=vg649Right.querySelector('label[for="vg649Mode"]');if(la741ModeLabel)la741ModeLabel.remove();
 const la741AnalysisBar=document.createElement('div');la741AnalysisBar.id='la741AnalysisBar';la741AnalysisBar.className='la741InlineBar la741AnalysisBar';
 const la741IconSet=window.la741Icons||{};
-la741AnalysisBar.innerHTML='<div class="la741ChkRow la741AnalysisChkRow" role="group" aria-label="Analysis sections"><label class="la741ChkPill la741ChkAnalysis" id="la741LblPanchang"><input type="checkbox" id="la741ChkPanchang" checked><span class="la741ChkIcon" aria-hidden="true">'+(la741IconSet.panchangHead||'')+'</span><span class="la741ChkText">Panchang &amp; Kaal Sthiti</span></label><label class="la741ChkPill la741ChkAnalysis" id="la741LblKaraka"><input type="checkbox" id="la741ChkKaraka"><span class="la741ChkIcon" aria-hidden="true">'+(la741IconSet.degreesHead||'')+'</span><span class="la741ChkText">Degrees &amp; Karakas</span></label></div>'+(window.la741PanchPrefs?window.la741PanchPrefs.html('vedic'):'')+'<div class="la741HiddenBridge" hidden></div>';
-{const progLbl=la741AnalysisBar.querySelector('input[data-la741-pref="progressBar"]')?.closest('label');const row1=la741AnalysisBar.querySelector('.la741AnalysisChkRow');if(progLbl&&row1)row1.append(progLbl);}
+la741AnalysisBar.innerHTML='<div class="la741ChkRow la741AnalysisChkRow" role="group" aria-label="Analysis sections"><label class="la741ChkPill la741ChkAnalysis" id="la741LblPanchang"><input type="checkbox" id="la741ChkPanchang" checked><span class="la741ChkIcon" aria-hidden="true">'+(la741IconSet.panchangHead||'')+'</span><span class="la741ChkText">Panchang</span></label><label class="la741ChkPill la741ChkAnalysis" id="la741LblKaraka"><input type="checkbox" id="la741ChkKaraka"><span class="la741ChkIcon" aria-hidden="true">'+(la741IconSet.degreesHead||'')+'</span><span class="la741ChkText">Karakas</span></label></div>'+(window.la741PanchPrefs?window.la741PanchPrefs.html('vedic'):'')+'<div class="la741HiddenBridge" hidden></div>';
+{const row1=la741AnalysisBar.querySelector('.la741AnalysisChkRow');const prefRow=la741AnalysisBar.querySelector('.la741PanchPrefRow');if(row1&&prefRow){prefRow.querySelectorAll('label').forEach(lbl=>row1.append(lbl));prefRow.remove();}}
 la741AnalysisBar.append(la712SourceField);
 la741AnalysisBar.querySelector('.la741HiddenBridge').append($('vg649Mode'));
 const la741KarakaCtrlHold=document.createElement('div');la741KarakaCtrlHold.id='la741KarakaCtrlHold';la741KarakaCtrlHold.hidden=true;
@@ -3906,8 +3906,8 @@ function la741SyncAnalysisSummary(){
  la741LblPanchang.hidden=stP==='hidden';la741LblKaraka.hidden=stK==='hidden';
  const pTxt=la741LblPanchang.querySelector('.la741ChkText');
  const kTxt=la741LblKaraka.querySelector('.la741ChkText');
- if(pTxt)pTxt.textContent='Panchang & Kaal Sthiti'+(stP==='locked'?' 🔒':'');
- if(kTxt)kTxt.textContent='Degrees & Karakas'+(stK==='locked'?' 🔒':'');
+ if(pTxt)pTxt.textContent='Panchang'+(stP==='locked'?' 🔒':'');
+ if(kTxt)kTxt.textContent='Karakas'+(stK==='locked'?' 🔒':'');
  if(stP!=='free')la741ChkPanchang.checked=false;
  if(stK!=='free')la741ChkKaraka.checked=false;
  la741SyncPillClass(la741ChkPanchang);la741SyncPillClass(la741ChkKaraka);
@@ -11197,6 +11197,7 @@ body .jvTopTools.v79nav>#topHome:hover svg.la759HomeSvg{transform:scale(1.07)}
   ['चुना हुआ समय','Selected Time','निवडलेली वेळ','Selected Time'],
   ['चुनी हुई तारीख','Selected Date','निवडलेली तारीख','Selected Date'],
   ['समय सीमा','Time Progress','वेळ मर्यादा'],
+  ['प्रोग्रेस','Progress','प्रोग्रेस','Progress'],
 
   // === Navigation & Major Modules ===
   ['वैदिक जन्म कुंडली','Vedic Birth Chart','वैदिक जन्म कुंडली'],
@@ -11252,6 +11253,7 @@ body .jvTopTools.v79nav>#topHome:hover svg.la759HomeSvg{transform:scale(1.07)}
   ['सहेजी हुई कुंडली','Saved Kundali','जतन केलेल्या कुंडल्या','Saved Kundali'],
   ['मिक्स कुंडली','Mix Kundali','मिक्स कुंडली','Mix Kundali'],
   ['अंश एवं कारक','Degrees & Karakas','अंश व कारक','Degrees & Karakas'],
+  ['कारक','Karakas','कारक','Karakas'],
   ['एक चार्ट व्यू','Single Chart View','एक चार्ट व्यू','Single Chart View'],
   ['एक चार्ट','Single View','एक चार्ट','Single View'],
   ['दो चार्ट','Dual View','दोन चार्ट','Dual View'],
@@ -15220,7 +15222,7 @@ body>section .makanTradDir{
   #la741AnalysisBar,
   .la741InlineBar.la741AnalysisBar {
     padding: 5px 7px !important;
-    gap: 5px !important;
+    gap: 4px !important;
     margin-bottom: 8px !important;
     border-radius: 10px !important;
   }
@@ -15232,7 +15234,7 @@ body>section .makanTradDir{
     flex-wrap: wrap !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    gap: 5px !important;
+    gap: 4px !important;
   }
   #la741AnalysisBar .la741ChkPill,
   #la741AnalysisBar .la741PanchPrefRow label,
@@ -15242,12 +15244,12 @@ body>section .makanTradDir{
   #la741KpAnalysisBar .la741ChkPill {
     flex: 0 1 auto !important;
     width: auto !important;
-    min-height: 26px !important;
-    padding: 3px 9px !important;
-    font-size: 11px !important;
+    min-height: 25px !important;
+    padding: 3px 6px !important;
+    font-size: 10.5px !important;
     font-weight: 700 !important;
     border-radius: 7px !important;
-    gap: 4px !important;
+    gap: 3px !important;
     justify-content: center !important;
     white-space: nowrap !important;
   }
@@ -15266,6 +15268,27 @@ body>section .makanTradDir{
     .la752SwipeHint,
     .sbc753TblSwipeHint {
       display: none !important;
+    }
+    #la741AnalysisBar .la741AnalysisChkRow {
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      scrollbar-width: none !important;
+    }
+    #la741AnalysisBar .la741AnalysisChkRow::-webkit-scrollbar {
+      display: none !important;
+    }
+  }
+  @media (max-width: 719px) {
+    #la741AnalysisBar .la741AnalysisChkRow {
+      flex-wrap: wrap !important;
+      gap: 5px !important;
+    }
+    #la741AnalysisBar .la741ChkPill,
+    #la741AnalysisBar .la741PanchPrefs label {
+      min-height: 28px !important;
+      padding: 4px 8px !important;
+      font-size: 11px !important;
+      gap: 4px !important;
     }
   }
   #vg655Dialog .vg655Choice {
