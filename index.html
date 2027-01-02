@@ -10421,13 +10421,12 @@ window.la764Notify={check:la764CheckDueNotifications,test:()=>la764FireAlert(0,'
 function settings(){
  d.className='la764RoyalPrefsDialog';
  const permState=('Notification' in window)?Notification.permission:'unsupported';
- const permLabel=permState==='granted'?'✓ Browser Alerts चालू हैं':permState==='denied'?'⚠️ Browser में Blocked':'🔔 Browser Alert चालू करें';
+ const permLabel=permState==='granted'?'✓ ब्राउज़र अलर्ट चालू':permState==='denied'?'⚠️ ब्राउज़र में ब्लॉक':'🔔 ब्राउज़र अलर्ट चालू करें';
  const fbCount=(()=>{try{return JSON.parse(localStorage.getItem('lal682feedback')||'[]').length;}catch(_){return 0;}})();
  d.innerHTML=`<header class="la764PrefsHeader"><div class="la764PrefsBrand"><span class="la764PrefsCrest" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M22 4H42V10H54V22H60V42H54V54H42V60H22V54H10V42H4V22H10V10H22Z" fill="#520b14" stroke="#f5cb6e" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 18V46M18 32H46M32 18H43M46 32V43M32 46H21M18 32V21" stroke="#ffe7a6" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="25" r="2.4" fill="#ffd269"/><circle cx="39" cy="25" r="2.4" fill="#ffd269"/><circle cx="39" cy="39" r="2.4" fill="#ffd269"/><circle cx="25" cy="39" r="2.4" fill="#ffd269"/></svg></span><div class="la764PrefsHeadTxt"><h2>ऐप प्रेफरेंस</h2><small>अपनी पसंद के अनुसार ऐप सेट करें</small></div></div><button type="button" id="la682close" aria-label="Close">×</button></header>
 <div class="la764PrefsBody">
  <section class="la764PrefCard">
-  <div class="la764PrefCardHead"><h3>🚀 ऐप खोलने पर</h3></div>
-  <label class="la764PrefField"><span>ऐप खुलते ही कौन-सी स्क्रीन दिखे?</span>
+  <label class="la764PrefField"><span>🚀 स्टार्टअप स्क्रीन</span>
    <select id="la682start">
     <option value="home">🏠 होम डैशबोर्ड</option>
     <option value="smart79">✦ स्मार्ट डैशबोर्ड</option>
@@ -10438,89 +10437,80 @@ function settings(){
     <option value="last">↩️ पिछली खुली स्क्रीन</option>
    </select>
   </label>
-  <small id="la764LastInfo" class="la764PrefHint"></small>
- </section>
-
- <section class="la764PrefCard">
-  <div class="la764PrefCardHead"><h3>🌐 भाषा</h3></div>
-  <label class="la764PrefField"><span>पसंदीदा भाषा चुनें</span>
+  <label class="la764PrefField"><span>🌐 भाषा चुनें</span>
    <select id="la682lang">${['हिंदी','English','मराठी'].map(x=>`<option value="${x}">${x}</option>`).join('')}</select>
   </label>
+  <small id="la764LastInfo" class="la764PrefHint" style="display:none"></small>
  </section>
 
  <section class="la764PrefCard">
-  <div class="la764PrefCardHead"><h3>✨ ज्योतिषी बनें (15-दिन फ्री ट्रायल)</h3></div>
-  <p class="la764PrefHint">0% कमीशन! अपना प्रोफ़ाइल जोड़ें व सीधे परामर्श दें।</p>
-  <button type="button" id="la764JoinAstroBtn" class="la764MiniBtn la764MiniGold" style="width:100%;justify-content:center;padding:8px 12px;font-weight:800;">✨ रजिस्ट्रेशन करें →</button>
+  <button type="button" id="la764JoinAstroBtn" class="la764MiniBtn la764MiniGold" style="width:100%;justify-content:center;padding:6px 10px;font-weight:800;">✨ ज्योतिषी बनें (15-दिन फ्री ट्रायल) · 0% कमीशन →</button>
  </section>
 
  <section class="la764PrefCard">
   <div class="la764PrefCardHead"><h3>🔔 नोटिफिकेशन प्रेफरेंस</h3><span id="la764NotifCount" class="la764PrefPill">0 सक्रिय</span></div>
-  <p class="la764PrefHint">ऐप खुले रहने पर निर्धारित समय पर स्मार्ट अलर्ट व रिमाइंडर दिखेंगे।</p>
   <div class="la764NotifTools">
    <button type="button" id="la764ReqPerm" class="la764MiniBtn">${permLabel}</button>
    <button type="button" id="la764TestNotif" class="la764MiniBtn la764MiniGold">🧪 टेस्ट अलर्ट</button>
    <button type="button" id="la764MuteAll" class="la764MiniBtn">🔇 सभी बंद करें</button>
   </div>
   <div class="la764NotifList">
-   ${topics.map((t,i)=>`<div class="la764NotifRow" data-not-row="${i}"><span class="la764NotifName">${t}</span><div class="la764NotifCtrls"><select data-not="${i}" aria-label="${t}"><option value="Never">बंद</option><option value="Once a Day">दिन में 1 बार</option><option value="Twice a Day">दिन में 2 बार</option><option value="Custom Time">कस्टम समय</option><option value="On Event Change">बदलाव पर</option></select><input type="time" data-time="${i}" aria-label="${t} Custom time" class="la764NotifTime"></div></div>`).join('')}
+   ${topics.map((t,i)=>`<div class="la764NotifRow" data-not-row="${i}"><span class="la764NotifName">${t}</span><div class="la764NotifCtrls"><select data-not="${i}" aria-label="${t}"><option value="Never">बंद</option><option value="Once a Day">दिन में 1 बार</option><option value="Twice a Day">दिन में 2 बार</option><option value="Custom Time">कस्टम समय</option><option value="On Event Change">बदलाव पर</option></select><input type="time" data-time="${i}" aria-label="${t}" class="la764NotifTime"></div></div>`).join('')}
   </div>
   <div class="la764QuietBox">
    <strong>🌙 शांत समय</strong>
    <div class="la764QuietGrid">
-    <label><span>शुरू</span><input type="time" id="la682from"></label>
-    <label><span>समाप्ति</span><input type="time" id="la682until"></label>
+    <label><span>शुरू समय</span><input type="time" id="la682from"></label>
+    <label><span>समाप्ति समय</span><input type="time" id="la682until"></label>
    </div>
    <small id="la764QuietState" class="la764PrefHint"></small>
   </div>
  </section>
 
  <div class="la764SaveBar">
-  <button type="button" id="la682save" class="la764SaveBtn">✓ सभी प्रेफरेंस सहेजें (Save Preferences)</button>
+  <button type="button" id="la682save" class="la764SaveBtn">✓ सभी प्रेफरेंस सहेजें</button>
   <span id="la764SaveMsg" class="la764SaveMsg" role="status"></span>
  </div>
 
  <section class="la764PrefCard">
-  <div class="la764PrefCardHead"><h3>⚙️ चार्ट एवं गणना इंजन (Chart & Calculation)</h3></div>
+  <div class="la764PrefCardHead"><h3>⚙️ चार्ट एवं गणना इंजन</h3></div>
   <div class="la764SpecPills">
-   <span><b>Chart Style:</b> North Indian (उत्तर भारतीय)</span>
-   <span><b>Ayanamsa:</b> Lahiri (Chitra Paksha)</span>
-   <span><b>Zodiac:</b> Sidereal (निरयन)</span>
+   <span><b>चार्ट शैली:</b> उत्तर भारतीय</span>
+   <span><b>अयनांश:</b> लाहिड़ी (चित्र पक्ष)</span>
+   <span><b>राशिचक्र:</b> निरयन</span>
   </div>
-  <small class="la764PrefHint">सत्यापित LalAstro V7.41 गणना इंजन सक्रिय है।</small>
  </section>
 
  <section class="la764PrefCard">
   <div class="la764PrefCardHead"><h3>👤 आपका खाता एवं टूल्स</h3></div>
   <div class="la682links">
-   <button type="button" data-link="saved">📁 My Family / Saved Kundali</button>
-   <button type="button" data-link="hub">📋 परामर्श केंद्र · मेरे उपाय एवं नोट्स</button>
-   <button type="button" data-link="requests">📨 Report & Matching Requests</button>
-   <button type="button" data-link="legacy">🛠️ Backup & Restore / Formula Settings</button>
+   <button type="button" data-link="saved">📁 सहेजी गई कुंडली</button>
+   <button type="button" data-link="hub">📋 परामर्श व मेरे उपाय</button>
+   <button type="button" data-link="requests">📨 रिपोर्ट व मिलान अनुरोध</button>
+   <button type="button" data-link="legacy">🛠️ बैकअप व फ़ॉर्मूला सेटिंग्स</button>
   </div>
  </section>
 
  <section class="la764PrefCard">
-  <div class="la764PrefCardHead"><h3>💬 फ़ीडबैक एवं सुझाव (Feedback)</h3><span id="la764FbBadge" class="la764PrefPill">${fbCount} सुरक्षित</span></div>
+  <div class="la764PrefCardHead"><h3>💬 फ़ीडबैक एवं सुझाव</h3><span id="la764FbBadge" class="la764PrefPill">${fbCount} सुरक्षित</span></div>
   <form id="la682feedback" class="la764FbForm">
    <div class="la764FbGrid">
     <input name="name" placeholder="आपका नाम *" required>
     <input name="phone" type="tel" placeholder="मोबाइल नंबर">
    </div>
    <div class="la764FbGrid">
-    <input name="email" type="email" placeholder="Email">
-    <select name="category"><option>Suggestion (सुझाव)</option><option>Bug report (समस्या)</option><option>New feature (नया फ़ीचर)</option></select>
+    <input name="email" type="email" placeholder="ईमेल">
+    <select name="category"><option value="Suggestion">सुझाव</option><option value="Bug report">समस्या रिपोर्ट</option><option value="New feature">नया फ़ीचर</option></select>
    </div>
    <textarea name="message" required placeholder="अपना संदेश या सुझाव यहाँ लिखें…"></textarea>
-   <button type="submit" class="la764FbSubmit">💾 फ़ीडबैक इस डिवाइस पर सहेजें</button>
+   <button type="submit" class="la764FbSubmit">💾 फ़ीडबैक सहेजें</button>
    <small id="la764FbMsg" class="la764SaveMsg" role="status"></small>
   </form>
  </section>
 
  <section class="la764PrefCard la764PrefHelp">
-  <h3>🛡️ सहायता एवं गोपनीयता (Help & Privacy)</h3>
-  <p>आपका डेटा और कुंडली रिकॉर्ड्स इसी डिवाइस पर सुरक्षित रखे जाते हैं। निजी नोट्स तब तक साझा नहीं होते जब तक आप स्वयं Share न करें।</p>
-  <small>LalAstro V7.41 · Royal Edition · Jyotirvigyanam</small>
+  <h3>🛡️ सहायता एवं गोपनीयता</h3>
+  <p>आपका डेटा इसी डिवाइस पर सुरक्षित रहता है। LalAstro V7.41 · Royal Edition</p>
  </section>
 </div>`;
 
@@ -10541,9 +10531,11 @@ function settings(){
   const el=q('#la764LastInfo');
   if(!el)return;
   if(q('#la682start').value==='last'){
-   el.textContent='वर्तमान में सुरक्षित पिछली स्क्रीन: '+(p.last?(lastNameMap[p.last]||p.last):'अभी कोई स्क्रीन दर्ज नहीं (Home खुलेगा)');
+   el.style.display='block';
+   el.textContent='पिछली स्क्रीन: '+(p.last?(lastNameMap[p.last]||p.last):'होम');
   }else{
-   el.textContent='अगली बार ऐप खोलने पर सीधे चुना हुआ पेज खुलेगा।';
+   el.style.display='none';
+   el.textContent='';
   }
  };
  syncLastHint();
@@ -10565,8 +10557,13 @@ function settings(){
   const qs=q('#la764QuietState');
   if(qs){
    const f=q('#la682from').value,u=q('#la682until').value;
-   if(f&&u)qs.textContent=la764IsQuiet(f,u)?`🌙 अभी शांत समय (${f} – ${u}) सक्रिय है।`:`✓ शांत समय सेट है: ${f} से ${u} तक।`;
-   else qs.textContent='शांत समय वैकल्पिक है (खाली छोड़ने पर हमेशा अलर्ट आएँगे)।';
+   if(f&&u){
+    qs.style.display='block';
+    qs.textContent=la764IsQuiet(f,u)?`🌙 शांत समय सक्रिय (${f} – ${u})`:`✓ शांत समय: ${f} – ${u}`;
+   }else{
+    qs.style.display='none';
+    qs.textContent='';
+   }
   }
  };
  d.querySelectorAll('[data-not]').forEach(x=>{
@@ -10610,10 +10607,10 @@ function settings(){
   const sm=q('#la764SaveMsg');if(sm)sm.textContent='सभी नोटिफिकेशन बंद किए गए — Save बटन दबाएँ।';
  };
  q('#la764ReqPerm').onclick=async()=>{
-  if(!('Notification' in window)){la764ShowToast('Browser Alert','इस ब्राउज़र में सिस्टम नोटिफिकेशन उपलब्ध नहीं है — ऐप-इनसाइड अलर्ट काम करेंगे।');return;}
+  if(!('Notification' in window)){la764ShowToast('ब्राउज़र अलर्ट','इस ब्राउज़र में सिस्टम नोटिफिकेशन उपलब्ध नहीं है — ऐप-इनसाइड अलर्ट काम करेंगे।');return;}
   try{
    const res=await Notification.requestPermission();
-   q('#la764ReqPerm').textContent=res==='granted'?'✓ Browser Alerts चालू हैं':res==='denied'?'⚠️ Browser में Blocked':'🔔 Browser Alert चालू करें';
+   q('#la764ReqPerm').textContent=res==='granted'?'✓ ब्राउज़र अलर्ट चालू':res==='denied'?'⚠️ ब्राउज़र में ब्लॉक':'🔔 ब्राउज़र अलर्ट चालू करें';
    if(res==='granted')la764FireAlert(0,'',true);
   }catch(_){}
  };
@@ -11406,15 +11403,46 @@ body .jvTopTools.v79nav>#topHome:hover svg.la759HomeSvg{transform:scale(1.07)}
   ['संपर्क व सहायता','Contact & Support','संपर्क व मदत','Contact & Support'],
   ['ऐप प्रेफरेंस','App Preferences','अ‍ॅप प्राधान्ये','App Preferences'],
   ['अपनी पसंद के अनुसार ऐप सेट करें','Customize the app your way','तुमच्या आवडीनुसार अ‍ॅप सेट करा','Customize the app your way'],
-  ['ऐप खोलने पर','Startup Screen','अ‍ॅप उघडल्यावर','Startup Screen'],
-  ['ऐप खुलते ही कौन-सी स्क्रीन दिखे?','Which screen should open at launch?','अ‍ॅप उघडताच कोणती स्क्रीन दिसावी?','Which screen should open at launch?'],
+  ['स्टार्टअप स्क्रीन','Startup Screen','स्टार्टअप स्क्रीन','Startup Screen'],
+  ['भाषा चुनें','Language','भाषा निवडा','Language'],
   ['होम डैशबोर्ड','Home Dashboard','होम डॅशबोर्ड','Home Dashboard'],
   ['पिछली खुली स्क्रीन','Last Opened Screen','मागील उघडलेली स्क्रीन','Last Opened Screen'],
-  ['पसंदीदा भाषा चुनें','Choose preferred language','आवडती भाषा निवडा','Choose preferred language'],
+  ['ज्योतिषी बनें (15-दिन फ्री ट्रायल) · 0% कमीशन →','Join as Astrologer (15-Day Free Trial) · 0% Commission →','ज्योतिषी बना (15-दिवस मोफत चाचणी) · 0% कमिशन →','Join as Astrologer (15-Day Free Trial) · 0% Commission →'],
   ['नोटिफिकेशन प्रेफरेंस','Notification Preferences','सूचना प्राधान्ये','Notification Preferences'],
+  ['ब्राउज़र अलर्ट चालू करें','Enable Browser Alerts','ब्राउझर अलर्ट सुरू करा','Enable Browser Alerts'],
+  ['ब्राउज़र अलर्ट चालू','Browser Alerts On','ब्राउझर अलर्ट सुरू','Browser Alerts On'],
+  ['ब्राउज़र में ब्लॉक','Blocked in Browser','ब्राउझरमध्ये ब्लॉक','Blocked in Browser'],
+  ['टेस्ट अलर्ट','Test Alert','चाचणी अलर्ट','Test Alert'],
+  ['सभी बंद करें','Mute All','सर्व बंद करा','Mute All'],
+  ['उपाय एवं रिमाइंडर','Remedies & Reminders','उपाय व स्मरणपत्रे','Remedies & Reminders'],
+  ['विशेष ज्योतिषीय घटनाएँ','Special Astro Events','विशेष ज्योतिषीय घटना','Special Astro Events'],
+  ['दिन में 1 बार','Once a Day','दिवसातून १ वेळ','Once a Day'],
+  ['दिन में 2 बार','Twice a Day','दिवसातून २ वेळा','Twice a Day'],
+  ['कस्टम समय','Custom Time','कस्टम वेळ','Custom Time'],
+  ['बदलाव पर','On Event Change','बदलावर','On Event Change'],
   ['शांत समय','Quiet Hours','शांत वेळ','Quiet Hours'],
-  ['शुरू','From','सुरुवात','From'],
-  ['समाप्ति','Until','समाप्ती','Until'],
+  ['शुरू समय','From','सुरुवात वेळ','From'],
+  ['समाप्ति समय','Until','समाप्ती वेळ','Until'],
+  ['सभी प्रेफरेंस सहेजें','Save Preferences','सर्व प्राधान्ये जतन करा','Save Preferences'],
+  ['चार्ट एवं गणना इंजन','Chart & Calculation','तक्ता व गणना इंजिन','Chart & Calculation'],
+  ['चार्ट शैली:','Chart Style:','तक्ता शैली:','Chart Style:'],
+  ['उत्तर भारतीय','North Indian','उत्तर भारतीय','North Indian'],
+  ['अयनांश:','Ayanamsa:','अयनांश:','Ayanamsa:'],
+  ['लाहिड़ी (चित्र पक्ष)','Lahiri (Chitra Paksha)','लाहिरी (चित्र पक्ष)','Lahiri (Chitra Paksha)'],
+  ['राशिचक्र:','Zodiac:','राशिचक्र:','Zodiac:'],
+  ['निरयन','Sidereal','निरयन','Sidereal'],
+  ['आपका खाता एवं टूल्स','My Account & Tools','माझे खाते व साधने','My Account & Tools'],
+  ['सहेजी गई कुंडली','Saved Kundali','जतन केलेल्या कुंडल्या','Saved Kundali'],
+  ['परामर्श व मेरे उपाय','Consultation & Remedies','सल्ला व माझे उपाय','Consultation & Remedies'],
+  ['रिपोर्ट व मिलान अनुरोध','Report & Matching Requests','अहवाल व जुळणी विनंत्या','Report & Matching Requests'],
+  ['बैकअप व फ़ॉर्मूला सेटिंग्स','Backup & Formula Settings','बॅकअप व सूत्र सेटिंग्ज','Backup & Formula Settings'],
+  ['फ़ीडबैक एवं सुझाव','Feedback & Suggestions','अभिप्राय व सूचना','Feedback & Suggestions'],
+  ['ईमेल','Email','ईमेल','Email'],
+  ['सुझाव','Suggestion','सूचना','Suggestion'],
+  ['समस्या रिपोर्ट','Bug Report','समस्या अहवाल','Bug Report'],
+  ['नया फ़ीचर','New Feature','नवीन वैशिष्ट्य','New Feature'],
+  ['फ़ीडबैक सहेजें','Save Feedback','अभिप्राय जतन करा','Save Feedback'],
+  ['सहायता एवं गोपनीयता','Help & Privacy','मदत व गोपनीयता','Help & Privacy'],
   ['पूर्ण एक्सेस','Full Access','पूर्ण प्रवेश','Full Access'],
 
   // === Weekdays ===
@@ -12182,123 +12210,127 @@ body>section.lk664Theme .la741HeroBar>button.la748ShareBtn .la750ShareTxt,
  backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important;
 }
 .la764PrefsHeader{
- display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
- padding:14px 16px!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;
+ padding:9px 12px!important;
  background:linear-gradient(135deg,#480912 0%,#781322 55%,#4f0a15 100%)!important;
- border-bottom:2.5px solid #e3b559!important;flex:0 0 auto!important;
+ border-bottom:2px solid #e3b559!important;flex:0 0 auto!important;
 }
-.la764PrefsBrand{display:flex;align-items:center;gap:11px;min-width:0}
-.la764PrefsCrest{width:38px;height:38px;flex:0 0 38px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
-.la764PrefsCrest svg{width:38px!important;height:38px!important;display:block}
-.la764PrefsHeadTxt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.la764PrefsHeadTxt h2{margin:0!important;font-size:18px!important;font-weight:850!important;color:#ffeab5!important;line-height:1.2}
-.la764PrefsHeadTxt small{font-size:12px!important;font-weight:650!important;color:#f5d89e!important}
+.la764PrefsBrand{display:flex;align-items:center;gap:9px;min-width:0}
+.la764PrefsCrest{width:30px;height:30px;flex:0 0 30px;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+.la764PrefsCrest svg{width:30px!important;height:30px!important;display:block}
+.la764PrefsHeadTxt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.la764PrefsHeadTxt h2{margin:0!important;font-size:15.5px!important;font-weight:850!important;color:#ffeab5!important;line-height:1.15}
+.la764PrefsHeadTxt small{font-size:11px!important;font-weight:650!important;color:#f5d89e!important}
 #lal682Settings #la682close{
- width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;
+ width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;
  padding:0!important;margin:0!important;border-radius:999px!important;
  border:1.5px solid rgba(245,203,110,.58)!important;
  background:rgba(255,240,200,.14)!important;color:#ffe9b0!important;
- font-size:21px!important;font-weight:700!important;line-height:1!important;
- display:flex!important;align-items:center;justify-content:center;flex:0 0 34px;
+ font-size:18px!important;font-weight:700!important;line-height:1!important;
+ display:flex!important;align-items:center;justify-content:center;flex:0 0 30px;
  transition:background .15s ease,transform .15s ease;
 }
 #lal682Settings #la682close:hover{background:#ffe5a3!important;color:#520b14!important;transform:rotate(90deg)}
 .la764PrefsBody{
- padding:14px 16px 18px!important;overflow-y:auto!important;flex:1 1 auto!important;
- display:flex;flex-direction:column;gap:12px;
+ padding:8px 10px 10px!important;overflow-y:auto!important;flex:1 1 auto!important;
+ display:flex;flex-direction:column;gap:6px;
 }
 .la764PrefCard{
- background:#ffffff!important;border:1.5px solid #e4c88c!important;border-radius:14px!important;
- padding:13px 14px!important;box-shadow:0 4px 12px rgba(72,9,18,.06)!important;
- display:flex;flex-direction:column;gap:9px;
+ background:#ffffff!important;border:1px solid #e4c88c!important;border-radius:10px!important;
+ padding:7px 9px!important;box-shadow:0 2px 6px rgba(72,9,18,.05)!important;
+ display:flex;flex-direction:column;gap:5px;
 }
-.la764PrefCardHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.la764PrefCardHead{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 #lal682Settings .la764PrefCard h3{
  margin:0!important;padding:0!important;border:0!important;
- font-size:14.5px!important;font-weight:850!important;color:#5a0f1a!important;
+ font-size:13px!important;font-weight:850!important;color:#5a0f1a!important;
 }
 .la764PrefPill{
- display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;
- background:#f8ebd0;border:1px solid #dfc07f;color:#6c1421;font-size:11.5px;font-weight:800;
+ display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;
+ background:#f8ebd0;border:1px solid #dfc07f;color:#6c1421;font-size:11px;font-weight:800;
 }
-#lal682Settings .la764PrefField{display:flex!important;flex-direction:column!important;gap:5px!important;margin:0!important}
-#lal682Settings .la764PrefField>span{font-size:12.5px;font-weight:750;color:#4a3324}
+#lal682Settings .la764PrefField{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0!important;
+}
+#lal682Settings .la764PrefField>span{font-size:12.5px;font-weight:750;color:#4a3324;white-space:nowrap}
+#lal682Settings .la764PrefField>select{flex:1 1 auto!important;max-width:62%!important}
 #lal682Settings.la764RoyalPrefsDialog input,
 #lal682Settings.la764RoyalPrefsDialog select,
 #lal682Settings.la764RoyalPrefsDialog textarea{
- margin:0!important;padding:9px 11px!important;border-radius:9px!important;
- border:1.5px solid #d9be89!important;background:#fffdf9!important;color:#2c1810!important;
- font-size:13.5px!important;font-weight:650!important;
+ margin:0!important;padding:5px 8px!important;border-radius:7px!important;
+ border:1px solid #d9be89!important;background:#fffdf9!important;color:#2c1810!important;
+ font-size:12.5px!important;font-weight:650!important;
 }
 #lal682Settings.la764RoyalPrefsDialog input:focus,
 #lal682Settings.la764RoyalPrefsDialog select:focus,
 #lal682Settings.la764RoyalPrefsDialog textarea:focus{
  outline:2px solid #8a1929!important;border-color:#8a1929!important;
 }
-.la764PrefHint{margin:0!important;font-size:12px!important;line-height:1.45!important;color:#75572e!important;display:block}
-.la764NotifTools{display:flex;flex-wrap:wrap;gap:6px}
+.la764PrefHint{margin:0!important;font-size:11px!important;line-height:1.3!important;color:#75572e!important;display:block}
+.la764NotifTools{display:flex;flex-wrap:wrap;gap:4px}
 #lal682Settings .la764MiniBtn{
- width:auto!important;min-height:34px!important;padding:5px 11px!important;margin:0!important;
- border-radius:9px!important;border:1px solid #d9b872!important;
- background:#fff8ea!important;color:#5a0f1a!important;font-size:12px!important;font-weight:800!important;
+ width:auto!important;min-height:28px!important;padding:3px 8px!important;margin:0!important;
+ border-radius:7px!important;border:1px solid #d9b872!important;
+ background:#fff8ea!important;color:#5a0f1a!important;font-size:11.5px!important;font-weight:800!important;
 }
 #lal682Settings .la764MiniBtn.la764MiniGold{
  background:linear-gradient(135deg,#fff4d6 0%,#f4d68c 100%)!important;border-color:#cfa045!important;
 }
 #lal682Settings .la764MiniBtn:hover{background:#781322!important;color:#fff3d1!important;border-color:#781322!important}
-.la764NotifList{display:flex;flex-direction:column;gap:7px}
+.la764NotifList{display:flex;flex-direction:column;gap:3px}
 .la764NotifRow{
- display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
- padding:8px 10px;border-radius:10px;background:#fffdf7;border:1px solid #eedcb6;
+ display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;
+ padding:4px 7px;border-radius:7px;background:#fffdf7;border:1px solid #eedcb6;
  transition:background .15s ease,border-color .15s ease;
 }
 .la764NotifRow.isOn{background:linear-gradient(135deg,#fffaf0 0%,#f9eed5 100%);border-color:#d8b05f}
-.la764NotifName{font-size:13px;font-weight:800;color:#3d1f14;flex:1 1 130px}
-.la764NotifCtrls{display:flex;align-items:center;gap:6px;flex:1 1 210px}
-.la764NotifCtrls select{flex:1 1 140px!important;padding:6px 8px!important;font-size:12.5px!important}
-.la764NotifTime{width:106px!important;flex:0 0 106px!important;padding:6px 7px!important;font-size:12.5px!important}
+.la764NotifName{font-size:12px;font-weight:800;color:#3d1f14;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.la764NotifCtrls{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.la764NotifCtrls select{min-width:108px!important;padding:3px 6px!important;font-size:11.5px!important}
+.la764NotifTime{width:90px!important;flex:0 0 90px!important;padding:3px 5px!important;font-size:11.5px!important}
 .la764NotifTime[hidden]{display:none!important}
 .la764QuietBox{
- margin-top:4px;padding:10px 12px;border-radius:11px;
- background:#faf2df;border:1px solid #e1c382;display:flex;flex-direction:column;gap:8px;
+ margin-top:2px;padding:6px 8px;border-radius:8px;
+ background:#faf2df;border:1px solid #e1c382;display:flex;flex-direction:column;gap:4px;
 }
-.la764QuietBox strong{font-size:12.5px;color:#5a0f1a}
-.la764QuietGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#lal682Settings .la764QuietGrid label{margin:0!important;display:flex!important;flex-direction:column!important;gap:4px!important}
-#lal682Settings .la764QuietGrid label span{font-size:11.5px;font-weight:750;color:#6c4c24}
-.la764SaveBar{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.la764QuietBox strong{font-size:12px;color:#5a0f1a}
+.la764QuietGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#lal682Settings .la764QuietGrid label{margin:0!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:5px!important}
+#lal682Settings .la764QuietGrid label span{font-size:11px;font-weight:750;color:#6c4c24;white-space:nowrap}
+#lal682Settings .la764QuietGrid label input{flex:1 1 auto!important;min-width:0!important;padding:3px 6px!important;font-size:11.5px!important}
+.la764SaveBar{display:flex;flex-direction:column;gap:4px;align-items:stretch}
 #lal682Settings .la764SaveBtn{
- width:100%!important;min-height:46px!important;padding:10px 16px!important;margin:0!important;
- border-radius:12px!important;border:1.5px solid #f0c368!important;
+ width:100%!important;min-height:36px!important;padding:6px 12px!important;margin:0!important;
+ border-radius:9px!important;border:1.5px solid #f0c368!important;
  background:linear-gradient(135deg,#7c1423 0%,#a61f33 50%,#5d0c18 100%)!important;
- color:#fff6dc!important;font-size:14.5px!important;font-weight:850!important;
- box-shadow:0 6px 18px rgba(108,16,30,.30)!important;
+ color:#fff6dc!important;font-size:13px!important;font-weight:850!important;
+ box-shadow:0 4px 12px rgba(108,16,30,.24)!important;
 }
 #lal682Settings .la764SaveBtn:hover{filter:brightness(1.07)}
-.la764SaveMsg{font-size:12.5px;font-weight:800;color:#156c3a;text-align:center}
+.la764SaveMsg{font-size:11.5px;font-weight:800;color:#156c3a;text-align:center}
 .la764SaveMsg:empty{display:none}
-.la764SpecPills{display:flex;flex-wrap:wrap;gap:6px}
+.la764SpecPills{display:flex;flex-wrap:wrap;gap:4px}
 .la764SpecPills span{
- padding:6px 10px;border-radius:9px;background:#fff8eb;border:1px solid #e5ca91;
- font-size:12px;color:#462818;
+ padding:4px 7px;border-radius:7px;background:#fff8eb;border:1px solid #e5ca91;
+ font-size:11.5px;color:#462818;
 }
 .la764SpecPills b{color:#6e1320}
-#lal682Settings .la682links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+#lal682Settings .la682links{display:grid!important;grid-template-columns:1fr!important;gap:4px!important}
 #lal682Settings .la682links button{
- margin:0!important;padding:10px!important;border-radius:10px!important;
- border:1.5px solid #dfc07f!important;background:linear-gradient(135deg,#fffdf8 0%,#faeed3 100%)!important;
- color:#580e19!important;font-size:12.5px!important;font-weight:800!important;text-align:left!important;
+ margin:0!important;padding:6px 9px!important;border-radius:8px!important;
+ border:1px solid #dfc07f!important;background:linear-gradient(135deg,#fffdf8 0%,#faeed3 100%)!important;
+ color:#580e19!important;font-size:12px!important;font-weight:800!important;text-align:left!important;
 }
 #lal682Settings .la682links button:hover{background:#781322!important;color:#fff4d4!important;border-color:#781322!important}
-.la764FbForm{display:flex;flex-direction:column;gap:8px}
-.la764FbGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.la764FbForm textarea{min-height:76px;resize:vertical}
+.la764FbForm{display:flex;flex-direction:column;gap:5px}
+.la764FbGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.la764FbForm textarea{min-height:44px;resize:vertical}
 #lal682Settings .la764FbSubmit{
- width:100%!important;min-height:40px!important;margin:0!important;border-radius:10px!important;
+ width:100%!important;min-height:34px!important;margin:0!important;border-radius:8px!important;
  border:1.5px solid #cfa045!important;background:linear-gradient(135deg,#fff5da 0%,#f4d892 100%)!important;
- color:#5a0f1a!important;font-size:13px!important;font-weight:850!important;
+ color:#5a0f1a!important;font-size:12px!important;font-weight:850!important;
 }
-.la764PrefHelp p{margin:0!important;font-size:12.5px!important;line-height:1.5!important;color:#4a3324!important}
+.la764PrefHelp p{margin:0!important;font-size:11.5px!important;line-height:1.35!important;color:#4a3324!important}
 
 /* ============================================================================
    E. LIVE IN-APP ROYAL TOAST NOTIFICATIONS (#la764ToastHost)
