@@ -11475,6 +11475,12 @@ body .jvTopTools.v79nav>#topHome:hover svg.la759HomeSvg{transform:scale(1.07)}
   ['आज की तिथि','Today\'s Tithi','आजची तिथी','Today\'s Tithi'],
   ['आज का नक्षत्र','Today\'s Nakshatra','आजचे नक्षत्र','Today\'s Nakshatra'],
   ['चंद्र कक्षा','Moon Kaksha','चंद्र कक्षा','Moon Kaksha'],
+  ['✨ सीधा WhatsApp परामर्श · ज़ीरो कमीशन','✨ Direct WhatsApp Chat · Zero Commission','✨ थेट WhatsApp सल्ला · शून्य कमिशन','✨ Direct WhatsApp Chat · Zero Commission'],
+  ['🔮 लाइव एस्ट्रोलॉजर परामर्श','🔮 Live Astrologer Consultation','🔮 थेट ज्योतिषी सल्ला','🔮 Live Astrologer Consultation'],
+  ['विशेषज्ञ ज्योतिषियों से तुरंत मार्गदर्शन','Instant guidance from verified astrologers','तज्ज्ञ ज्योतिषांकडून त्वरित मार्गदर्शन','Instant guidance from verified astrologers'],
+  ['🔮 सभी एस्ट्रोलॉजर्स देखें →','🔮 View All Astrologers →','🔮 सर्व ज्योतिषी पहा →','🔮 View All Astrologers →'],
+  ['सभी श्रेणी','All Categories','सर्व श्रेणी','All Categories'],
+  ['💬 परामर्श लें','💬 Consult','💬 सल्ला घ्या','💬 Consult'],
 
   // === Weekdays ===
   ['रविवार','Sunday','रविवार','Sunday'],
@@ -13824,7 +13830,7 @@ body>section .makanTradDir{
     const wrap = root.querySelector("#la-role-view-wrap");
     const cloud = window.LAL_CLOUD || {};
     const statusTxt = cloud.admin ? "Admin · पूर्ण एक्सेस" : cloud.premium ? "Premium · सक्रिय" : cloud.signedIn ? "Free प्लान" : "Guest · लॉगिन करें";
-    const sig = getActiveTab() + "|" + statusTxt;
+    const sig = "stacked|" + statusTxt;
     if (!wrap || wrap.dataset.laRoleSig !== sig) {
       renderRoleView(root);
     }
@@ -16243,14 +16249,22 @@ body>section .makanTradDir{
     if (!grid) return;
     const items = filteredList();
     if (!items.length) {
-      grid.innerHTML = '<div style="font-size:12.5px;color:#6f4b2a;padding:8px;">इस श्रेणी में अभी कोई एस्ट्रोलॉजर उपलब्ध नहीं है।</div>';
+      grid.innerHTML = '<div style="font-size:12px;color:#ffeab5;padding:10px;grid-column:1/-1;text-align:center;">इस श्रेणी में अभी कोई एस्ट्रोलॉजर उपलब्ध नहीं है।</div>';
       return;
     }
     const preview = items.slice(0, 4);
-    grid.innerHTML = preview.map((a, idx) => buildCardHtml(a, idx)).join("");
+    grid.innerHTML = preview.map((a, idx) => `
+      <div class="la-ast-pro-btn la-ac-mini-card" data-ac-open="${idx}" role="button" tabindex="0" style="min-height:112px!important;padding:10px 8px!important;gap:5px!important;">
+        <div class="la-ac-mini-av">${esc(a.avatar_emoji || "🧘")}${a.is_online ? '<span class="la-ac-mini-dot" title="ऑनलाइन"></span>' : ''}</div>
+        <strong style="font-size:12px!important;font-weight:850!important;color:#520b14!important;line-height:1.25;">${esc(a.name)}</strong>
+        <small style="font-size:10.5px!important;font-weight:700!important;color:#6e4b2a!important;">${Number(a.experience_years || 5)}+ वर्ष अनुभव</small>
+        <span class="la-ac-mini-cta">💬 परामर्श लें</span>
+      </div>
+    `).join("");
 
     grid.querySelectorAll("[data-ac-open]").forEach(btn => {
       btn.onclick = () => openConsultModal(preview[Number(btn.dataset.acOpen)]);
+      btn.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openConsultModal(preview[Number(btn.dataset.acOpen)]); } };
     });
   }
 
@@ -16433,25 +16447,35 @@ body>section .makanTradDir{
     sec.id = "la-astro-consult-sec";
     sec.setAttribute("aria-label", "Live Astrologer Consultation");
     sec.innerHTML = `
-      <div class="la-ac-offer-banner">
-        <div class="la-ac-offer-left">
-          <strong style="font-size:15.5px;">🔮 लाइव एस्ट्रोलॉजर परामर्श</strong>
-          <span>सीधा WhatsApp संपर्क · ज़ीरो कमीशन · ₹0 / ₹20 / ₹50 से शुरू</span>
+      <style id="la-ac-banner-css">
+        .la-ac-mini-av{position:relative;font-size:24px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+        .la-ac-mini-dot{position:absolute;right:-3px;bottom:-1px;width:9px;height:9px;border-radius:50%;background:#22c55e;border:1.5px solid #fffdf8}
+        .la-ac-mini-cta{display:inline-block;margin-top:2px;padding:3px 9px;border-radius:999px;background:#651d26;color:#fff6dc;font-size:10.5px;font-weight:800}
+        #laAcCatSelect{width:auto!important;margin:0!important;padding:7px 10px!important;border-radius:10px!important;border:1px solid rgba(255,231,173,.55)!important;background:rgba(255,248,230,.15)!important;color:#ffeab5!important;font-size:12px!important;font-weight:800!important;cursor:pointer}
+        #laAcCatSelect option{color:#2c1810;background:#fffdf8}
+      </style>
+      <div id="la-role-panel-banner" class="la-ast-banner" style="background:linear-gradient(135deg,#5a141d 0%,#8c3b14 58%,#6b2016 100%)!important;margin-top:6px;">
+        <div class="la-banner-main">
+          <span class="la-ast-pro-badge">✨ सीधा WhatsApp परामर्श · ज़ीरो कमीशन</span>
+          <h2>🔮 लाइव एस्ट्रोलॉजर परामर्श</h2>
+          <p>विशेषज्ञ ज्योतिषियों से तुरंत मार्गदर्शन</p>
+          <div class="la-ast-cta-row">
+            <button type="button" class="la-ast-dash-btn" id="laAcViewMore">🔮 सभी एस्ट्रोलॉजर्स देखें →</button>
+            <select id="laAcCatSelect" aria-label="श्रेणी चुनें">
+              <option value="all">सभी श्रेणी</option>
+              <option value="free">Free</option>
+              <option value="वैदिक">वैदिक</option>
+              <option value="लाल किताब">लाल किताब</option>
+              <option value="वास्तु">वास्तु</option>
+              <option value="अंकशास्त्र">अंकशास्त्र</option>
+              <option value="टैरो">टैरो</option>
+              <option value="रेकी">रेकी</option>
+              <option value="KP">KP</option>
+            </select>
+          </div>
         </div>
+        <div class="la-ac-grid la-ast-pro-grid" style="margin:0!important;"></div>
       </div>
-      <div class="la-ac-filters">
-        <button type="button" class="la-ac-chip isActive" data-ac-flt="all">सभी</button>
-        <button type="button" class="la-ac-chip" data-ac-flt="free">Free</button>
-        <button type="button" class="la-ac-chip" data-ac-flt="वैदिक">वैदिक</button>
-        <button type="button" class="la-ac-chip" data-ac-flt="लाल किताब">लाल किताब</button>
-        <button type="button" class="la-ac-chip" data-ac-flt="वास्तु">वास्तु</button>
-        <button type="button" class="la-ac-chip" data-ac-flt="अंकशास्त्र">अंकशास्त्र</button>
-        <button type="button" class="la-ac-chip" data-ac-flt="टैरो">टैरो</button>
-        <button type="button" class="la-ac-chip" data-ac-flt="रेकी">रेकी</button>
-        <button type="button" class="la-ac-chip" data-ac-flt="KP">KP</button>
-      </div>
-      <div class="la-ac-grid"></div>
-      <div class="la-sec-more-row" style="margin-top:8px;margin-bottom:0;"><button type="button" class="la-sec-more-btn" id="laAcViewMore">और देखें →</button></div>
     `;
     wrap.insertAdjacentElement("afterend", sec);
 
@@ -16496,13 +16520,13 @@ body>section .makanTradDir{
 
     window.laOpenJoinAstroModal = () => openJoinModal(sec);
     sec.querySelector("#laAcViewMore").onclick = openAllAstrologersModal;
-    sec.querySelectorAll("[data-ac-flt]").forEach(btn => {
-      btn.onclick = () => {
-        activeFilter = btn.dataset.acFlt;
-        sec.querySelectorAll("[data-ac-flt]").forEach(b => b.classList.toggle("isActive", b === btn));
+    const catSel = sec.querySelector("#laAcCatSelect");
+    if (catSel) {
+      catSel.onchange = () => {
+        activeFilter = catSel.value;
         renderCards(sec);
       };
-    });
+    }
 
     renderCards(sec);
     fetchAstrologers(sec);
