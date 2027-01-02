@@ -10423,27 +10423,27 @@ function settings(){
  const permState=('Notification' in window)?Notification.permission:'unsupported';
  const permLabel=permState==='granted'?'✓ Browser Alerts चालू हैं':permState==='denied'?'⚠️ Browser में Blocked':'🔔 Browser Alert चालू करें';
  const fbCount=(()=>{try{return JSON.parse(localStorage.getItem('lal682feedback')||'[]').length;}catch(_){return 0;}})();
- d.innerHTML=`<header class="la764PrefsHeader"><div class="la764PrefsBrand"><span class="la764PrefsCrest" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M22 4H42V10H54V22H60V42H54V54H42V60H22V54H10V42H4V22H10V10H22Z" fill="#520b14" stroke="#f5cb6e" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 18V46M18 32H46M32 18H43M46 32V43M32 46H21M18 32V21" stroke="#ffe7a6" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="25" r="2.4" fill="#ffd269"/><circle cx="39" cy="25" r="2.4" fill="#ffd269"/><circle cx="39" cy="39" r="2.4" fill="#ffd269"/><circle cx="25" cy="39" r="2.4" fill="#ffd269"/></svg></span><div class="la764PrefsHeadTxt"><h2>ऐप प्रेफरेंस · Settings</h2><small>LalAstro V7.41 · अपनी पसंद के अनुसार ऐप सेट करें</small></div></div><button type="button" id="la682close" aria-label="Close">×</button></header>
+ d.innerHTML=`<header class="la764PrefsHeader"><div class="la764PrefsBrand"><span class="la764PrefsCrest" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M22 4H42V10H54V22H60V42H54V54H42V60H22V54H10V42H4V22H10V10H22Z" fill="#520b14" stroke="#f5cb6e" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 18V46M18 32H46M32 18H43M46 32V43M32 46H21M18 32V21" stroke="#ffe7a6" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="25" r="2.4" fill="#ffd269"/><circle cx="39" cy="25" r="2.4" fill="#ffd269"/><circle cx="39" cy="39" r="2.4" fill="#ffd269"/><circle cx="25" cy="39" r="2.4" fill="#ffd269"/></svg></span><div class="la764PrefsHeadTxt"><h2>ऐप प्रेफरेंस</h2><small>अपनी पसंद के अनुसार ऐप सेट करें</small></div></div><button type="button" id="la682close" aria-label="Close">×</button></header>
 <div class="la764PrefsBody">
  <section class="la764PrefCard">
-  <div class="la764PrefCardHead"><h3>🚀 ऐप खोलने पर (Startup Screen)</h3></div>
+  <div class="la764PrefCardHead"><h3>🚀 ऐप खोलने पर</h3></div>
   <label class="la764PrefField"><span>ऐप खुलते ही कौन-सी स्क्रीन दिखे?</span>
    <select id="la682start">
-    <option value="home">🏠 होम डैशबोर्ड (Home Dashboard)</option>
-    <option value="smart79">✦ स्मार्ट डैशबोर्ड (Smart Astro Dashboard)</option>
-    <option value="birth">◈ वैदिक जन्म कुंडली (Vedic Birth Chart)</option>
-    <option value="red">📕 लाल किताब कुंडली (Lal Kitab Chart)</option>
-    <option value="prashna">🧭 प्रश्न कुंडली (Prashna Kundali)</option>
-    <option value="panchang">📅 दैनिक पंचांग (Daily Panchang)</option>
-    <option value="last">↩️ पिछली खुली स्क्रीन (Last Opened Screen)</option>
+    <option value="home">🏠 होम डैशबोर्ड</option>
+    <option value="smart79">✦ स्मार्ट डैशबोर्ड</option>
+    <option value="birth">◈ वैदिक जन्म कुंडली</option>
+    <option value="red">📕 लाल किताब कुंडली</option>
+    <option value="prashna">🧭 प्रश्न कुंडली</option>
+    <option value="panchang">📅 दैनिक पंचांग</option>
+    <option value="last">↩️ पिछली खुली स्क्रीन</option>
    </select>
   </label>
   <small id="la764LastInfo" class="la764PrefHint"></small>
  </section>
 
  <section class="la764PrefCard">
-  <div class="la764PrefCardHead"><h3>🌐 भाषा · App Language</h3></div>
-  <label class="la764PrefField"><span>पसंदीदा भाषा चुनें (तुरंत पूरी ऐप अनुवादित होगी)</span>
+  <div class="la764PrefCardHead"><h3>🌐 भाषा</h3></div>
+  <label class="la764PrefField"><span>पसंदीदा भाषा चुनें</span>
    <select id="la682lang">${['हिंदी','English','मराठी'].map(x=>`<option value="${x}">${x}</option>`).join('')}</select>
   </label>
  </section>
@@ -10455,21 +10455,21 @@ function settings(){
  </section>
 
  <section class="la764PrefCard">
-  <div class="la764PrefCardHead"><h3>🔔 नोटिफिकेशन प्रेफरेंस (Notification Preferences)</h3><span id="la764NotifCount" class="la764PrefPill">0 सक्रिय</span></div>
-  <p class="la764PrefHint">ऐप खुले रहने पर निर्धारित समय पर स्मार्ट अलर्ट व रिमाइंडर दिखेंगे। नीचे Browser Alert अनुमति देने पर ब्राउज़र नोटिफिकेशन भी मिलेगा।</p>
+  <div class="la764PrefCardHead"><h3>🔔 नोटिफिकेशन प्रेफरेंस</h3><span id="la764NotifCount" class="la764PrefPill">0 सक्रिय</span></div>
+  <p class="la764PrefHint">ऐप खुले रहने पर निर्धारित समय पर स्मार्ट अलर्ट व रिमाइंडर दिखेंगे।</p>
   <div class="la764NotifTools">
    <button type="button" id="la764ReqPerm" class="la764MiniBtn">${permLabel}</button>
    <button type="button" id="la764TestNotif" class="la764MiniBtn la764MiniGold">🧪 टेस्ट अलर्ट</button>
    <button type="button" id="la764MuteAll" class="la764MiniBtn">🔇 सभी बंद करें</button>
   </div>
   <div class="la764NotifList">
-   ${topics.map((t,i)=>`<div class="la764NotifRow" data-not-row="${i}"><span class="la764NotifName">${t}</span><div class="la764NotifCtrls"><select data-not="${i}" aria-label="${t}"><option value="Never">बंद (Never)</option><option value="Once a Day">दिन में 1 बार (Once a Day)</option><option value="Twice a Day">दिन में 2 बार (Twice a Day)</option><option value="Custom Time">कस्टम समय (Custom Time)</option><option value="On Event Change">बदलाव पर (On Event Change)</option></select><input type="time" data-time="${i}" aria-label="${t} Custom time" class="la764NotifTime"></div></div>`).join('')}
+   ${topics.map((t,i)=>`<div class="la764NotifRow" data-not-row="${i}"><span class="la764NotifName">${t}</span><div class="la764NotifCtrls"><select data-not="${i}" aria-label="${t}"><option value="Never">बंद</option><option value="Once a Day">दिन में 1 बार</option><option value="Twice a Day">दिन में 2 बार</option><option value="Custom Time">कस्टम समय</option><option value="On Event Change">बदलाव पर</option></select><input type="time" data-time="${i}" aria-label="${t} Custom time" class="la764NotifTime"></div></div>`).join('')}
   </div>
   <div class="la764QuietBox">
-   <strong>🌙 शांत समय (Quiet Hours — इस दौरान अलर्ट नहीं आएँगे)</strong>
+   <strong>🌙 शांत समय</strong>
    <div class="la764QuietGrid">
-    <label><span>शुरू (From)</span><input type="time" id="la682from"></label>
-    <label><span>समाप्ति (Until)</span><input type="time" id="la682until"></label>
+    <label><span>शुरू</span><input type="time" id="la682from"></label>
+    <label><span>समाप्ति</span><input type="time" id="la682until"></label>
    </div>
    <small id="la764QuietState" class="la764PrefHint"></small>
   </div>
@@ -11404,6 +11404,17 @@ body .jvTopTools.v79nav>#topHome:hover svg.la759HomeSvg{transform:scale(1.07)}
   ['गोपनीयता नीति','Privacy Policy','गोपनीयता धोरण','Privacy Policy'],
   ['नियम व शर्तें','Terms & Conditions','नियम व अटी','Terms & Conditions'],
   ['संपर्क व सहायता','Contact & Support','संपर्क व मदत','Contact & Support'],
+  ['ऐप प्रेफरेंस','App Preferences','अ‍ॅप प्राधान्ये','App Preferences'],
+  ['अपनी पसंद के अनुसार ऐप सेट करें','Customize the app your way','तुमच्या आवडीनुसार अ‍ॅप सेट करा','Customize the app your way'],
+  ['ऐप खोलने पर','Startup Screen','अ‍ॅप उघडल्यावर','Startup Screen'],
+  ['ऐप खुलते ही कौन-सी स्क्रीन दिखे?','Which screen should open at launch?','अ‍ॅप उघडताच कोणती स्क्रीन दिसावी?','Which screen should open at launch?'],
+  ['होम डैशबोर्ड','Home Dashboard','होम डॅशबोर्ड','Home Dashboard'],
+  ['पिछली खुली स्क्रीन','Last Opened Screen','मागील उघडलेली स्क्रीन','Last Opened Screen'],
+  ['पसंदीदा भाषा चुनें','Choose preferred language','आवडती भाषा निवडा','Choose preferred language'],
+  ['नोटिफिकेशन प्रेफरेंस','Notification Preferences','सूचना प्राधान्ये','Notification Preferences'],
+  ['शांत समय','Quiet Hours','शांत वेळ','Quiet Hours'],
+  ['शुरू','From','सुरुवात','From'],
+  ['समाप्ति','Until','समाप्ती','Until'],
   ['पूर्ण एक्सेस','Full Access','पूर्ण प्रवेश','Full Access'],
 
   // === Weekdays ===
@@ -16357,11 +16368,11 @@ body>section .makanTradDir{
       ft.setAttribute("role", "contentinfo");
       ft.style.cssText = "margin:14px auto 6px!important;padding:10px 14px!important;border-radius:12px!important;border:1px solid #e2cfa9!important;background:#fffdf8!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:10px!important;font-size:11.5px!important;color:#5c4632!important;";
       ft.innerHTML = `
-        <div style="flex:1 1 260px;"><strong>⚠️ अस्वीकरण:</strong> ज्योतिषीय परामर्श एवं उपाय केवल आध्यात्मिक व शैक्षणिक मार्गदर्शन हेतु हैं।</div>
+        <div style="flex:1 1 260px;"><strong>अस्वीकरण:</strong> ज्योतिषीय परामर्श एवं उपाय केवल आध्यात्मिक व शैक्षणिक मार्गदर्शन हेतु हैं।</div>
         <div style="display:flex!important;gap:8px!important;flex-wrap:wrap!important;align-items:center!important;flex-direction:row!important;">
-          <button type="button" class="la-ac-chip" data-la-legal="privacy" style="width:auto!important;display:inline-flex!important;flex:0 0 auto!important;margin:0!important;padding:4px 10px!important;">🔒 गोपनीयता नीति</button>
-          <button type="button" class="la-ac-chip" data-la-legal="terms" style="width:auto!important;display:inline-flex!important;flex:0 0 auto!important;margin:0!important;padding:4px 10px!important;">📜 नियम व शर्तें</button>
-          <button type="button" class="la-ac-chip" data-la-legal="contact" style="width:auto!important;display:inline-flex!important;flex:0 0 auto!important;margin:0!important;padding:4px 10px!important;">📞 संपर्क व सहायता</button>
+          <button type="button" class="la-ac-chip" data-la-legal="privacy" style="width:auto!important;display:inline-flex!important;flex:0 0 auto!important;margin:0!important;padding:4px 10px!important;">गोपनीयता नीति</button>
+          <button type="button" class="la-ac-chip" data-la-legal="terms" style="width:auto!important;display:inline-flex!important;flex:0 0 auto!important;margin:0!important;padding:4px 10px!important;">नियम व शर्तें</button>
+          <button type="button" class="la-ac-chip" data-la-legal="contact" style="width:auto!important;display:inline-flex!important;flex:0 0 auto!important;margin:0!important;padding:4px 10px!important;">संपर्क व सहायता</button>
         </div>
       `;
       home.appendChild(ft);
