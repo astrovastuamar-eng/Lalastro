@@ -15061,7 +15061,8 @@ body>section .makanTradDir{
   }
   body>section :is(.la741HeroBar,.vg653Switch.la741HeroBar),
   body>section.la741UnifiedSec>:is(.jvHero,.gcHero,.exHead) :is(.la741HeroBar,.vg653Switch.la741HeroBar),
-  body>section.la741CtxSec>:is(.jvHero,.gcHero,.exHead) :is(.la741HeroBar,.vg653Switch.la741HeroBar) {
+  body>section.la741CtxSec>:is(.jvHero,.gcHero,.exHead) :is(.la741HeroBar,.vg653Switch.la741HeroBar),
+  body>section#exModule.la741UnifiedSec>.exHead #la741KpHeroBar {
     display: flex !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
@@ -15074,7 +15075,8 @@ body>section .makanTradDir{
   @media (max-width: 719px) {
     body>section :is(.la741HeroBar,.vg653Switch.la741HeroBar),
     body>section.la741UnifiedSec>:is(.jvHero,.gcHero,.exHead) :is(.la741HeroBar,.vg653Switch.la741HeroBar),
-    body>section.la741CtxSec>:is(.jvHero,.gcHero,.exHead) :is(.la741HeroBar,.vg653Switch.la741HeroBar) {
+    body>section.la741CtxSec>:is(.jvHero,.gcHero,.exHead) :is(.la741HeroBar,.vg653Switch.la741HeroBar),
+    body>section#exModule.la741UnifiedSec>.exHead #la741KpHeroBar {
       width: 100% !important;
     }
   }
@@ -15082,14 +15084,18 @@ body>section .makanTradDir{
     display: contents !important;
   }
   body>section :is(.la741HeroBar,.vg653Switch.la741HeroBar) .la741CtxPill,
-  body>section.la741UnifiedSec>:is(.jvHero,.gcHero,.exHead) :is(.la741HeroBar,.vg653Switch.la741HeroBar) :is(#vg653Birth,#vg653Prashna,#lk663Birth,#lk663Prashna,#kp741Birth,#kp741Prashna):not([hidden]) {
+  body>section.la741UnifiedSec>:is(.jvHero,.gcHero,.exHead) :is(.la741HeroBar,.vg653Switch.la741HeroBar) :is(#vg653Birth,#vg653Prashna,#lk663Birth,#lk663Prashna,#kp741Birth,#kp741Prashna):not([hidden]),
+  body>section#exModule.la741UnifiedSec>.exHead #la741KpHeroBar :is(#kp741Birth,#kp741Prashna)[aria-pressed="true"]:not([hidden]),
+  body>section#exModule.la741UnifiedSec>.exHead #la741KpHeroBar :is(#kp741Birth,#kp741Prashna)[aria-pressed="false"]:not([hidden]) {
+    order: 1 !important;
     display: flex !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
     justify-content: space-between !important;
     gap: 6px !important;
-    flex: 1 1 auto !important;
+    flex: 1 1 0% !important;
     width: auto !important;
+    max-width: none !important;
     min-width: 0 !important;
     min-height: 34px !important;
     padding: 4px 10px !important;
@@ -15209,6 +15215,47 @@ body>section .makanTradDir{
     .la741HeroBar .la741BarName { font-size: 11.5px !important; }
     .la741HeroBar .la741BarTime { font-size: 10px !important; padding: 1.5px 5px !important; }
     .la741HeroBar .la741OptToggleBtn:not([hidden]) { font-size: 11px !important; padding: 4px 7px !important; }
+  }
+  #la741AnalysisBar,
+  .la741InlineBar.la741AnalysisBar {
+    padding: 6px 8px !important;
+    gap: 5px !important;
+    margin-bottom: 8px !important;
+    border-radius: 10px !important;
+  }
+  #la741AnalysisBar .la741AnalysisChkRow,
+  #la741AnalysisBar .la741PanchPrefs,
+  .la741PanchPrefs {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+  }
+  #la741AnalysisBar .la741ChkPill,
+  #la741AnalysisBar .la741PanchPrefs label,
+  .la741PanchPrefs .la741ChkPill,
+  #jvaOut .ds656Right .la741ChkPill,
+  #la741KpAnalysisBar .la741ChkPill {
+    flex: 1 1 auto !important;
+    min-height: 27px !important;
+    padding: 3px 8px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    border-radius: 7px !important;
+    gap: 4px !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+  }
+  #la741AnalysisBar .la741ChkIcon,
+  #la741AnalysisBar .la741ChkIcon svg {
+    width: 13px !important;
+    height: 13px !important;
+  }
+  #la741AnalysisBar input[type="checkbox"],
+  .la741PanchPrefs input[type="checkbox"] {
+    width: 13px !important;
+    height: 13px !important;
+    margin: 0 !important;
   }
   #vg655Dialog .vg655Choice {
     display: grid !important;
