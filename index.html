@@ -3957,26 +3957,26 @@ function la741SyncHeroBar(prashnaBtn,birthBtn,changeBtn,editBtn,nowBtn,locBtn){
  const fullStamp=(master.base||'').replace('T',' ');
  const birthStamp=fullStamp.endsWith(':00')?fullStamp.slice(0,16):fullStamp;
  if(birth){
-  const label='Janm Kundali'+(sel?.birthName?' · '+sel.birthName:'');
-  birthBtn.innerHTML='<span class="la741BarMain"><span class="la741BarDot" aria-hidden="true">◈</span><strong class="la741BarName">'+la741Esc(label)+'</strong></span>'+(birthStamp?'<span class="la741BarTime">◷ '+la741Esc(birthStamp)+'</span>':'');
-  birthBtn.title=label+(fullStamp?' · '+fullStamp:'');
-  prashnaBtn.innerHTML='<span class="la741BarSwitch">Prashna Kundali</span>';
-  prashnaBtn.title='Switch to Prashna Kundali';
+  const label='Janm'+(sel?.birthName?' · '+sel.birthName:' Kundali');
+  birthBtn.innerHTML='<span class="la741BarMain"><span class="la741BarDot" aria-hidden="true">◈</span><strong class="la741BarName">'+la741Esc(label)+'</strong></span>'+(birthStamp?'<span class="la741BarTime">◷ '+la741Esc(birthStamp)+'</span>':'')+'<span class="la741BarCaret" aria-hidden="true">▾</span>';
+  birthBtn.title=label+(fullStamp?' · '+fullStamp:'')+' (Click to switch or edit Kundali / Prashna)';
+  birthBtn.hidden=false;
+  prashnaBtn.hidden=true;
  }else{
-  prashnaBtn.innerHTML='<span class="la741BarMain"><span class="la741BarDot" aria-hidden="true">◈</span><strong class="la741BarName">Prashna Kundali</strong></span>'+(fullStamp?'<span class="la741BarTime">◷ '+la741Esc(fullStamp)+'</span>':'');
-  prashnaBtn.title='Prashna Kundali'+(fullStamp?' · '+fullStamp:'');
-  const alt=sel?((sel.birthName||'Janm')+' Kundali'):'＋ Add Janm Kundali';
-  birthBtn.innerHTML='<span class="la741BarSwitch">'+la741Esc(alt)+'</span>';
-  birthBtn.title=sel?('Switch to '+alt):'Add or select Janm Kundali';
+  prashnaBtn.innerHTML='<span class="la741BarMain"><span class="la741BarDot" aria-hidden="true">◈</span><strong class="la741BarName">Prashna Kundali</strong></span>'+(fullStamp?'<span class="la741BarTime">◷ '+la741Esc(fullStamp)+'</span>':'')+'<span class="la741BarCaret" aria-hidden="true">▾</span>';
+  prashnaBtn.title='Prashna Kundali'+(fullStamp?' · '+fullStamp:'')+' (Click to switch or edit Kundali / Prashna)';
+  prashnaBtn.hidden=false;
+  birthBtn.hidden=true;
  }
  birthBtn.setAttribute('aria-pressed',String(birth));
  prashnaBtn.setAttribute('aria-pressed',String(!birth));
- if(nowBtn)nowBtn.hidden=birth;
- if(locBtn)locBtn.hidden=birth;
+ if(nowBtn)nowBtn.hidden=true;
+ if(locBtn)locBtn.hidden=true;
  if(changeBtn)changeBtn.hidden=true;
- if(editBtn){editBtn.hidden=false;editBtn.title='Edit, switch or add Janm Kundali';editBtn.setAttribute('aria-label','Edit, switch or add Janm Kundali');}
+ if(editBtn)editBtn.hidden=true;
 }
 function la741OpenVedicFromPill(){
+ if(typeof vg655Open==='function'){vg655Open('stay');return;}
  if(window.la702Allow&&!window.la702Allow('individual'))return;
  if(activeChartContext()?.mode==='birth')openKundaliPane(0);
  else openKundaliWorkspace();
@@ -3988,13 +3988,13 @@ function la741FillCtxPill(btn){
  if(p?.chart&&p.base){
   const fullStamp=(p.base||'').replace('T',' ');
   const stamp=p.mode==='birth'&&fullStamp.endsWith(':00')?fullStamp.slice(0,16):fullStamp;
-  const lbl=p.mode==='prashna'?'Prashna Kundali':('Janm Kundali'+(p.birthName?' · '+p.birthName:''));
-  btn.innerHTML='<span class="la741BarMain"><span class="la741BarDot" aria-hidden="true">◈</span><strong class="la741BarName">'+la741Esc(lbl)+'</strong></span>'+(stamp?'<span class="la741BarTime">◷ '+la741Esc(stamp)+'</span>':'');
-  btn.title=lbl+(fullStamp?' · '+fullStamp:'')+' (Click to open Vedic Kundali)';
+  const lbl=p.mode==='prashna'?'Prashna Kundali':('Janm'+(p.birthName?' · '+p.birthName:' Kundali'));
+  btn.innerHTML='<span class="la741BarMain"><span class="la741BarDot" aria-hidden="true">◈</span><strong class="la741BarName">'+la741Esc(lbl)+'</strong></span>'+(stamp?'<span class="la741BarTime">◷ '+la741Esc(stamp)+'</span>':'')+'<span class="la741BarCaret" aria-hidden="true">▾</span>';
+  btn.title=lbl+(fullStamp?' · '+fullStamp:'')+' (Click to switch or edit Kundali / Prashna)';
   btn.hidden=false;
  }else{
-  btn.innerHTML='<span class="la741BarMain"><span class="la741BarDot" aria-hidden="true">◈</span><strong class="la741BarName">Open Vedic Kundali</strong></span>';
-  btn.title='Click to open Vedic Kundali';
+  btn.innerHTML='<span class="la741BarMain"><span class="la741BarDot" aria-hidden="true">◈</span><strong class="la741BarName">Select Kundali / Prashna</strong></span><span class="la741BarCaret" aria-hidden="true">▾</span>';
+  btn.title='Click to select Kundali or Prashna';
   btn.hidden=false;
  }
 }
@@ -4042,9 +4042,9 @@ function vg653Sync(){
  if(!birth){$('vg653Date').value=master.base;$('vg653Zone').textContent='';}
  $('vg653Error').hidden=true;$('refreshPerson').hidden=true;$('editPerson').hidden=true;
 }
-$('vg653Birth').onclick=()=>{if(!selectedBirthContext())vg655Open();else if(master.mode!=='birth')openKundaliPane(0);};
-$('vg655Change').onclick=()=>vg655Open();$('lal677VedicEdit').onclick=()=>vg655Open('individual');
-$('vg653Prashna').onclick=()=>{if(master.mode!=='prashna')openPrashna();};
+$('vg653Birth').onclick=()=>vg655Open('stay');
+$('vg655Change').onclick=()=>vg655Open('stay');$('lal677VedicEdit').onclick=()=>vg655Open('stay');
+$('vg653Prashna').onclick=()=>vg655Open('stay');
 function vg653ApplyTime(now=false){
  if(master.mode!=='prashna')return;
  try{
@@ -4055,26 +4055,36 @@ function vg653ApplyTime(now=false){
 }
 $('vg653Apply').onclick=()=>vg653ApplyTime();$('vg653Now').onclick=$('la741VedicNow').onclick=()=>{vg653ApplyTime(true);const b=$('la741VedicNow');if(b){b.classList.remove('la741Flash');void b.offsetWidth;b.classList.add('la741Flash');}};
 $('vg653Place').onclick=$('la741VedicLoc').onclick=()=>edit('prashna');
-const vg655Dialog=el('dialog','<div class="vg655ModalHead"><strong>Janm Kundali</strong><button type="button" id="vg655Close" aria-label="Close">×</button></div><div class="vg655Choice" role="group" aria-label="Birth chart options"><button type="button" id="la741EditCurrent" hidden>✎ Edit Current</button><button type="button" id="vg655Saved">Saved Kundali</button><button type="button" id="vg655New">＋ New Kundali</button></div><div id="vg655SavedPanel" hidden><label>Search saved kundali<input type="search" id="vg655Search" placeholder="Search by name"></label><div id="vg655Records"></div></div><div id="vg655Form"></div>',document.body);
+function la765RerenderCurrentPage(){
+ const k=window.la699Route||currentTool();
+ if(typeof la741SyncAllHeroBars==='function')la741SyncAllHeroBars();
+ if(k==='individual'){vg649Selection=null;vg649Key='';vg653Sync();vg649Render(master.chart);}
+ else if(k&&tools[k]?.[1])tools[k][1]();
+ else if(k&&k!=='home')go(k);
+}
+const vg655Dialog=el('dialog','<div class="vg655ModalHead"><strong>Kundali &amp; Prashna</strong><button type="button" id="vg655Close" aria-label="Close">×</button></div><div class="vg655Choice" role="group" aria-label="Kundali options"><button type="button" id="la765SwitchPrashna">◈ Prashna Kundali</button><button type="button" id="la741EditCurrent" hidden>✎ Edit Current</button><button type="button" id="vg655Saved">Saved Kundali</button><button type="button" id="vg655New">＋ New Kundali</button></div><div id="la765PrashnaBar" class="la765PrashnaBar" hidden><button type="button" id="la765PrashnaNow">↺ Current Time</button><button type="button" id="la765PrashnaLoc">📍 Location &amp; Time</button></div><div id="vg655SavedPanel" hidden><label>Search saved kundali<input type="search" id="vg655Search" placeholder="Search by name"></label><div id="vg655Records"></div></div><div id="vg655Form"></div>',document.body);
 vg655Dialog.id='vg655Dialog';
 const lal677EditBar=el('div','<button type="button" id="lal677Back">‹ Saved Kundali</button><small>Changes update the existing saved chart.</small>',vg655Dialog);lal677EditBar.id='lal677EditBar';lal677EditBar.hidden=true;$('vg655Form').before(lal677EditBar);$('lal677Back').onclick=()=>vg655Mode(true);
 const vg655EntryHome=document.createComment('Birth form original location');entry.before(vg655EntryHome);
 function vg655Close(){if(vg655Dialog.open)vg655Dialog.close();entry.hidden=true;vg655EntryHome.after(entry);}
-function la741SyncModalTabs(activeTab){const hasCur=lal677SelectedIndex()>=0;$('la741EditCurrent').hidden=!hasCur;$('la741EditCurrent').setAttribute('aria-pressed',String(activeTab==='edit'));$('vg655Saved').setAttribute('aria-pressed',String(activeTab==='saved'));$('vg655New').setAttribute('aria-pressed',String(activeTab==='new'));}
+function la741SyncModalTabs(activeTab){const hasCur=lal677SelectedIndex()>=0;$('la741EditCurrent').hidden=!hasCur;$('la741EditCurrent').setAttribute('aria-pressed',String(activeTab==='edit'));$('vg655Saved').setAttribute('aria-pressed',String(activeTab==='saved'));$('vg655New').setAttribute('aria-pressed',String(activeTab==='new'));const isPr=master.mode==='prashna';$('la765SwitchPrashna').setAttribute('aria-pressed',String(isPr));$('la765PrashnaBar').hidden=!isPr;}
 function vg655Records(){const host=$('vg655Records');host.replaceChildren();const q=$('vg655Search').value.trim().toLowerCase();records.forEach((r,i)=>{if(!r.name.toLowerCase().includes(q))return;const row=el('div','',host);row.className='lal677Record';const b=el('button','',row);b.type='button';b.className='lal677Open';el('strong','',b).textContent=r.name;el('small','',b).textContent=r.date+' · '+r.time;if(lal677SelectedIndex()===i){const badge=el('span','Selected',b);badge.className='lal677Selected';}b.onclick=()=>openRecord(i);const actions=el('div','',row);actions.className='lal677Actions';const e=el('button','✎ Edit',actions);e.type='button';e.setAttribute('aria-label','Edit '+r.name);e.onclick=()=>lal677EditRecord(i);const d=el('button','Delete',actions);d.type='button';d.setAttribute('aria-label','Delete '+r.name);d.className='lal677Delete';d.onclick=()=>lal677Delete(i);});if(!host.children.length)el('p','No matching saved kundali.',host);}
-function vg655Mode(saved){la741SyncModalTabs(saved?'saved':'new');$('vg655SavedPanel').hidden=!saved;$('vg655Form').hidden=saved;$('lal677EditBar').hidden=true;vg655Dialog.querySelector('.vg655ModalHead strong').textContent='Janm Kundali';if(saved){entry.hidden=true;vg655Records();}else edit('birth');}
+function vg655Mode(saved){la741SyncModalTabs(saved?'saved':'new');$('vg655SavedPanel').hidden=!saved;$('vg655Form').hidden=saved;$('lal677EditBar').hidden=true;vg655Dialog.querySelector('.vg655ModalHead strong').textContent='Kundali & Prashna';if(saved){entry.hidden=true;vg655Records();}else edit('birth');}
 function lal677EditRecord(i){if(!records[i])return;la741SyncModalTabs(i===lal677SelectedIndex()?'edit':'saved');$('vg655SavedPanel').hidden=true;$('vg655Form').hidden=false;$('lal677EditBar').hidden=false;vg655Dialog.querySelector('.vg655ModalHead strong').textContent='Edit Saved Kundali';edit('birth',i);}
 function lal677EditSelected(destination){const i=lal677SelectedIndex();if(i<0){vg655Open(destination);return;}vg655Open(destination);lal677EditRecord(i);}
-function vg655Open(destination='individual'){vg655Dialog.classList.toggle('lk664Theme',destination==='red');cancelPendingBirth();if(destination==='red')afterProfile=()=>go('red');else if(destination==='kp')afterProfile=()=>tools.kp?.[1]?.();$('vg655Search').value='';$('vg655Form').append(entry);vg655Dialog.showModal();vg655Mode(records.length>0);}
+function vg655Open(destination='stay'){vg655Dialog.classList.toggle('lk664Theme',destination==='red'||(window.la699Route||currentTool())==='red');cancelPendingBirth();if(destination==='stay')afterProfile=la765RerenderCurrentPage;else if(destination==='red')afterProfile=()=>go('red');else if(destination==='kp')afterProfile=()=>tools.kp?.[1]?.();$('vg655Search').value='';$('vg655Form').append(entry);vg655Dialog.showModal();vg655Mode(records.length>0);}
+$('la765SwitchPrashna').onclick=()=>{try{if(master.mode!=='prashna'){active=-1;explicitPrashna=true;usePr();}vg655Close();la765RerenderCurrentPage();}catch(e){alert(e.message);}};
+$('la765PrashnaNow').onclick=()=>{try{const at=validateDateTime(prWall(Date.now(),master.tz));updateMaster('prashna',at,master.lat,master.lon,master.tz,master.node);explicitPrashna=true;vg655Close();la765RerenderCurrentPage();}catch(e){alert(e.message);}};
+$('la765PrashnaLoc').onclick=()=>{afterProfile=la765RerenderCurrentPage;$('vg655SavedPanel').hidden=true;$('vg655Form').hidden=false;$('lal677EditBar').hidden=true;vg655Dialog.querySelector('.vg655ModalHead strong').textContent='Prashna Location & Time';edit('prashna');};
 $('vg655Close').onclick=()=>{cancelPendingBirth();vg655Close();};vg655Dialog.addEventListener('cancel',e=>{e.preventDefault();cancelPendingBirth();vg655Close();});$('la741EditCurrent').onclick=()=>{const i=lal677SelectedIndex();if(i>=0)lal677EditRecord(i);};$('vg655New').onclick=()=>vg655Mode(false);$('vg655Saved').onclick=()=>vg655Mode(true);$('vg655Search').oninput=vg655Records;
 
 const lk663Controls=el('div',`<div class="vg653Switch la741HeroBar" role="group" aria-label="Lal Kitab Kundali mode"><button id="lk663Prashna" type="button">Prashna Kundali</button><button id="la741LalNow" class="la741PrashnaAct la741PrashnaNow" type="button" title="Refresh Prashna Kundali to current time" hidden>↺ Current Time</button><button id="la741LalLoc" class="la741PrashnaAct la741PrashnaLoc" type="button" title="Change Prashna location or custom date &amp; time" hidden>📍 Location</button><div class="vg655BirthTab"><button id="lk663Birth" type="button">＋ Add Janm Kundali</button><button id="lk663Change" type="button" aria-label="Change birth chart" title="Change birth chart" hidden>↻</button><button id="lal677LalEdit" class="lal677Pencil" type="button" title="Edit, switch or add Janm Kundali" aria-label="Edit, switch or add Janm Kundali">✎</button></div></div><div id="lk663Time" hidden><div class="vg653TimeGrid"><label>Prashna date &amp; time<input id="lk663Date" type="datetime-local" step="1"></label><button type="button" id="lk663Apply">Apply</button><button type="button" id="lk663Now">Current Time</button><button type="button" id="lk663Place">Location</button></div><small id="lk663Zone"></small><p id="lk663Error" role="alert" hidden></p></div>`,redBook);
 lk663Controls.id='lk663Controls';$('lalBirthView').before(lk663Controls);
 redBook.classList.add('la741UnifiedSec');
 redBook.querySelector('.jvHero').append(lk663Controls.querySelector('.vg653Switch'));
-$('lk663Prashna').onclick=()=>{if(master.mode!=='prashna'){try{active=-1;explicitPrashna=true;usePr();go('red');}catch(e){alert(e.message);}}};
-$('lk663Birth').onclick=()=>{if(!selectedBirthContext())vg655Open('red');else if(master.mode!=='birth'&&activateSelectedBirth())go('red');};
-$('lk663Change').onclick=()=>vg655Open('red');$('lal677LalEdit').onclick=()=>vg655Open('red');
+$('lk663Prashna').onclick=()=>vg655Open('stay');
+$('lk663Birth').onclick=()=>vg655Open('stay');
+$('lk663Change').onclick=()=>vg655Open('stay');$('lal677LalEdit').onclick=()=>vg655Open('stay');
 function lk663Apply(now=false){if(master.mode!=='prashna')return;try{const at=validateDateTime(now?prWall(Date.now(),master.tz):$('lk663Date').value);updateMaster('prashna',at,master.lat,master.lon,master.tz,master.node);explicitPrashna=true;go('red');}catch(e){$('lk663Error').textContent=e.message;$('lk663Error').hidden=false;}}
 $('lk663Apply').onclick=()=>lk663Apply();$('lk663Now').onclick=$('la741LalNow').onclick=()=>{lk663Apply(true);const b=$('la741LalNow');if(b){b.classList.remove('la741Flash');void b.offsetWidth;b.classList.add('la741Flash');}};$('lk663Place').onclick=$('la741LalLoc').onclick=()=>edit('prashna');
 vg649Division.add(new Option('Vedic Chandra Kundali','moon'));
@@ -5183,11 +5193,11 @@ window.jvExtensionBridge={context:()=>({...master,birthName:master.mode==='prash
  const dir=document.createElement('div');dir.id='jv608HomeDirectory';$('jvTiles').after(dir);updateToolMenus(currentPage);},
  open(k){go(k,false,true);},back(k){if(['lkChandra','makan','arsaDay'].includes(k))go(activeChartContext()?'lal':'red');else if(k==='kp'||k==='vastuHit')openKundaliWorkspace();else if(k==='vastuChakra')openAllTools();else if(['muh','cal','grahGochar'].includes(k))go('panchang');else openAllTools();},
  syncHeroBars(){if(typeof la741SyncAllHeroBars==='function')la741SyncAllHeroBars();},
- kpBirth(){if(!selectedBirthContext())vg655Open('kp');else if(master.mode!=='birth'&&activateSelectedBirth()){explicitPrashna=false;tools.kp?.[1]?.();}},
- kpPrashna(){if(master.mode!=='prashna'){try{active=-1;explicitPrashna=true;usePr();tools.kp?.[1]?.();}catch(e){alert(e.message);}}},
+ kpBirth(){vg655Open('stay');},
+ kpPrashna(){vg655Open('stay');},
  kpNow(){if(master.mode!=='prashna')return;try{const at=validateDateTime(prWall(Date.now(),master.tz));updateMaster('prashna',at,master.lat,master.lon,master.tz,master.node);explicitPrashna=true;updateProfileButton();tools.kp?.[1]?.();}catch(e){alert(e.message);}},
  kpLocation(){edit('prashna');},
- kpEdit(){vg655Open('kp');}
+ kpEdit(){vg655Open('stay');}
 };
 
 // V7.9 unified navigation — presentation and existing action routing only.
@@ -14964,6 +14974,109 @@ body>section .makanTradDir{
   }
 })();
 </script>
+<style id="la765CompactHeroBarStyle">
+  body>section.la741UnifiedSec>:is(.jvHero,.gcHero,.exHead),
+  body>section.la741CtxSec>:is(.jvHero,.gcHero,.exHead) {
+    gap: 6px !important;
+  }
+  .la741HeroBar,
+  .vg653Switch.la741HeroBar {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 4px 6px !important;
+    min-height: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  .la741HeroBar .vg655BirthTab {
+    display: contents !important;
+  }
+  .la741HeroBar .la741CtxPill,
+  .la741HeroBar :is(#vg653Birth,#vg653Prashna,#lk663Birth,#lk663Prashna,#kp741Birth,#kp741Prashna):not([hidden]) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+    flex: 1 1 auto !important;
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 34px !important;
+    padding: 4px 10px !important;
+    margin: 0 !important;
+    border-radius: 9px !important;
+    overflow: hidden !important;
+    cursor: pointer !important;
+  }
+  .la741HeroBar .la741BarMain {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden !important;
+  }
+  .la741HeroBar .la741BarName {
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    font-size: 12.5px !important;
+    line-height: 1.2 !important;
+  }
+  .la741HeroBar .la741BarTime {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    font-size: 10.8px !important;
+    padding: 2px 6px !important;
+    border-radius: 6px !important;
+    line-height: 1.2 !important;
+  }
+  .la741HeroBar .la741BarCaret {
+    flex: 0 0 auto !important;
+    font-size: 11px !important;
+    opacity: .85 !important;
+    margin-left: 1px !important;
+  }
+  .la741HeroBar .la741OptToggleBtn:not([hidden]) {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    min-height: 34px !important;
+    padding: 4px 9px !important;
+    font-size: 11.5px !important;
+  }
+  @media (max-width: 480px) {
+    .la741HeroBar .la741BarName { font-size: 11.5px !important; }
+    .la741HeroBar .la741BarTime { font-size: 10px !important; padding: 1.5px 5px !important; }
+    .la741HeroBar .la741OptToggleBtn:not([hidden]) { font-size: 11px !important; padding: 4px 7px !important; }
+  }
+  #vg655Dialog .vg655Choice {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+  }
+  #vg655Dialog .la765PrashnaBar {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 6px !important;
+    margin: 0 0 10px !important;
+    padding: 7px !important;
+    border-radius: 10px !important;
+    background: #f5f8fa !important;
+    border: 1px solid #d0dce3 !important;
+  }
+  #vg655Dialog .la765PrashnaBar[hidden] { display: none !important; }
+  #vg655Dialog .la765PrashnaBar button {
+    min-height: 36px !important;
+    padding: 6px 8px !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    border-radius: 8px !important;
+    margin: 0 !important;
+  }
+</style>
 <style id="la-aspects-css">
   .la741InlineBar.la741ChartBar {
     padding: 6px 8px !important;
