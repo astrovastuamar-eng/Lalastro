@@ -4190,9 +4190,11 @@ function vg649Render(d){
   const baseStr=(ctxMeta.base||master.base||'').replace('T',' ');
   const [mDate='—',mTimeRaw='—']=baseStr.split(' ');
   const mTime=mTimeRaw.endsWith(':00')&&ctxMeta.mode==='birth'?mTimeRaw.slice(0,5):mTimeRaw;
-  const mZone=ctxMeta.tz||master.tz||'—';
-  const mPlace=(ctxMeta.place||$('place')?.value||'').trim()||(Number.isFinite(ctxMeta.lat)&&Number.isFinite(ctxMeta.lon)?`${ctxMeta.lat.toFixed(2)}°, ${ctxMeta.lon.toFixed(2)}°`:'—');
-  outHtml+=`<div id="la765KundaliMetaCard" class="la765KundaliMetaCard" aria-label="Selected Kundali Details"><div class="la765KundaliMetaItem"><small>Date</small><strong title="${la741Esc(mDate)}">${la741Esc(mDate)}</strong></div><div class="la765KundaliMetaItem"><small>Time</small><strong title="${la741Esc(mTime)}">${la741Esc(mTime)}</strong></div><div class="la765KundaliMetaItem"><small>Time Zone</small><strong title="${la741Esc(mZone)}">${la741Esc(mZone)}</strong></div><div class="la765KundaliMetaItem"><small>Place</small><strong title="${la741Esc(mPlace)}">${la741Esc(mPlace)}</strong></div></div>`;
+  const placeSel=$('place');
+  const optMatch=placeSel?[...placeSel.options].find(o=>{const [la,lo]=String(o.value||'').split(',').map(Number);return Number.isFinite(la)&&Number.isFinite(lo)&&Math.abs(la-+ctxMeta.lat)<0.03&&Math.abs(lo-+ctxMeta.lon)<0.03;}):null;
+  const rawPlace=(ctxMeta.mode==='birth'?(ctxMeta.place||birthProfile?.place):ctxMeta.place)||optMatch?.textContent?.trim()||(placeSel?.value&&placeSel.selectedOptions?.[0]?.textContent?.trim())||'';
+  const mPlace=rawPlace||(Number.isFinite(ctxMeta.lat)&&Number.isFinite(ctxMeta.lon)?`${ctxMeta.lat.toFixed(2)}°, ${ctxMeta.lon.toFixed(2)}°`:'—');
+  outHtml+=`<div id="la765KundaliMetaCard" class="la765KundaliMetaCard" aria-label="Selected Kundali Details"><div class="la765KundaliMetaItem"><small>Date</small><strong title="${la741Esc(mDate)}">${la741Esc(mDate)}</strong></div><div class="la765KundaliMetaItem"><small>Time</small><strong title="${la741Esc(mTime)}">${la741Esc(mTime)}</strong></div><div class="la765KundaliMetaItem isPlace"><small>Place</small><strong title="${la741Esc(mPlace)}">${la741Esc(mPlace)}</strong></div></div>`;
  }
  if(showPanchang){
    const L=window.la741Labels||{birthPanchang:'Birth Panchang',prashnaPanchang:'Prashna Panchang',viewMore:'View Detailed Panchang ›'};
@@ -14433,12 +14435,12 @@ body>section .makanTradDir{
 <style id="la-birth-modal-polish">
   #vg655Dialog {
     border: 1.5px solid #c99b32 !important;
-    border-radius: 16px !important;
+    border-radius: 14px !important;
     background: #fffdf8 !important;
     box-shadow: 0 18px 48px rgba(20, 38, 52, 0.28) !important;
-    max-width: min(560px, 94vw) !important;
+    max-width: min(500px, 94vw) !important;
     width: 100% !important;
-    padding: 18px !important;
+    padding: 12px 14px !important;
   }
   #vg655Dialog::backdrop {
     background: rgba(16, 33, 46, 0.62) !important;
@@ -14446,14 +14448,14 @@ body>section .makanTradDir{
   }
   #vg655Dialog .vg655ModalHead strong {
     color: #701522 !important;
-    font-size: 19px !important;
+    font-size: 16.5px !important;
     font-weight: 850 !important;
   }
   #vg655Dialog #vg655Form section {
     border: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
-    padding: 4px 0 0 !important;
+    padding: 2px 0 0 !important;
     margin: 0 !important;
   }
   #vg655Dialog #vg655Form .jvHero {
@@ -14462,27 +14464,31 @@ body>section .makanTradDir{
   #vg655Dialog #vg655Form .grid {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 12px !important;
+    gap: 8px !important;
   }
-  @media (max-width: 520px) {
+  @media (max-width: 440px) {
     #vg655Dialog #vg655Form .grid {
       grid-template-columns: 1fr !important;
+      gap: 6px !important;
     }
   }
   #vg655Dialog #nameLabel,
   #vg655Dialog #genderLabel {
     display: block;
-    margin-bottom: 10px;
-    font-size: 12px;
+    margin-bottom: 6px;
+    font-size: 11.5px;
     font-weight: 700;
     color: #5b4319;
   }
-  #vg655Dialog #personName {
-    margin-top: 4px;
-    border-radius: 10px !important;
+  #vg655Dialog #personName,
+  #vg655Dialog #vg655Form :is(input, select) {
+    margin-top: 3px;
+    border-radius: 8px !important;
     border: 1.5px solid #d4b87c !important;
     background: #fff !important;
-    padding: 10px 12px !important;
+    padding: 6px 9px !important;
+    min-height: 35px !important;
+    font-size: 13px !important;
   }
   .la-gender-pills {
     display: flex;
@@ -15106,10 +15112,10 @@ body>section .makanTradDir{
   }
   .la765KundaliMetaCard {
     display: grid !important;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    grid-template-columns: minmax(0, .9fr) minmax(0, .8fr) minmax(0, 1.3fr) !important;
     gap: 6px !important;
     margin: 0 0 10px !important;
-    padding: 8px 10px !important;
+    padding: 7px 9px !important;
     border-radius: 10px !important;
     border: 1px solid #dcc1b2 !important;
     background: linear-gradient(180deg, #fffdf9 0%, #fbf3ee 100%) !important;
@@ -15143,7 +15149,10 @@ body>section .makanTradDir{
     .la765KundaliMetaCard {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
       gap: 5px !important;
-      padding: 7px !important;
+      padding: 6px !important;
+    }
+    .la765KundaliMetaItem.isPlace {
+      grid-column: 1 / -1 !important;
     }
   }
   .la741HeroBar .la741OptToggleBtn:not([hidden]) {
