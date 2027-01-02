@@ -3444,11 +3444,10 @@ function lk660Choice(host,labels,onChange,selected=0){
   second.value=String(selected===0?1:0);
   host.classList.add('la712LalPair');
   chartBarA=document.createElement('div');chartBarA.className='la741InlineBar la741ChartBar la741LalChartBar';chartBarA.style.order='0';
-  chartBarA.innerHTML='<div class="la741ChkRow la741ChartChkRow la741TwoCol" role="group" aria-label="Chart view"><label class="la741ChkPill"><input type="checkbox" class="la741PairSingle"><span>Single View</span></label><label class="la741ChkPill"><input type="checkbox" class="la741PairDual"><span>Dual View</span></label></div><div class="la741SelectRow la741OneCol"></div><div class="la741HiddenBridge" hidden></div>';
+  chartBarA.innerHTML='<div class="la741ChkRow la741ChartChkRow" role="group" aria-label="Chart view"><label class="la741ChkPill"><input type="checkbox" class="la741PairDual"><span>Dual View</span></label></div><div class="la741SelectRow la741OneCol"></div><div class="la741HiddenBridge" hidden></div>';
   chartBarA.querySelector('.la741SelectRow').append(select);
   chartBarA.querySelector('.la741HiddenBridge').append(view);
   host.prepend(chartBarA);
-  chkSingle=chartBarA.querySelector('.la741PairSingle');
   chkDual=chartBarA.querySelector('.la741PairDual');
   chartBarB=document.createElement('div');chartBarB.className='la741InlineBar la741ChartBarB la741LalChartBarB';
   chartBarB.style.order='11';
@@ -3463,8 +3462,7 @@ function lk660Choice(host,labels,onChange,selected=0){
  function syncViewPills(){
   if(!view)return;
   const dual=view.value==='dual';
-  chkSingle.checked=!dual;chkDual.checked=dual;
-  chkSingle.parentElement.classList.toggle('isChecked',!dual);
+  chkDual.checked=dual;
   chkDual.parentElement.classList.toggle('isChecked',dual);
  }
  function show(i){
@@ -3493,7 +3491,6 @@ function lk660Choice(host,labels,onChange,selected=0){
  }
  select.onchange=()=>show(select.value);
  if(view){
-  chkSingle.addEventListener('change',()=>{view.value='single';la712Save('lal.pair.view','single');show(select.value);});
   chkDual.addEventListener('change',()=>{const isDual=chkDual.checked;view.value=isDual?'dual':'single';la712Save('lal.pair.view',view.value);show(select.value);});
   closeDual.addEventListener('click',()=>{view.value='single';la712Save('lal.pair.view','single');show(select.value);});
   view.addEventListener('change',()=>show(select.value));
@@ -3851,7 +3848,7 @@ vg649Division.setAttribute('aria-label','Varga Chart');vg649Division.title='Varg
 vg649Asc.setAttribute('aria-label','Ascendant');vg649Asc.title='Ascendant';
 la712Ar.value='all';vg649Ar.hidden=true;
 const la741ChartBar=document.createElement('div');la741ChartBar.id='la741ChartBar';la741ChartBar.className='la741InlineBar la741ChartBar';
-la741ChartBar.innerHTML='<div class="la741ChkRow la741ChartChkRow" role="group" aria-label="Chart view and Arudha"><label class="la741ChkPill"><input type="checkbox" id="la741ViewSingle"><span>Single View</span></label><label class="la741ChkPill"><input type="checkbox" id="la741ViewDual"><span>Dual View</span></label><label class="la741ChkPill la741ChkArudha"><input type="checkbox" id="la741ChkArudha" checked><span>Arudha</span></label></div><div class="la741SelectRow" id="la741ChartSelectRow"></div><div class="la741HiddenBridge" hidden></div>';
+la741ChartBar.innerHTML='<div class="la741ChkRow la741ChartChkRow" role="group" aria-label="Chart view and Arudha"><label class="la741ChkPill"><input type="checkbox" id="la741ViewDual"><span>Dual View</span></label><label class="la741ChkPill la741ChkArudha"><input type="checkbox" id="la741ChkArudha" checked><span>Arudha</span></label></div><div class="la741SelectRow" id="la741ChartSelectRow"></div><div class="la741HiddenBridge" hidden></div>';
 la741ChartBar.querySelector('#la741ChartSelectRow').append(vg649Division,vg649Asc);
 la741ChartBar.querySelector('.la741HiddenBridge').append(la712VedicView,la712Ar,vg649Ar);
 vg649Chart.before(la741ChartBar);
@@ -3879,17 +3876,17 @@ $('vg649Details').before(la741KarakaCtrlHold);
 la741KarakaCtrlHold.append($('vg650KarakaControl'));
 vg649Right.prepend(la741AnalysisBar);
 
-const la741ViewSingle=$('la741ViewSingle'),la741ViewDual=$('la741ViewDual'),la741ChkArudha=$('la741ChkArudha'),la741ChkArudhaB=$('la741ChkArudhaB'),la741CloseDual=$('la741CloseDual');
+const la741ViewDual=$('la741ViewDual'),la741ChkArudha=$('la741ChkArudha'),la741ChkArudhaB=$('la741ChkArudhaB'),la741CloseDual=$('la741CloseDual');
 const la741ChkPanchang=$('la741ChkPanchang'),la741ChkKaraka=$('la741ChkKaraka'),la741LblPanchang=$('la741LblPanchang'),la741LblKaraka=$('la741LblKaraka');
 
 function la741SyncPillClass(inp){if(inp&&inp.parentElement)inp.parentElement.classList.toggle('isChecked',!!inp.checked);}
 function la741SyncChartToggles(){
  const dual=la712VedicView.value==='dual';
  const arAllowed=la712Access('individual.arudha');
- la741ViewSingle.checked=!dual;la741ViewDual.checked=dual;
+ la741ViewDual.checked=dual;
  la741ChkArudha.checked=arAllowed&&la712Ar.value!=='off';la741ChkArudha.disabled=!arAllowed;
  la741ChkArudhaB.checked=arAllowed&&la712ArB.value!=='off';la741ChkArudhaB.disabled=!arAllowed;
- for(const c of [la741ViewSingle,la741ViewDual,la741ChkArudha,la741ChkArudhaB])la741SyncPillClass(c);
+ for(const c of [la741ViewDual,la741ChkArudha,la741ChkArudhaB])la741SyncPillClass(c);
  const src=dual?la712AnalysisSource.value:'a';
  const tag2=$('la741Chart2Badge');
  const div1=vg649Division.value==='moon'?'Chandra':'D'+vg649Division.value;
@@ -3924,17 +3921,13 @@ function la741SetAnalysisMode(m){
  else{la741ChkPanchang.checked=stP==='free';la741ChkKaraka.checked=false;}
  la741SyncAnalysisSummary();
 }
-la741ViewSingle.addEventListener('change',()=>{
- la741ViewSingle.checked=true;la741ViewDual.checked=false;
- la712VedicView.value='single';la712Save('vedic.view','single');la712AnalysisSource.value='a';la741SyncChartToggles();
-});
 la741ViewDual.addEventListener('change',()=>{
  const isDual=la741ViewDual.checked;
- la741ViewSingle.checked=!isDual;la712VedicView.value=isDual?'dual':'single';
+ la712VedicView.value=isDual?'dual':'single';
  la712Save('vedic.view',la712VedicView.value);if(!isDual)la712AnalysisSource.value='a';la741SyncChartToggles();
 });
 la741CloseDual.addEventListener('click',()=>{
- la741ViewSingle.checked=true;la741ViewDual.checked=false;
+ la741ViewDual.checked=false;
  la712VedicView.value='single';la712Save('vedic.view','single');la712AnalysisSource.value='a';
  la741SyncChartToggles();vg649Selection=null;vg649Key='';refresh();
 });
@@ -6140,7 +6133,7 @@ function ds656Render(out,d,b,a,ps,asof,fmt,hit){
  ascB.setAttribute('aria-label','Chart 2 Ascendant');ascB.title='Chart 2 Ascendant';
  ascA.value=prefs.ascA;ascB.value=prefs.ascB;arA.value=prefs.arA;arB.value=prefs.arB;
  const ctrl=document.createElement('div');ctrl.id='la741DashaBarA';ctrl.className='la741InlineBar la741ChartBar';
- ctrl.innerHTML='<div class="la741ChkRow la741ChartChkRow" role="group" aria-label="Chart view and Arudha"><label class="la741ChkPill"><input type="checkbox" id="la741DsSingle"><span>Single View</span></label><label class="la741ChkPill"><input type="checkbox" id="la741DsDual"><span>Dual View</span></label><label class="la741ChkPill la741ChkArudha"><input type="checkbox" id="la741DsArA"><span>Arudha</span></label></div><div class="la741SelectRow" id="la741DsSelRowA"></div><div class="la741HiddenBridge" hidden></div>';
+ ctrl.innerHTML='<div class="la741ChkRow la741ChartChkRow" role="group" aria-label="Chart view and Arudha"><label class="la741ChkPill"><input type="checkbox" id="la741DsDual"><span>Dual View</span></label><label class="la741ChkPill la741ChkArudha"><input type="checkbox" id="la741DsArA"><span>Arudha</span></label></div><div class="la741SelectRow" id="la741DsSelRowA"></div><div class="la741HiddenBridge" hidden></div>';
  ctrl.querySelector('#la741DsSelRowA').append(primary,ascA);
  ctrl.querySelector('.la741HiddenBridge').append(layout,arA);
  left.prepend(ctrl);
@@ -6152,21 +6145,20 @@ function ds656Render(out,d,b,a,ps,asof,fmt,hit){
  secondControls.querySelector('.la741HiddenBridge').append(arB);
  const secondChart=document.createElement('div');secondChart.className='jvaChart ds656Chart';
  secondWrap.append(secondControls,secondChart);baseChart.after(secondWrap);right.classList.add('la712Sticky');
- const dsSingle=$id('la741DsSingle'),dsDual=$id('la741DsDual'),dsArA=$id('la741DsArA'),dsArB=$id('la741DsArB'),dsClose=$id('la741DsCloseDual'),dsBadge2=$id('la741DsChart2Badge');
+ const dsDual=$id('la741DsDual'),dsArA=$id('la741DsArA'),dsArB=$id('la741DsArB'),dsClose=$id('la741DsCloseDual'),dsBadge2=$id('la741DsChart2Badge');
  const syncDisabled=()=>{
   const arAllowed=ui.allowed('individual.arudha'),dual=layout.value==='dual';
   ascA.disabled=primary.value==='moon'||!ui.allowed('individual.settings');
   ascB.disabled=second.value==='moon'||!ui.allowed('individual.settings');
   arA.disabled=arB.disabled=!arAllowed;
-  dsSingle.checked=!dual;dsDual.checked=dual;
+  dsDual.checked=dual;
   dsArA.disabled=!arAllowed;dsArA.checked=arAllowed&&arA.value!=='off';
   dsArB.disabled=!arAllowed;dsArB.checked=arAllowed&&arB.value!=='off';
-  for(const c of [dsSingle,dsDual,dsArA,dsArB]){c.parentElement.classList.toggle('isChecked',!!c.checked&&!c.disabled);c.parentElement.classList.toggle('isDisabled',!!c.disabled);}
+  for(const c of [dsDual,dsArA,dsArB]){c.parentElement.classList.toggle('isChecked',!!c.checked&&!c.disabled);c.parentElement.classList.toggle('isDisabled',!!c.disabled);}
   if(dsBadge2){const lbl=chartOptions.find(x=>x[0]===second.value)?.[1]||'Chart 2';dsBadge2.textContent='Chart 2 · '+lbl;}
  };
  function refreshCharts(){syncDisabled();secondWrap.hidden=layout.value!=='dual';out.querySelector('.ds656Workspace').classList.toggle('la712Dual',!secondWrap.hidden);baseChart.innerHTML=dashaGraphic(primary.value,ascA.value,arA.value);secondChart.innerHTML=secondWrap.hidden?'':dashaGraphic(second.value,ascB.value,arB.value);}
  const saveDashaView=v=>{try{localStorage.setItem('la712.dasha.'+mode+'.view',v);}catch(_){}};
- dsSingle.addEventListener('change',()=>{layout.value='single';saveDashaView('single');refreshCharts();});
  dsDual.addEventListener('change',()=>{const isDual=dsDual.checked;layout.value=isDual?'dual':'single';saveDashaView(layout.value);refreshCharts();});
  dsClose.addEventListener('click',()=>{layout.value='single';saveDashaView('single');refreshCharts();});
  dsArA.addEventListener('change',()=>{arA.value=dsArA.checked?'all':'off';prefs.arA=arA.value;refreshCharts();});
@@ -6994,7 +6986,7 @@ function renderKpPanel(out){
  // Left Chart Inline Control Bar (mirrors Janm Kundali: Single/Dual View + smart Arudha + label-free dropdowns)
  view.previousElementSibling?.remove();
  const chartBarA=document.createElement('div');chartBarA.id='la741KpChartBar';chartBarA.className='la741InlineBar la741ChartBar';
- chartBarA.innerHTML='<div class="la741ChkRow la741ChartChkRow" role="group" aria-label="Chart view and Arudha"><label class="la741ChkPill"><input type="checkbox" id="la741KpSingle"><span>Single View</span></label><label class="la741ChkPill"><input type="checkbox" id="la741KpDual"><span>Dual View</span></label><label class="la741ChkPill la741ChkArudha" id="la741KpArLblA"><input type="checkbox" id="la741KpArA"><span>Arudha</span></label></div><div class="la741SelectRow" id="la741KpSelRowA"></div><div class="la741HiddenBridge" hidden></div>';
+ chartBarA.innerHTML='<div class="la741ChkRow la741ChartChkRow" role="group" aria-label="Chart view and Arudha"><label class="la741ChkPill"><input type="checkbox" id="la741KpDual"><span>Dual View</span></label><label class="la741ChkPill la741ChkArudha" id="la741KpArLblA"><input type="checkbox" id="la741KpArA"><span>Arudha</span></label></div><div class="la741SelectRow" id="la741KpSelRowA"></div><div class="la741HiddenBridge" hidden></div>';
  chartBarA.querySelector('#la741KpSelRowA').append(view,ascA);
  chartBarA.querySelector('.la741HiddenBridge').append(layout,arA);
  chart.before(chartBarA);
@@ -7017,7 +7009,7 @@ function renderKpPanel(out){
  rightPanel.prepend(analysisBar);
  rightPanel.classList.add('la712Sticky');
 
- const chkSingle=E('la741KpSingle'),chkDual=E('la741KpDual'),chkArA=E('la741KpArA'),chkArB=E('la741KpArB'),lblArA=E('la741KpArLblA'),lblArB=E('la741KpArLblB'),btnCloseDual=E('la741KpCloseDual'),badge2=E('la741KpChart2Badge');
+ const chkDual=E('la741KpDual'),chkArA=E('la741KpArA'),chkArB=E('la741KpArB'),lblArA=E('la741KpArLblA'),lblArB=E('la741KpArLblB'),btnCloseDual=E('la741KpCloseDual'),badge2=E('la741KpChart2Badge');
  const secChecks=[...analysisBar.querySelectorAll('input[data-kp-sec]')];
  let arPrefA=true,arPrefB=true;
 
@@ -7026,7 +7018,7 @@ function renderKpPanel(out){
   const dual=layout.value==='dual';
   const arAllowed=ui.allowed('individual.arudha');
   const rashiA=Number(view.value)>=2,rashiB=Number(second.value)>=2;
-  chkSingle.checked=!dual;chkDual.checked=dual;
+  chkDual.checked=dual;
   chkArA.disabled=!rashiA||!arAllowed;
   chkArA.checked=rashiA&&arAllowed&&arPrefA;
   arA.value=chkArA.checked?'all':'off';
@@ -7038,7 +7030,7 @@ function renderKpPanel(out){
   lblArB.title=!arAllowed?'Arudha is locked':(!rashiB?'Arudha applies to D1 / D9 Rashi charts':'Toggle Arudha Padas on Chart 2');
   ascB.title=rashiB?'Select Chart 2 Ascendant':'Custom Ascendant applies to D1 / D9 Rashi charts';
   if(badge2){const shortChart=['Placidus','भाव चलित','D1','D9'][Number(second.value)]||'Chart 2';badge2.textContent='Chart 2 · '+shortChart;}
-  for(const c of [chkSingle,chkDual,chkArA,chkArB])syncPill(c);
+  for(const c of [chkDual,chkArA,chkArB])syncPill(c);
  }
  function renderOne(target,pick,asc,ar){
   const index=Number(pick.value),[label,description,drawChart]=views[index];
@@ -7063,9 +7055,8 @@ function renderKpPanel(out){
   renderOne(chart,view,ascA,arA);
   if(!groupB.hidden)renderOne(chartB,second,ascB,arB);else chartB.replaceChildren();
  }
- chkSingle.addEventListener('change',()=>{chkSingle.checked=true;chkDual.checked=false;layout.value='single';layout.dispatchEvent(new Event('change'));});
- chkDual.addEventListener('change',()=>{const isDual=chkDual.checked;chkSingle.checked=!isDual;layout.value=isDual?'dual':'single';layout.dispatchEvent(new Event('change'));});
- btnCloseDual.addEventListener('click',()=>{chkSingle.checked=true;chkDual.checked=false;layout.value='single';layout.dispatchEvent(new Event('change'));});
+ chkDual.addEventListener('change',()=>{const isDual=chkDual.checked;layout.value=isDual?'dual':'single';layout.dispatchEvent(new Event('change'));});
+ btnCloseDual.addEventListener('click',()=>{chkDual.checked=false;layout.value='single';layout.dispatchEvent(new Event('change'));});
  chkArA.addEventListener('change',()=>{if(chkArA.disabled)return;arPrefA=chkArA.checked;showChart();});
  chkArB.addEventListener('change',()=>{if(chkArB.disabled)return;arPrefB=chkArB.checked;showChart();});
  for(const n of [layout,view,second,ascA,arA,ascB,arB])n.addEventListener('change',showChart);
@@ -14947,21 +14938,43 @@ body>section .makanTradDir{
 })();
 </script>
 <style id="la-aspects-css">
-  #vg651Host .la741ChartChkRow {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 6px !important;
+  .la741InlineBar.la741ChartBar {
+    padding: 6px 8px !important;
+    gap: 5px !important;
+    margin-bottom: 7px !important;
+    border-radius: 10px !important;
   }
-  #vg651Host .la741AdvChartRow {
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 6px !important;
-    margin-top: 6px;
+  .la741InlineBar.la741ChartBar .la741ChartChkRow {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 4px !important;
   }
-  @media (max-width: 460px) {
-    #vg651Host .la741AdvChartRow {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    }
+  .la741InlineBar.la741ChartBar .la741ChkPill {
+    flex: 1 1 auto !important;
+    min-height: 26px !important;
+    padding: 3px 7px !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    border-radius: 7px !important;
+    justify-content: center !important;
+    white-space: nowrap !important;
+    gap: 4px !important;
+  }
+  .la741InlineBar.la741ChartBar .la741ChkPill input[type="checkbox"] {
+    width: 13px !important;
+    height: 13px !important;
+    margin: 0 !important;
+  }
+  .la741InlineBar.la741ChartBar .la741SelectRow {
+    gap: 5px !important;
+  }
+  .la741InlineBar.la741ChartBar .la741SelectRow select {
+    min-height: 30px !important;
+    height: 30px !important;
+    padding: 3px 7px !important;
+    font-size: 11.5px !important;
+    border-radius: 7px !important;
   }
   #laChartAspPanel {
     margin: 0 0 10px;
@@ -15283,13 +15296,7 @@ body>section .makanTradDir{
   function mountChartAspectToggles() {
     const chartBar = document.getElementById("la741ChartBar");
     const row = chartBar ? chartBar.querySelector(".la741ChartChkRow") : null;
-    if (row && !document.getElementById("la741AdvChartRow")) {
-      const advRow = document.createElement("div");
-      advRow.id = "la741AdvChartRow";
-      advRow.className = "la741ChkRow la741AdvChartRow";
-      advRow.setAttribute("role", "group");
-      advRow.setAttribute("aria-label", "Advanced chart overlays");
-
+    if (row && !document.getElementById("la741ChkPlanetAsp")) {
       const lblP = document.createElement("label");
       lblP.className = "la741ChkPill";
       lblP.id = "la741LblPlanetAsp";
@@ -15298,13 +15305,15 @@ body>section .makanTradDir{
       lblS.className = "la741ChkPill";
       lblS.id = "la741LblSignAsp";
       lblS.innerHTML = '<input type="checkbox" id="la741ChkSignAsp"><span>♈ Sign Aspect</span>';
-      advRow.append(lblP, lblS);
 
       const arudhaInp = document.getElementById("la741ChkArudha");
       const arudhaLbl = arudhaInp ? arudhaInp.closest("label") : null;
-      if (arudhaLbl) advRow.append(arudhaLbl);
-
-      row.insertAdjacentElement("afterend", advRow);
+      if (arudhaLbl) {
+        row.insertBefore(lblP, arudhaLbl);
+        row.insertBefore(lblS, arudhaLbl);
+      } else {
+        row.append(lblP, lblS);
+      }
 
       const chkP = lblP.querySelector("#la741ChkPlanetAsp");
       const chkS = lblS.querySelector("#la741ChkSignAsp");
@@ -15539,21 +15548,25 @@ body>section .makanTradDir{
           getData: () => getChartFromSvg("#jvaOut .ds656Chart") || getActiveDivChart()
         };
         configs.push(cfg);
-        if (!dsBar.querySelector("#laDsAdvRow_" + mode)) {
-          const oldAdv = dsBar.querySelector("[id^='laDsAdvRow_']");
-          if (oldAdv) oldAdv.remove();
+        if (!dsBar.querySelector("#laChkP_" + cfg.id) && !dsBar.querySelector("#laChkS_" + cfg.id)) {
           const row = dsBar.querySelector(".la741ChartChkRow");
           if (row) {
-            const adv = document.createElement("div");
-            adv.id = "laDsAdvRow_" + mode;
-            adv.className = "la741ChkRow la741AdvChartRow";
-            adv.style.cssText = "display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px;";
-            if (allowP) adv.innerHTML += '<label class="la741ChkPill"><input type="checkbox" id="laChkP_' + cfg.id + '"><span>🔭 Planet Aspect</span></label>';
-            if (allowS) adv.innerHTML += '<label class="la741ChkPill"><input type="checkbox" id="laChkS_' + cfg.id + '"><span>♈ Sign Aspect</span></label>';
             const arInp = document.getElementById("la741DsArA");
             const arLbl = arInp ? arInp.closest("label") : null;
-            if (arLbl) adv.append(arLbl);
-            row.insertAdjacentElement("afterend", adv);
+            const added = [];
+            if (allowP) {
+              const lP = document.createElement("label");
+              lP.className = "la741ChkPill";
+              lP.innerHTML = '<input type="checkbox" id="laChkP_' + cfg.id + '"><span>🔭 Planet Aspect</span>';
+              added.push(lP);
+            }
+            if (allowS) {
+              const lS = document.createElement("label");
+              lS.className = "la741ChkPill";
+              lS.innerHTML = '<input type="checkbox" id="laChkS_' + cfg.id + '"><span>♈ Sign Aspect</span>';
+              added.push(lS);
+            }
+            added.forEach(el => arLbl ? row.insertBefore(el, arLbl) : row.append(el));
             let pnl = document.getElementById("laPanel_" + cfg.id);
             if (!pnl) {
               pnl = document.createElement("div");
@@ -15562,7 +15575,7 @@ body>section .makanTradDir{
               pnl.hidden = true;
               dsBar.insertAdjacentElement("afterend", pnl);
             }
-            adv.querySelectorAll("input[id^='laChk']").forEach(chk => {
+            row.querySelectorAll("input[id^='laChk']").forEach(chk => {
               chk.addEventListener("change", function () {
                 chk.closest("label").classList.toggle("isChecked", chk.checked);
                 renderExtraPanel(cfg, true);
