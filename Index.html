@@ -11255,6 +11255,8 @@ body .jvTopTools.v79nav>#topHome:hover svg.la759HomeSvg{transform:scale(1.07)}
   ['मिक्स कुंडली','Mix Kundali','मिक्स कुंडली','Mix Kundali'],
   ['अंश एवं कारक','Degrees & Karakas','अंश व कारक','Degrees & Karakas'],
   ['कारक','Karakas','कारक','Karakas'],
+  ['जन्म अंश एवं कारक (D1)','Birth Degrees & Karakas (D1)','जन्म अंश व कारक (D1)','Birth Degrees & Karakas (D1)'],
+  ['प्रश्न अंश एवं कारक (D1)','Prashna Degrees & Karakas (D1)','प्रश्न अंश व कारक (D1)','Prashna Degrees & Karakas (D1)'],
   ['एक चार्ट व्यू','Single Chart View','एक चार्ट व्यू','Single Chart View'],
   ['एक चार्ट','Single View','एक चार्ट','Single View'],
   ['दो चार्ट','Dual View','दोन चार्ट','Dual View'],
@@ -15281,10 +15283,8 @@ body>section .makanTradDir{
     height: 13px !important;
     margin: 0 !important;
   }
-  .la752SwipeHint {
-    display: none !important;
-  }
   @media (min-width: 720px) {
+    .la752SwipeHint,
     .sbc753TblSwipeHint {
       display: none !important;
     }
@@ -15324,41 +15324,96 @@ body>section .makanTradDir{
       white-space: nowrap !important;
     }
     .la741SecDegBox .vg650Note {
-      font-size: 11px !important;
+      font-size: 10.5px !important;
       line-height: 1.3 !important;
-      margin-bottom: 6px !important;
+      margin-bottom: 5px !important;
+    }
+    .la752SwipeHint {
+      display: block !important;
+      font-size: 10px !important;
+      font-weight: 700 !important;
+      line-height: 1.25 !important;
+      padding: 3px 8px !important;
+      margin: 0 0 6px !important;
+      border-radius: 6px !important;
+      background: #fbf4e5 !important;
+      border: 1px dashed #dfc89c !important;
+      color: #7a4f1b !important;
+      text-align: center !important;
     }
     .la752DegScroll {
-      overflow-x: hidden !important;
+      overflow-x: auto !important;
       overflow-y: auto !important;
+      max-height: 440px !important;
       -webkit-overflow-scrolling: touch !important;
       width: 100% !important;
+      border: 1px solid #eadcc5 !important;
+      border-radius: 8px !important;
+      background: #fffdf8 !important;
+      padding: 4px !important;
+      box-sizing: border-box !important;
     }
     .la752DegTable {
       width: 100% !important;
-      min-width: 0 !important;
+      min-width: 590px !important;
     }
-    #vg649Details.vg650Karaka .vg649Head {
-      display: none !important;
-    }
+    #vg649Details.vg650Karaka .vg649Head,
     #vg649Details.vg650Karaka button.vg649Row,
-    #vg649Details.vg650Karaka .la740AscRow {
+    #vg649Details.vg650Karaka .la740AscRow,
+    #exOut .bn741DegBox .vg649Head,
+    #exOut .bn741DegBox button.vg649Row,
+    #exOut .bn741DegBox .la740AscRow {
       display: grid !important;
-      grid-template-columns: minmax(0, 1fr) auto auto auto !important;
-      grid-template-areas: "pl hs deg kr" "sg nk nk kk" !important;
-      gap: 4px 6px !important;
-      padding: 7px 8px !important;
+      grid-template-columns: minmax(82px, 1.05fr) minmax(42px, .48fr) minmax(74px, .88fr) minmax(70px, .85fr) minmax(150px, 1.65fr) minmax(58px, .7fr) minmax(48px, .55fr) !important;
+      grid-template-areas: none !important;
+      gap: 6px !important;
+      padding: 6px 8px !important;
       align-items: center !important;
       width: 100% !important;
       box-sizing: border-box !important;
     }
-    #vg649Details.vg650Karaka .la741PlCell { grid-area: pl !important; font-size: 11.5px !important; }
-    #vg649Details.vg650Karaka .la741HousePill { grid-area: hs !important; justify-self: end !important; }
-    #vg649Details.vg650Karaka .la741DegCell { grid-area: deg !important; font-size: 10.5px !important; }
-    #vg649Details.vg650Karaka .vg650KarakaCode { grid-area: kr !important; justify-self: end !important; }
-    #vg649Details.vg650Karaka .la741SignCell { grid-area: sg !important; font-size: 10.5px !important; color: #5c4832 !important; }
-    #vg649Details.vg650Karaka .la741NakCell { grid-area: nk !important; justify-content: flex-start !important; }
-    #vg649Details.vg650Karaka .la741KakshaCell { grid-area: kk !important; flex-direction: row !important; gap: 3px !important; justify-self: end !important; }
+    #vg649Details.vg650Karaka .vg649Head .la741ColHead,
+    #exOut .bn741DegBox .vg649Head .la741ColHead {
+      overflow: hidden !important;
+      text-overflow: ellipsis !important;
+    }
+    #vg649Details.vg650Karaka .vg649Head,
+    #exOut .bn741DegBox .vg649Head {
+      position: sticky !important;
+      top: 0 !important;
+      z-index: 2 !important;
+      background: #faf4e8 !important;
+      border-bottom: 1px solid #e7d8bc !important;
+      margin-bottom: 4px !important;
+    }
+    #vg649Details.vg650Karaka .la741PlCell,
+    #vg649Details.vg650Karaka .la741HousePill,
+    #vg649Details.vg650Karaka .la741DegCell,
+    #vg649Details.vg650Karaka .vg650KarakaCode,
+    #vg649Details.vg650Karaka .la741SignCell,
+    #vg649Details.vg650Karaka .la741NakCell,
+    #vg649Details.vg650Karaka .la741KakshaCell,
+    #exOut .bn741DegBox .la741PlCell,
+    #exOut .bn741DegBox .la741HousePill,
+    #exOut .bn741DegBox .la741DegCell,
+    #exOut .bn741DegBox .vg650KarakaCode,
+    #exOut .bn741DegBox .la741SignCell,
+    #exOut .bn741DegBox .la741NakCell,
+    #exOut .bn741DegBox .la741KakshaCell {
+      grid-area: auto !important;
+    }
+    #vg649Details.vg650Karaka .la741HousePill,
+    #vg649Details.vg650Karaka .vg650KarakaCode,
+    #exOut .bn741DegBox .la741HousePill,
+    #exOut .bn741DegBox .vg650KarakaCode {
+      justify-self: center !important;
+    }
+    #vg649Details.vg650Karaka .la741KakshaCell,
+    #exOut .bn741DegBox .la741KakshaCell {
+      flex-direction: column !important;
+      justify-self: center !important;
+      gap: 1px !important;
+    }
     #la741AnalysisBar .la741AnalysisChkRow {
       display: grid !important;
       grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
