@@ -63,6 +63,7 @@
         <button class="tab-btn" onclick="switchTab('access', this)">Access Rules</button>
         <button class="tab-btn" onclick="switchTab('payment', this)">Payment Link & Proofs</button>
         <button class="tab-btn" onclick="switchTab('requests', this)">Client Requests</button>
+        <button class="tab-btn" onclick="switchTab('astrologers', this)">Astrologers & Leads</button>
       </div>
       <div id="tab-users" class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -111,6 +112,19 @@
         <h3 style="margin-top:0;">Consultation & Support Requests</h3>
         <div class="table-wrap"><table><thead><tr><th>Date</th><th>Client</th><th>Type</th><th>Details</th><th>Status & Notes</th></tr></thead><tbody id="requestsBody"></tbody></table></div>
       </div>
+      <div id="tab-astrologers" class="card hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <h3 style="margin:0;">Astrologer Profiles & Approvals (15-Day Free Trial / Subscriptions)</h3>
+          <button class="btn btn-sm" onclick="loadAstrologers()" style="margin:0;">↻ Refresh</button>
+        </div>
+        <div class="table-wrap" style="margin-top:12px;">
+          <table><thead><tr><th>Astrologer</th><th>Specialty & Fee</th><th>UPI / WhatsApp</th><th>Plan & Leads</th><th>Status</th><th>Action</th></tr></thead><tbody id="astrologersBody"></tbody></table>
+        </div>
+        <h4 style="margin-top:24px;">Recent Astrologer Consultation Leads</h4>
+        <div class="table-wrap">
+          <table><thead><tr><th>Date</th><th>Astrologer</th><th>Client</th><th>Question</th><th>Fee / UTR</th></tr></thead><tbody id="astroLeadsBody"></tbody></table>
+        </div>
+      </div>
     </div>
   </div>
   <script>
@@ -131,7 +145,7 @@
     function switchTab(name, btn) {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       btn.classList.add("active");
-      ["users", "access", "payment", "requests"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== name));
+      ["users", "access", "payment", "requests", "astrologers"].forEach(t => document.getElementById("tab-" + t).classList.toggle("hidden", t !== name));
     }
     async function registerFirstAdmin() {
       if (!sb) return showMsg("config.js set karein.", true);
@@ -161,7 +175,7 @@
       document.getElementById("dashView").classList.remove("hidden");
       document.getElementById("adminInfo").classList.remove("hidden");
       document.getElementById("adminEmailLabel").textContent = profile.email;
-      await Promise.all([loadUsers(), loadAccessRules(), loadPaymentData(), loadRequests()]);
+      await Promise.all([loadUsers(), loadAccessRules(), loadPaymentData(), loadRequests(), loadAstrologers()]);
     }
     async function loadUsers() {
       const { data, error } = await sb.from("profiles").select("*").order("created_at", { ascending: false });
@@ -254,6 +268,58 @@
       const status = document.getElementById("req-st-"+id).value, admin_notes = document.getElementById("req-nt-"+id).value;
       const { error } = await sb.from("requests").update({ status, admin_notes }).eq("id", id);
       if (error) return showMsg(error.message, true); showMsg("Request update ho gayi!");
+    }
+    async function loadAstrologers() {
+      const [{ data: astros, error: aErr }, { data: leads }] = await Promise.all([
+        sb.from("astrologers").select("*").order("created_at", { ascending: false }),
+        sb.from("astrologer_consultations").select("*").order("created_at", { ascending: false }).limit(50)
+      ]);
+      const body = document.getElementById("astrologersBody");
+      if (aErr) {
+        body.innerHTML = `<tr><td colspan="6" style="color:#f59e0b;">Astrologers table not ready yet — run supabase-astrologers.sql in Supabase SQL Editor.</td></tr>`;
+        return;
+      }
+      const leadCounts = {};
+      (leads || []).forEach(l => { const k = l.astrologer_id || l.astrologer_name; leadCounts[k] = (leadCounts[k] || 0) + 1; });
+      body.innerHTML = (astros || []).map(a => {
+        const badgeCls = a.status === "approved" ? "b-prem" : a.status === "rejected" ? "b-admin" : "b-free";
+        const leadsNum = leadCounts[a.id] || leadCounts[a.name] || 0;
+        const feeTxt = Number(a.fee_inr) ? ("INR " + a.fee_inr) : "FREE";
+        return `<tr>
+          <td><strong>${a.avatar_emoji || "🧘"} ${a.name}</strong><br><small style="color:#94a3b8;">${a.experience_years || 0} yrs · ${a.languages || ""}</small></td>
+          <td>${a.specialty || "-"}<br><strong>${feeTxt}</strong></td>
+          <td><code>${a.upi_id || "-"}</code><br><small>${a.whatsapp_number || "-"}</small></td>
+          <td><code>${a.plan_type || "trial_15d"}</code><br><small>${leadsNum} leads</small></td>
+          <td><span class="badge ${badgeCls}">${a.status.toUpperCase()}</span><br><small>${a.is_online ? "🟢 Online" : "⚫ Offline"}</small></td>
+          <td>
+            ${a.status !== "approved" ? `<button class="btn btn-green btn-sm" onclick="setAstroStatus('${a.id}','approved')">Approve</button> ` : ""}
+            ${a.status !== "rejected" ? `<button class="btn btn-amber btn-sm" onclick="setAstroStatus('${a.id}','rejected')">Reject</button> ` : ""}
+            <button class="btn btn-sm" onclick="toggleAstroOnline('${a.id}',${!a.is_online})">${a.is_online ? "Set Offline" : "Set Online"}</button>
+            <button class="btn btn-red btn-sm" onclick="deleteAstrologer('${a.id}')">Delete</button>
+          </td>
+        </tr>`;
+      }).join("") || `<tr><td colspan="6">No astrologers found.</td></tr>`;
+
+      const lBody = document.getElementById("astroLeadsBody");
+      lBody.innerHTML = (leads || []).map(l => `<tr><td>${new Date(l.created_at).toLocaleString("en-IN")}</td><td><strong>${l.astrologer_name}</strong></td><td>${l.client_name}<br><small>${l.client_phone || ""}</small></td><td>${l.question}</td><td>${Number(l.fee_inr) ? ("INR " + l.fee_inr) : "FREE"}<br><code>${l.utr_ref || "-"}</code></td></tr>`).join("") || `<tr><td colspan="5">No consultation leads yet.</td></tr>`;
+    }
+    async function setAstroStatus(id, status) {
+      const { error } = await sb.from("astrologers").update({ status }).eq("id", id);
+      if (error) return showMsg(error.message, true);
+      showMsg("Astrologer status updated to " + status + "!");
+      loadAstrologers();
+    }
+    async function toggleAstroOnline(id, is_online) {
+      const { error } = await sb.from("astrologers").update({ is_online }).eq("id", id);
+      if (error) return showMsg(error.message, true);
+      loadAstrologers();
+    }
+    async function deleteAstrologer(id) {
+      if (!confirm("Delete this astrologer profile?")) return;
+      const { error } = await sb.from("astrologers").delete().eq("id", id);
+      if (error) return showMsg(error.message, true);
+      showMsg("Astrologer deleted.");
+      loadAstrologers();
     }
     checkAdminSession();
   </script>

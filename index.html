@@ -16346,6 +16346,44 @@ body>section .makanTradDir{
     `;
     wrap.insertAdjacentElement("afterend", sec);
 
+    if (!document.getElementById("la-launch-footer")) {
+      const ft = document.createElement("footer");
+      ft.id = "la-launch-footer";
+      ft.style.cssText = "margin:14px auto 6px;padding:12px 14px;border-radius:12px;border:1px solid #e2cfa9;background:#fffdf8;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11.5px;color:#6e5a47;";
+      ft.innerHTML = `
+        <div><strong>⚠️ अस्वीकरण (Disclaimer):</strong> ज्योतिषीय परामर्श एवं उपाय केवल आध्यात्मिक व शैक्षणिक मार्गदर्शन हेतु हैं।</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <button type="button" class="la-ac-chip" data-la-legal="privacy">🔒 Privacy Policy</button>
+          <button type="button" class="la-ac-chip" data-la-legal="terms">📜 Terms</button>
+          <button type="button" class="la-ac-chip" data-la-legal="contact">📞 Contact & Support</button>
+        </div>
+      `;
+      sec.insertAdjacentElement("afterend", ft);
+      ft.querySelectorAll("[data-la-legal]").forEach(btn => {
+        btn.onclick = () => {
+          const k = btn.dataset.laLegal;
+          const bg = ensureModals();
+          const titles = { privacy: "🔒 Privacy Policy", terms: "📜 Terms & Disclaimer", contact: "📞 Contact & Support" };
+          const bodies = {
+            privacy: "आपका जन्म विवरण (तिथि, समय, स्थान) केवल कुंडली गणना और आपके द्वारा चुने गए परामर्श के लिए उपयोग होता है। हम आपका व्यक्तिगत डेटा किसी तीसरे पक्ष को नहीं बेचते।",
+            terms: "LalAstro पर उपलब्ध कुंडली, पंचांग, AI विश्लेषण और एस्ट्रोलॉजर परामर्श केवल आध्यात्मिक व ज्योतिषीय मार्गदर्शन हेतु हैं। एस्ट्रोलॉजर कंसल्टेशन शुल्क 100% सीधे संबंधित एस्ट्रोलॉजर के खाते में जाता है।",
+            contact: "सहायता या एस्ट्रोलॉजर ऑनबोर्डिंग के लिए संपर्क करें:<br><br>📧 ईमेल: <b>astrovastu.amar@gmail.com</b><br>🌐 प्लेटफॉर्म: LalAstro V7.41"
+          };
+          bg.innerHTML = `
+            <div class="la-ac-modal" role="dialog" aria-modal="true">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <h4>${titles[k]}</h4>
+                <button type="button" id="laLegalCls" style="width:auto!important;padding:2px 8px!important;margin:0!important;border-radius:6px!important;">✕</button>
+              </div>
+              <div style="font-size:12.5px;line-height:1.55;color:#3d2817;">${bodies[k]}</div>
+            </div>
+          `;
+          bg.hidden = false;
+          bg.querySelector("#laLegalCls").onclick = () => { bg.hidden = true; };
+        };
+      });
+    }
+
     window.laOpenJoinAstroModal = () => openJoinModal(sec);
     sec.querySelector("#laAcViewMore").onclick = openAllAstrologersModal;
     sec.querySelectorAll("[data-ac-flt]").forEach(btn => {
