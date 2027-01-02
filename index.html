@@ -3869,6 +3869,7 @@ const la741ModeLabel=vg649Right.querySelector('label[for="vg649Mode"]');if(la741
 const la741AnalysisBar=document.createElement('div');la741AnalysisBar.id='la741AnalysisBar';la741AnalysisBar.className='la741InlineBar la741AnalysisBar';
 const la741IconSet=window.la741Icons||{};
 la741AnalysisBar.innerHTML='<div class="la741ChkRow la741AnalysisChkRow" role="group" aria-label="Analysis sections"><label class="la741ChkPill la741ChkAnalysis" id="la741LblPanchang"><input type="checkbox" id="la741ChkPanchang" checked><span class="la741ChkIcon" aria-hidden="true">'+(la741IconSet.panchangHead||'')+'</span><span class="la741ChkText">Panchang &amp; Kaal Sthiti</span></label><label class="la741ChkPill la741ChkAnalysis" id="la741LblKaraka"><input type="checkbox" id="la741ChkKaraka"><span class="la741ChkIcon" aria-hidden="true">'+(la741IconSet.degreesHead||'')+'</span><span class="la741ChkText">Degrees &amp; Karakas</span></label></div>'+(window.la741PanchPrefs?window.la741PanchPrefs.html('vedic'):'')+'<div class="la741HiddenBridge" hidden></div>';
+{const progLbl=la741AnalysisBar.querySelector('input[data-la741-pref="progressBar"]')?.closest('label');const row1=la741AnalysisBar.querySelector('.la741AnalysisChkRow');if(progLbl&&row1)row1.append(progLbl);}
 la741AnalysisBar.append(la712SourceField);
 la741AnalysisBar.querySelector('.la741HiddenBridge').append($('vg649Mode'));
 const la741KarakaCtrlHold=document.createElement('div');la741KarakaCtrlHold.id='la741KarakaCtrlHold';la741KarakaCtrlHold.hidden=true;
@@ -15218,27 +15219,31 @@ body>section .makanTradDir{
   }
   #la741AnalysisBar,
   .la741InlineBar.la741AnalysisBar {
-    padding: 6px 8px !important;
+    padding: 5px 7px !important;
     gap: 5px !important;
     margin-bottom: 8px !important;
     border-radius: 10px !important;
   }
   #la741AnalysisBar .la741AnalysisChkRow,
+  #la741AnalysisBar .la741PanchPrefRow,
   #la741AnalysisBar .la741PanchPrefs,
   .la741PanchPrefs {
     display: flex !important;
     flex-wrap: wrap !important;
     align-items: center !important;
-    gap: 4px !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
   }
   #la741AnalysisBar .la741ChkPill,
+  #la741AnalysisBar .la741PanchPrefRow label,
   #la741AnalysisBar .la741PanchPrefs label,
   .la741PanchPrefs .la741ChkPill,
   #jvaOut .ds656Right .la741ChkPill,
   #la741KpAnalysisBar .la741ChkPill {
-    flex: 1 1 auto !important;
-    min-height: 27px !important;
-    padding: 3px 8px !important;
+    flex: 0 1 auto !important;
+    width: auto !important;
+    min-height: 26px !important;
+    padding: 3px 9px !important;
     font-size: 11px !important;
     font-weight: 700 !important;
     border-radius: 7px !important;
@@ -15256,6 +15261,12 @@ body>section .makanTradDir{
     width: 13px !important;
     height: 13px !important;
     margin: 0 !important;
+  }
+  @media (min-width: 720px) {
+    .la752SwipeHint,
+    .sbc753TblSwipeHint {
+      display: none !important;
+    }
   }
   #vg655Dialog .vg655Choice {
     display: grid !important;
