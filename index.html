@@ -16347,18 +16347,19 @@ body>section .makanTradDir{
     wrap.insertAdjacentElement("afterend", sec);
 
     if (!document.getElementById("la-launch-footer")) {
-      const ft = document.createElement("footer");
+      const ft = document.createElement("div");
       ft.id = "la-launch-footer";
-      ft.style.cssText = "margin:14px auto 6px;padding:12px 14px;border-radius:12px;border:1px solid #e2cfa9;background:#fffdf8;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11.5px;color:#6e5a47;";
+      ft.setAttribute("role", "contentinfo");
+      ft.style.cssText = "margin:14px auto 6px!important;padding:10px 14px!important;border-radius:12px!important;border:1px solid #e2cfa9!important;background:#fffdf8!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:10px!important;font-size:11.5px!important;color:#5c4632!important;";
       ft.innerHTML = `
-        <div><strong>⚠️ अस्वीकरण (Disclaimer):</strong> ज्योतिषीय परामर्श एवं उपाय केवल आध्यात्मिक व शैक्षणिक मार्गदर्शन हेतु हैं।</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button type="button" class="la-ac-chip" data-la-legal="privacy">🔒 Privacy Policy</button>
-          <button type="button" class="la-ac-chip" data-la-legal="terms">📜 Terms</button>
-          <button type="button" class="la-ac-chip" data-la-legal="contact">📞 Contact & Support</button>
+        <div style="flex:1 1 260px;"><strong>⚠️ अस्वीकरण (Disclaimer):</strong> ज्योतिषीय परामर्श एवं उपाय केवल आध्यात्मिक व शैक्षणिक मार्गदर्शन हेतु हैं।</div>
+        <div style="display:flex!important;gap:8px!important;flex-wrap:wrap!important;align-items:center!important;flex-direction:row!important;">
+          <button type="button" class="la-ac-chip" data-la-legal="privacy" style="width:auto!important;display:inline-flex!important;flex:0 0 auto!important;margin:0!important;padding:4px 10px!important;">🔒 Privacy Policy</button>
+          <button type="button" class="la-ac-chip" data-la-legal="terms" style="width:auto!important;display:inline-flex!important;flex:0 0 auto!important;margin:0!important;padding:4px 10px!important;">📜 Terms</button>
+          <button type="button" class="la-ac-chip" data-la-legal="contact" style="width:auto!important;display:inline-flex!important;flex:0 0 auto!important;margin:0!important;padding:4px 10px!important;">📞 Contact & Support</button>
         </div>
       `;
-      sec.insertAdjacentElement("afterend", ft);
+      home.appendChild(ft);
       ft.querySelectorAll("[data-la-legal]").forEach(btn => {
         btn.onclick = () => {
           const k = btn.dataset.laLegal;
