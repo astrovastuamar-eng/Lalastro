@@ -13615,7 +13615,16 @@ body>section .makanTradDir{
     #la-subnav-bar {
       top: 46px;
       padding: 6px 8px;
-      gap: 5px;
+      gap: 6px;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      scroll-snap-type: x proximity;
+    }
+    #la-subnav-bar::-webkit-scrollbar {
+      display: none;
     }
   }
   #exModule #exTabs,
@@ -13702,7 +13711,9 @@ body>section .makanTradDir{
   }
   @media (max-width: 760px) {
     #la-subnav-bar .la-subnav-pill {
-      padding: 4px 8px !important;
+      flex: 0 0 auto !important;
+      scroll-snap-align: start;
+      padding: 5px 9px !important;
       font-size: 11px !important;
       gap: 5px !important;
       border-radius: 8px !important;
@@ -15088,6 +15099,8 @@ body>section .makanTradDir{
   }
   body>section :is(.la741HeroBar,.vg653Switch.la741HeroBar) .la741CtxPill,
   body>section.la741UnifiedSec>:is(.jvHero,.gcHero,.exHead) :is(.la741HeroBar,.vg653Switch.la741HeroBar) :is(#vg653Birth,#vg653Prashna,#lk663Birth,#lk663Prashna,#kp741Birth,#kp741Prashna):not([hidden]),
+  body>section.la741UnifiedSec .jvHero .la741HeroBar :is(#vg653Birth,#vg653Prashna,#lk663Birth,#lk663Prashna)[aria-pressed="true"]:not([hidden]),
+  body>section.la741UnifiedSec .jvHero .la741HeroBar :is(#vg653Birth,#vg653Prashna,#lk663Birth,#lk663Prashna)[aria-pressed="false"]:not([hidden]),
   body>section#exModule.la741UnifiedSec>.exHead #la741KpHeroBar :is(#kp741Birth,#kp741Prashna)[aria-pressed="true"]:not([hidden]),
   body>section#exModule.la741UnifiedSec>.exHead #la741KpHeroBar :is(#kp741Birth,#kp741Prashna)[aria-pressed="false"]:not([hidden]) {
     order: 1 !important;
@@ -15136,7 +15149,9 @@ body>section .makanTradDir{
     opacity: .85 !important;
     margin-left: 1px !important;
   }
-  .la741HeroBar :is(#la741VedicNow,#la741LalNow,#la741KpNow,.la765PrashnaRefreshBtn):not([hidden]) {
+  body>section .la741HeroBar :is(#la741VedicNow,#la741LalNow,#la741KpNow,.la765PrashnaRefreshBtn):not([hidden]),
+  body>section.la741UnifiedSec .jvHero .la741HeroBar :is(#la741VedicNow,#la741LalNow,#la741KpNow,.la765PrashnaRefreshBtn):not([hidden]) {
+    order: 2 !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
