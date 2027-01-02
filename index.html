@@ -11465,6 +11465,16 @@ body .jvTopTools.v79nav>#topHome:hover svg.la759HomeSvg{transform:scale(1.07)}
   ['D1–D60 बिंदु','D1–D60 Bindus','D1–D60 बिंदू','D1–D60 Bindus'],
   ['KP व वास्तु हिट','KP & Vastu Hit','KP व वास्तू हिट','KP & Vastu Hit'],
   ['कस्प व डिग्री','Cusps & Degrees','कस्प व अंश','Cusps & Degrees'],
+  ['✨ लाइव पंचांग व गोचर','✨ Live Panchang & Transit','✨ थेट पंचांग व गोचर','✨ Live Panchang & Transit'],
+  ['आज का लाइव वार, होरा, लग्न, तिथि, नक्षत्र व चंद्र कक्षा एक नज़र में।','Live Day, Hora, Lagna, Tithi, Nakshatra & Moon Kaksha at a glance.','आजचा थेट वार, होरा, लग्न, तिथी, नक्षत्र व चंद्र कक्षा एका नजरेत.','Live Day, Hora, Lagna, Tithi, Nakshatra & Moon Kaksha at a glance.'],
+  ['📅 दैनिक पंचांग खोलें →','📅 Open Daily Panchang →','📅 दैनिक पंचांग उघडा →','📅 Open Daily Panchang →'],
+  ['🪐 ग्रह गोचर खोलें →','🪐 Open Planetary Transit →','🪐 ग्रह गोचर उघडा →','🪐 Open Planetary Transit →'],
+  ['आज का वार','Today\'s Day','आजचा वार','Today\'s Day'],
+  ['वर्तमान होरा','Current Hora','सध्याचा होरा','Current Hora'],
+  ['वर्तमान लग्न','Current Lagna','सध्याचे लग्न','Current Lagna'],
+  ['आज की तिथि','Today\'s Tithi','आजची तिथी','Today\'s Tithi'],
+  ['आज का नक्षत्र','Today\'s Nakshatra','आजचे नक्षत्र','Today\'s Nakshatra'],
+  ['चंद्र कक्षा','Moon Kaksha','चंद्र कक्षा','Moon Kaksha'],
 
   // === Weekdays ===
   ['रविवार','Sunday','रविवार','Sunday'],
@@ -13666,7 +13676,7 @@ body>section .makanTradDir{
       const hSeqIdx = (DAY_HORA_START[horaDayIdx] + horaIdx) % 7;
       const hora = HORA_ICO[hSeqIdx] + " " + HORA_SEQ[hSeqIdx] + " होरा";
 
-      let lagna = "—", tithi = "—", nak = "—";
+      let lagna = "—", tithi = "—", nak = "—", kaksha = "—";
       try {
         if (typeof offline === "function") {
           const pVal = (document.getElementById("place")?.value || "18.5204,73.8567,Asia/Kolkata").split(",");
@@ -13691,9 +13701,12 @@ body>section .makanTradDir{
           tithi = tIco + " " + paksha + " " + tName;
           const ni = Math.floor(norm360(moon) / (40 / 3));
           nak = "✦ " + (NAK_HI[ni] || "—");
+          const KAKSHA_LORDS = ["शनि", "गुरु", "मंगल", "सूर्य", "शुक्र", "बुध", "चंद्र", "लग्न"];
+          const kIdx = Math.min(7, Math.floor((norm360(moon) % 30) / 3.75));
+          kaksha = "🌙 " + KAKSHA_LORDS[kIdx] + " कक्षा";
         }
       } catch (_) {}
-      return { vaar: "📅 " + vaar, hora, lagna, tithi, nak };
+      return { vaar: "📅 " + vaar, hora, lagna, tithi, nak, kaksha };
     }
     function getClockText() {
       return new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
@@ -13726,17 +13739,29 @@ body>section .makanTradDir{
     const vAst = VIEWS.astrologer;
     wrap.dataset.laRoleSig = "stacked|" + statusTxt;
     wrap.innerHTML =
-      '<style id="la-sec-more-css">.la-sec-more-row{display:flex;justify-content:flex-end;margin:-6px 0 12px;padding:0 2px}.la-sec-more-btn{display:inline-flex!important;align-items:center;gap:5px;width:auto!important;margin:0!important;padding:4px 12px!important;border-radius:999px!important;border:1px solid #d9be89!important;background:#fff8ea!important;color:#6c1421!important;font-size:12px!important;font-weight:800!important;cursor:pointer;box-shadow:0 1px 4px rgba(72,9,18,.06);transition:background .15s ease,transform .15s ease}.la-sec-more-btn:hover{background:#781322!important;color:#fff4d4!important;border-color:#781322!important;transform:translateX(2px)}.la-ast-banner{display:grid!important;grid-template-columns:minmax(210px,0.9fr) minmax(460px,2.3fr)!important;align-items:center!important;gap:16px!important;margin-bottom:14px!important}.la-ast-pro-badge{display:inline-flex;align-items:center;gap:5px;margin-bottom:6px;padding:3px 10px;border-radius:999px;background:rgba(255,231,173,.16);border:1px solid rgba(255,231,173,.42);color:#ffe7ad!important;font-size:11px;font-weight:800}.la-ast-cta-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.la-ast-dash-btn{display:inline-flex!important;align-items:center!important;gap:6px;width:auto!important;margin:0!important;padding:8px 15px!important;border-radius:10px!important;border:1px solid #ffe7ad!important;background:linear-gradient(135deg,#fff3d1 0%,#f4cf7a 100%)!important;color:#520b14!important;font-size:12.5px!important;font-weight:850!important;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:transform .15s ease,filter .15s ease}.la-ast-dash-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.la-ast-pro-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.la-ast-pro-btn{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:100%!important;min-height:94px!important;margin:0!important;padding:11px 8px!important;border-radius:12px!important;border:1.5px solid #e6c67d!important;background:linear-gradient(135deg,#fffdf8 0%,#fdf2d8 100%)!important;color:#520b14!important;text-align:center!important;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.20);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.la-ast-pro-btn:hover{border-color:#fff!important;transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.30)}.la-ast-pro-ico{font-size:23px;line-height:1;flex:0 0 auto}.la-ast-pro-txt{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;width:100%}.la-ast-pro-txt strong{font-size:12px!important;font-weight:850!important;color:#520b14!important;line-height:1.25;white-space:normal}.la-ast-pro-txt small{font-size:10.5px!important;font-weight:700!important;color:#6e4b2a!important;line-height:1.25;white-space:normal}@media(max-width:920px){.la-ast-banner{grid-template-columns:1fr!important;gap:12px!important}.la-ast-pro-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.la-ast-pro-btn{min-height:96px!important;padding:12px 8px!important}}@media(max-width:420px){.la-ast-pro-btn{min-height:90px!important;padding:10px 6px!important;gap:5px!important}.la-ast-pro-ico{font-size:21px}.la-ast-pro-txt strong{font-size:11.5px!important}.la-ast-pro-txt small{font-size:10px!important}}</style>' +
-      '<div id="la-role-panel-banner">' +
-      '<div class="la-banner-main"><h2>' + vGen.bannerTitle + '</h2><p>' + vGen.bannerDesc + '</p>' + bannerPanchangHtml + '</div>' +
-      '<div class="la-banner-right">' +
-      '<div class="la-banner-meta">' +
+      '<style id="la-sec-more-css">.la-sec-more-row{display:flex;justify-content:flex-end;margin:-6px 0 12px;padding:0 2px}.la-sec-more-btn{display:inline-flex!important;align-items:center;gap:5px;width:auto!important;margin:0!important;padding:4px 12px!important;border-radius:999px!important;border:1px solid #d9be89!important;background:#fff8ea!important;color:#6c1421!important;font-size:12px!important;font-weight:800!important;cursor:pointer;box-shadow:0 1px 4px rgba(72,9,18,.06);transition:background .15s ease,transform .15s ease}.la-sec-more-btn:hover{background:#781322!important;color:#fff4d4!important;border-color:#781322!important;transform:translateX(2px)}.la-ast-banner{display:grid!important;grid-template-columns:minmax(210px,0.9fr) minmax(460px,2.3fr)!important;align-items:center!important;gap:16px!important;margin-bottom:14px!important}.la-ast-pro-badge{display:inline-flex;align-items:center;gap:5px;margin-bottom:6px;padding:3px 10px;border-radius:999px;background:rgba(255,231,173,.16);border:1px solid rgba(255,231,173,.42);color:#ffe7ad!important;font-size:11px;font-weight:800}.la-ast-cta-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.la-ast-dash-btn{display:inline-flex!important;align-items:center!important;gap:6px;width:auto!important;margin:0!important;padding:8px 15px!important;border-radius:10px!important;border:1px solid #ffe7ad!important;background:linear-gradient(135deg,#fff3d1 0%,#f4cf7a 100%)!important;color:#520b14!important;font-size:12.5px!important;font-weight:850!important;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.22);transition:transform .15s ease,filter .15s ease}.la-ast-dash-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.la-ast-sec-btn{display:inline-flex!important;align-items:center!important;gap:6px;width:auto!important;margin:0!important;padding:8px 13px!important;border-radius:10px!important;border:1px solid rgba(255,231,173,.55)!important;background:rgba(255,248,230,.15)!important;color:#ffeab5!important;font-size:12px!important;font-weight:800!important;cursor:pointer;transition:background .15s ease,transform .15s ease}.la-ast-sec-btn:hover{background:rgba(255,231,173,.28)!important;transform:translateY(-1px)}.la-ast-pro-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.la-panch-live-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.la-ast-pro-btn{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:100%!important;min-height:94px!important;margin:0!important;padding:11px 8px!important;border-radius:12px!important;border:1.5px solid #e6c67d!important;background:linear-gradient(135deg,#fffdf8 0%,#fdf2d8 100%)!important;color:#520b14!important;text-align:center!important;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.20);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}.la-ast-pro-btn:hover{border-color:#fff!important;transform:translateY(-2px);box-shadow:0 6px 14px rgba(0,0,0,.30)}.la-ast-pro-ico{font-size:23px;line-height:1;flex:0 0 auto}.la-ast-pro-txt{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;width:100%}.la-ast-pro-txt strong{font-size:12px!important;font-weight:850!important;color:#520b14!important;line-height:1.25;white-space:normal}.la-ast-pro-txt small{font-size:10.5px!important;font-weight:700!important;color:#6e4b2a!important;line-height:1.25;white-space:normal}@media(max-width:920px){.la-ast-banner{grid-template-columns:1fr!important;gap:12px!important}.la-ast-pro-grid,.la-panch-live-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.la-ast-pro-btn{min-height:96px!important;padding:12px 8px!important}}@media(max-width:420px){.la-ast-pro-btn{min-height:90px!important;padding:10px 6px!important;gap:5px!important}.la-ast-pro-ico{font-size:21px}.la-ast-pro-txt strong{font-size:11.5px!important}.la-ast-pro-txt small{font-size:10px!important}}</style>' +
+      '<div id="la-role-panel-banner" class="la-ast-banner" style="background:linear-gradient(135deg,#13364b 0%,#1f516b 55%,#173e55 100%)!important;">' +
+      '<div class="la-banner-main">' +
+      '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px;">' +
+      '<span class="la-ast-pro-badge" style="margin-bottom:0;">✨ लाइव पंचांग व गोचर</span>' +
       (isPaid ? '<span class="la-qs-badge-ok">👑 ' + statusTxt + '</span>' : '<button type="button" id="la-qs-upgrade-btn" class="la-qs-upbtn">🚀 अपग्रेड · ' + statusTxt + '</button>') +
       '</div>' +
+      '<h2>' + vGen.bannerTitle + '</h2>' +
+      '<p>आज का लाइव वार, होरा, लग्न, तिथि, नक्षत्र व चंद्र कक्षा एक नज़र में।</p>' +
+      '<div class="la-ast-cta-row">' +
+      '<button type="button" class="la-ast-dash-btn" data-role-tool="panchang">📅 दैनिक पंचांग खोलें →</button>' +
+      '<button type="button" class="la-ast-sec-btn" data-role-tool="grahGochar">🪐 ग्रह गोचर खोलें →</button>' +
       '</div>' +
       '</div>' +
-      '<div id="la-role-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px;margin-bottom:10px;">' + buildSecCards(vGen) + '</div>' +
-      '<div class="la-sec-more-row"><button type="button" class="la-sec-more-btn" data-role-tool="' + vGen.ctaKey + '">और देखें →</button></div>' +
+      '<div class="la-ast-pro-grid la-panch-live-grid">' +
+      '<button type="button" class="la-ast-pro-btn" data-role-tool="panchang"><span class="la-ast-pro-ico" aria-hidden="true">📅</span><span class="la-ast-pro-txt"><strong>आज का वार</strong><small id="la-qs-vaar">' + panch.vaar + '</small></span></button>' +
+      '<button type="button" class="la-ast-pro-btn" data-role-tool="muh"><span class="la-ast-pro-ico" aria-hidden="true">⏳</span><span class="la-ast-pro-txt"><strong>वर्तमान होरा</strong><small id="la-qs-hora">' + panch.hora + '</small></span></button>' +
+      '<button type="button" class="la-ast-pro-btn" data-role-tool="panchang"><span class="la-ast-pro-ico" aria-hidden="true">⌖</span><span class="la-ast-pro-txt"><strong>वर्तमान लग्न</strong><small id="la-qs-lagna">' + panch.lagna + '</small></span></button>' +
+      '<button type="button" class="la-ast-pro-btn" data-role-tool="panchang"><span class="la-ast-pro-ico" aria-hidden="true">🌒</span><span class="la-ast-pro-txt"><strong>आज की तिथि</strong><small id="la-qs-tithi">' + panch.tithi + '</small></span></button>' +
+      '<button type="button" class="la-ast-pro-btn" data-role-tool="panchang"><span class="la-ast-pro-ico" aria-hidden="true">✦</span><span class="la-ast-pro-txt"><strong>आज का नक्षत्र</strong><small id="la-qs-nak">' + panch.nak + '</small></span></button>' +
+      '<button type="button" class="la-ast-pro-btn" data-role-tool="av"><span class="la-ast-pro-ico" aria-hidden="true">🌙</span><span class="la-ast-pro-txt"><strong>चंद्र कक्षा</strong><small id="la-qs-kaksha">' + panch.kaksha + '</small></span></button>' +
+      '</div>' +
+      '</div>' +
       '<div id="la-role-panel-banner" class="la-ast-banner" style="background:linear-gradient(135deg,#4f0b15 0%,#7a1623 55%,#5c1620 100%)!important;margin-top:6px;">' +
       '<div class="la-banner-main">' +
       '<span class="la-ast-pro-badge">✨ प्रोफेशनल एस्ट्रोलॉजर सूट</span>' +
@@ -13788,6 +13813,7 @@ body>section .makanTradDir{
         setTxt("la-qs-lagna", p.lagna);
         setTxt("la-qs-tithi", p.tithi);
         setTxt("la-qs-nak", p.nak);
+        setTxt("la-qs-kaksha", p.kaksha);
       }, 1000);
     }
   }
