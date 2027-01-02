@@ -5273,7 +5273,7 @@ const v79Icon=(shape)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColo
 const v79CustomIcon=(d)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
 function v79Close(){if(la725Drawer)la725Drawer.hidden=true;if(la725Backdrop)la725Backdrop.hidden=true;la725MenuButton?.setAttribute('aria-expanded','false');if(v79Panel)v79Panel.hidden=true;v79MenuKey='';toolbar.querySelectorAll('.v79Cat').forEach(b=>b.setAttribute('aria-expanded','false'));}
 function v79Open(key,trigger){if(v79MenuKey===key&&!v79Panel.hidden)return;closeToolMenus();if(la725Drawer){la725Drawer.hidden=false;la725Backdrop.hidden=false;la725MenuButton.setAttribute('aria-expanded','true');}const group=v79Groups.find(g=>g[0]===key);if(!group)return;v79MenuKey=key;v79Panel.replaceChildren();v79Panel.dataset.group=key;const active=v79Current;if(key==='live'&&(window.la705State?.('muh')||'free')!=='hidden'){const entries=[['hora','शुभ होरा','sun'],['lagna','दैनिक लग्न','chart'],['kaal','राहु काल','clock'],['ghati','दो घटी मुहूर्त','clock'],['chog','चौघड़िया','calendar'],['tara','ताराबल','orbit'],['chandra','चंद्रबल','moon']];for(const [id,label,shape] of entries){const ak='muh.'+id,access=window.la705State?.(ak)||'free';if(access==='hidden')continue;const b=document.createElement('button');b.type='button';b.dataset.la705Key=ak;b.dataset.muhTool=id;b.innerHTML=v79Icon(shape)+'<span>'+label+'</span>';if(access==='locked')b.classList.add('la705Locked');if(active==='muh'&&$('exTabs')?.querySelector('[data-tab="'+id+'"][aria-pressed="true"]'))b.setAttribute('aria-current','page');b.onclick=()=>{if(window.la702Allow&&!window.la702Allow(ak))return;v79Close();if(['picker','entry'].includes(currentPage))cancelPendingBirth();window.la715OpenMuhurta?.(id);};v79Panel.append(b);}}const assigned=new Set(v79Groups.filter(g=>g[0]!=='more').flatMap(g=>g[4]));const ks=key==='more'?[...new Set([...group[4],...Object.keys(tools).filter(k=>!assigned.has(k))])]:group[4];for(const k of ks){if(k==='muh')continue;const special=['hub79','all79','preferences79','lkChandra','arsaDay','grahGochar','vastuHit','vastuChakra','smart79','profile79','reminder79','account79','prashna'].includes(k);if(!tools[k]&&!special)continue;if(k==='account79'&&!window.LAL_CLOUD?.account)continue;const ak=({hub79:(window.LAL_CLOUD?.admin?'hub':'guidance'),smart79:'smart',profile79:'saved',reminder79:'notifications'})[k]||k;const access=window.la705State?.(ak)||'free';if(access==='hidden')continue;const b=document.createElement('button');b.type='button';b.dataset.v79tool=k;if(!['all79','preferences79','account79'].includes(k))b.dataset.la705Key=ak;if(access==='locked')b.classList.add('la705Locked');b.title=tools[k]?.[0]||v79Short[k];b.innerHTML=v79Icon(navVisual[k]?.[2]||'grid')+'<span></span>';const la748DefLbl=k==='arsaDay'&&key==='live'?'लाल किताब अरसा':v79Short[k]||navVisual[k]?.[0]||tools[k][0];b.querySelector('span').textContent=window.la748GetName?window.la748GetName('sec.'+k,la748DefLbl):la748DefLbl;if(active===k)b.setAttribute('aria-current','page');b.onclick=()=>{if(!['all79','preferences79','account79'].includes(k)&&window.la702Allow&&!window.la702Allow(ak))return;if(k==='arsaDay')v723ArsaGroup=key;if(k==='av')v746AvGroup=key;if(k==='makan')v750MakanGroup=key;if(k==='vastuHit')v769VastuHitGroup=key;if(k==='sbc')v753SbcGroup=key;v79Close();if(k==='smart79'){window.lal682?.smart?.();return;}if(k==='profile79'){$('topProfile')?.click();return;}if(k==='reminder79'){$('reminderButton')?.click();return;}if(k==='account79'){location.href=window.LAL_CLOUD.account;return;}if(k==='all79'){openAllTools();return;}if(k==='hub79'){lh680Open('remedies');return;}if(k==='preferences79'){$('la682menu')?.click();return;}if(['picker','entry'].includes(currentPage))cancelPendingBirth();if(k==='prashna')openPrashna();else if(tools[k])tools[k][1]();else if(k==='lkChandra'||k==='arsaDay'||k==='grahGochar'||k==='vastuHit'||k==='vastuChakra')go(k);};v79Panel.append(b);}la716Organize(key);v79Panel.scrollTop=0;v79Panel.hidden=false;trigger.setAttribute('aria-expanded','true');}
-function v79Sync(active){if(!v79Panel)return;if(active==='smart')active='smart79';v79Current=active==='prashna'?'individual':active;const group=v79Groups.find(g=>active==='arsaDay'?g[0]===v723ArsaGroup:active==='av'?g[0]===v746AvGroup:active==='makan'?g[0]===v750MakanGroup:active==='vastuHit'?g[0]===v769VastuHitGroup:active==='sbc'?g[0]===v753SbcGroup:g[4].includes(v79Current))||v79Groups.find(g=>g[0]==='more');toolbar.querySelectorAll('.v79Cat').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v79group===(group?.[0]||'more')&&active!=='home')));let subBar=document.getElementById('la-subnav-bar');if(!subBar){subBar=document.createElement('div');subBar.id='la-subnav-bar';subBar.setAttribute('role','navigation');subBar.setAttribute('aria-label','Section Sub-menus');toolbar.after(subBar);}if(!active||active==='home'){subBar.hidden=true;return;}const key=group?.[0]||'more';subBar.hidden=false;subBar.replaceChildren();if(key==='live'&&(window.la705State?.('muh')||'free')!=='hidden'){const entries=[['hora','शुभ होरा','sun'],['lagna','दैनिक लग्न','chart'],['kaal','राहु काल','clock'],['ghati','दो घटी मुहूर्त','clock'],['chog','चौघड़िया','calendar'],['tara','ताराबल','orbit'],['chandra','चंद्रबल','moon']];for(const [id,label,shape] of entries){const ak='muh.'+id,access=window.la705State?.(ak)||'free';if(access==='hidden')continue;const b=document.createElement('button');b.type='button';b.className='la-subnav-pill';if(access==='locked')b.classList.add('la705Locked');if(active==='muh'&&$('exTabs')?.querySelector('[data-tab="'+id+'"][aria-pressed="true"]'))b.setAttribute('aria-current','page');b.innerHTML='<span class="la-subnav-ico">'+v79Icon(shape)+'</span><span class="la-subnav-lbl"></span><span class="la-subnav-tick" aria-hidden="true">✓</span>';b.querySelector('.la-subnav-lbl').textContent=label;b.onclick=()=>{if(window.la702Allow&&!window.la702Allow(ak))return;if(['picker','entry'].includes(currentPage))cancelPendingBirth();window.la715OpenMuhurta?.(id);setTimeout(()=>v79Sync('muh'),0);};subBar.append(b);}}const assigned=new Set(v79Groups.filter(g=>g[0]!=='more').flatMap(g=>g[4]));const ks=key==='more'?[...new Set([...group[4],...Object.keys(tools).filter(k=>!assigned.has(k))])]:group[4];for(const k of ks){if(k==='muh')continue;const special=['hub79','all79','preferences79','lkChandra','arsaDay','grahGochar','vastuHit','vastuChakra','smart79','profile79','reminder79','account79','prashna'].includes(k);if(!tools[k]&&!special)continue;if(k==='account79'&&!window.LAL_CLOUD?.account)continue;const ak=({hub79:(window.LAL_CLOUD?.admin?'hub':'guidance'),smart79:'smart',profile79:'saved',reminder79:'notifications'})[k]||k;const access=window.la705State?.(ak)||'free';if(access==='hidden')continue;const b=document.createElement('button');b.type='button';b.className='la-subnav-pill';if(access==='locked')b.classList.add('la705Locked');const defLbl=k==='arsaDay'&&key==='live'?'लाल किताब अरसा':v79Short[k]||navVisual[k]?.[0]||tools[k][0];b.innerHTML='<span class="la-subnav-ico">'+v79Icon(navVisual[k]?.[2]||'grid')+'</span><span class="la-subnav-lbl"></span><span class="la-subnav-tick" aria-hidden="true">✓</span>';b.querySelector('.la-subnav-lbl').textContent=window.la748GetName?window.la748GetName('sec.'+k,defLbl):defLbl;if(active===k)b.setAttribute('aria-current','page');b.onclick=()=>{if(!['all79','preferences79','account79'].includes(k)&&window.la702Allow&&!window.la702Allow(ak))return;if(k==='arsaDay')v723ArsaGroup=key;if(k==='av')v746AvGroup=key;if(k==='makan')v750MakanGroup=key;if(k==='vastuHit')v769VastuHitGroup=key;if(k==='sbc')v753SbcGroup=key;if(k==='smart79'){window.lal682?.smart?.();return;}if(k==='profile79'){$('topProfile')?.click();return;}if(k==='reminder79'){$('reminderButton')?.click();return;}if(k==='account79'){location.href=window.LAL_CLOUD.account;return;}if(k==='all79'){openAllTools();return;}if(k==='hub79'){lh680Open('remedies');return;}if(k==='preferences79'){$('la682menu')?.click();return;}if(['picker','entry'].includes(currentPage))cancelPendingBirth();if(k==='prashna')openPrashna();else if(tools[k])tools[k][1]();else if(k==='lkChandra'||k==='arsaDay'||k==='grahGochar'||k==='vastuHit'||k==='vastuChakra')go(k);};subBar.append(b);}}window.la79SyncSubnav=v79Sync;
+function v79Sync(active,overrideKey){if(!v79Panel)return;if(active==='smart')active='smart79';v79Current=active==='prashna'?'individual':active;const group=(overrideKey?v79Groups.find(g=>g[0]===overrideKey):null)||v79Groups.find(g=>active==='arsaDay'?g[0]===v723ArsaGroup:active==='av'?g[0]===v746AvGroup:active==='makan'?g[0]===v750MakanGroup:active==='vastuHit'?g[0]===v769VastuHitGroup:active==='sbc'?g[0]===v753SbcGroup:g[4].includes(v79Current))||v79Groups.find(g=>g[0]==='more');toolbar.querySelectorAll('.v79Cat').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v79group===(group?.[0]||'more')&&active!=='home')));let mainBar=document.getElementById('la-mainnav-bar');if(!mainBar){mainBar=document.createElement('div');mainBar.id='la-mainnav-bar';mainBar.setAttribute('role','navigation');mainBar.setAttribute('aria-label','Main Categories');toolbar.after(mainBar);}let subBar=document.getElementById('la-subnav-bar');if(!subBar){subBar=document.createElement('div');subBar.id='la-subnav-bar';subBar.setAttribute('role','navigation');subBar.setAttribute('aria-label','Section Sub-menus');mainBar.after(subBar);}if(!active||active==='home'){mainBar.hidden=true;subBar.hidden=true;return;}const key=group?.[0]||'more';mainBar.hidden=false;subBar.hidden=false;const catThemes={vedic:['#1d4ed8','#eff6ff','#93c5fd'],lal:['#9f1239','#fff1f2','#fda4af'],live:['#b45309','#fffbeb','#fcd34d'],gochar:['#0f766e','#f0fdfa','#5eead4'],vastu:['#c2410c','#fff7ed','#fdba74'],more:['#4338ca','#eef2ff','#a5b4fc']};const th=catThemes[key]||catThemes.vedic;subBar.style.setProperty('--la-cat-color',th[0]);subBar.style.setProperty('--la-cat-soft',th[1]);subBar.style.setProperty('--la-cat-border',th[2]);subBar.dataset.cat=key;mainBar.replaceChildren();for(const [gk,gLabel,gShape] of v79Groups){const gth=catThemes[gk]||catThemes.vedic;const mb=document.createElement('button');mb.type='button';mb.className='la-mainnav-pill';mb.dataset.cat=gk;mb.style.setProperty('--cat-color',gth[0]);mb.style.setProperty('--cat-soft',gth[1]);mb.style.setProperty('--cat-border',gth[2]);mb.setAttribute('aria-pressed',String(gk===key));mb.innerHTML='<span class="la-mainnav-ico">'+v79Icon(gShape)+'</span><span class="la-mainnav-lbl"></span>';mb.querySelector('.la-mainnav-lbl').textContent=gLabel;mb.onclick=()=>{v79Sync(active,gk);};mainBar.append(mb);}subBar.replaceChildren();const pillMap=new Map();const allPills=[];if(key==='live'&&(window.la705State?.('muh')||'free')!=='hidden'){const entries=[['hora','शुभ होरा','sun'],['lagna','दैनिक लग्न','chart'],['kaal','राहु काल','clock'],['ghati','दो घटी मुहूर्त','clock'],['chog','चौघड़िया','calendar'],['tara','ताराबल','orbit'],['chandra','चंद्रबल','moon']];for(const [id,label,shape] of entries){const ak='muh.'+id,access=window.la705State?.(ak)||'free';if(access==='hidden')continue;const b=document.createElement('button');b.type='button';b.className='la-subnav-pill';if(access==='locked')b.classList.add('la705Locked');if(active==='muh'&&$('exTabs')?.querySelector('[data-tab="'+id+'"][aria-pressed="true"]'))b.setAttribute('aria-current','page');b.innerHTML='<span class="la-subnav-ico">'+v79Icon(shape)+'</span><span class="la-subnav-lbl"></span><span class="la-subnav-tick" aria-hidden="true">✓</span>';b.querySelector('.la-subnav-lbl').textContent=label;b.onclick=()=>{if(window.la702Allow&&!window.la702Allow(ak))return;if(['picker','entry'].includes(currentPage))cancelPendingBirth();window.la715OpenMuhurta?.(id);setTimeout(()=>v79Sync('muh'),0);};pillMap.set('muh.'+id,b);allPills.push(b);}}const assigned=new Set(v79Groups.filter(g=>g[0]!=='more').flatMap(g=>g[4]));const ks=key==='more'?[...new Set([...group[4],...Object.keys(tools).filter(k=>!assigned.has(k))])]:group[4];for(const k of ks){if(k==='muh')continue;const special=['hub79','all79','preferences79','lkChandra','arsaDay','grahGochar','vastuHit','vastuChakra','smart79','profile79','reminder79','account79','prashna'].includes(k);if(!tools[k]&&!special)continue;if(k==='account79'&&!window.LAL_CLOUD?.account)continue;const ak=({hub79:(window.LAL_CLOUD?.admin?'hub':'guidance'),smart79:'smart',profile79:'saved',reminder79:'notifications'})[k]||k;const access=window.la705State?.(ak)||'free';if(access==='hidden')continue;const b=document.createElement('button');b.type='button';b.className='la-subnav-pill';if(access==='locked')b.classList.add('la705Locked');const defLbl=k==='arsaDay'&&key==='live'?'लाल किताब अरसा':v79Short[k]||navVisual[k]?.[0]||tools[k][0];b.innerHTML='<span class="la-subnav-ico">'+v79Icon(navVisual[k]?.[2]||'grid')+'</span><span class="la-subnav-lbl"></span><span class="la-subnav-tick" aria-hidden="true">✓</span>';b.querySelector('.la-subnav-lbl').textContent=window.la748GetName?window.la748GetName('sec.'+k,defLbl):defLbl;if(active===k)b.setAttribute('aria-current','page');b.onclick=()=>{if(!['all79','preferences79','account79'].includes(k)&&window.la702Allow&&!window.la702Allow(ak))return;if(k==='arsaDay')v723ArsaGroup=key;if(k==='av')v746AvGroup=key;if(k==='makan')v750MakanGroup=key;if(k==='vastuHit')v769VastuHitGroup=key;if(k==='sbc')v753SbcGroup=key;if(k==='smart79'){window.lal682?.smart?.();return;}if(k==='profile79'){$('topProfile')?.click();return;}if(k==='reminder79'){$('reminderButton')?.click();return;}if(k==='account79'){location.href=window.LAL_CLOUD.account;return;}if(k==='all79'){openAllTools();return;}if(k==='hub79'){lh680Open('remedies');return;}if(k==='preferences79'){$('la682menu')?.click();return;}if(['picker','entry'].includes(currentPage))cancelPendingBirth();if(k==='prashna')openPrashna();else if(tools[k])tools[k][1]();else if(k==='lkChandra'||k==='arsaDay'||k==='grahGochar'||k==='vastuHit'||k==='vastuChakra')go(k);};pillMap.set(k,b);allPills.push(b);}const usedPills=new Set();const sections=la716Sections[key]||[];const shortGrp={ 'कुंडली एवं ज्योतिष':'कुंडली', 'दशा पद्धतियाँ':'दशा', 'विश्लेषण एवं शोध':'चक्र · शोध', 'वर्षफल एवं मासिक':'वर्षफल', 'अरसा एवं दशा':'दशा · अरसा', 'ग्रह गोचर':'गोचर', 'गोचर चक्र एवं अष्टकवर्ग':'चक्र', 'वास्तु प्लान एवं कंपास':'प्लान', 'एस्ट्रो-वास्तु एवं लाल किताब':'वास्तु', 'कार्यस्थल एवं रिपोर्ट':'वर्कस्पेस', 'अकाउंट एवं सेटिंग्स':'सेटिंग्स' };for(const [sTitle,sKeys] of sections){const bs=sKeys.map(sk=>pillMap.get(sk)).filter(Boolean);if(!bs.length)continue;const grp=document.createElement('div');grp.className='la-subnav-group';const gl=document.createElement('span');gl.className='la-subnav-grp-lbl';gl.textContent=shortGrp[sTitle]||sTitle;grp.append(gl,...bs);bs.forEach(x=>usedPills.add(x));subBar.append(grp);}const restPills=allPills.filter(x=>!usedPills.has(x));if(restPills.length){const grp=document.createElement('div');grp.className='la-subnav-group';const gl=document.createElement('span');gl.className='la-subnav-grp-lbl';gl.textContent='अन्य';grp.append(gl,...restPills);subBar.append(grp);}subBar.scrollLeft=0;}window.la79SyncSubnav=v79Sync;
 function v79Init(){toolbar.classList.add('v79nav');const h=$('topHome');h.innerHTML='<svg class="la759NavSvg la759HomeSvg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="3.2" r="1.4" fill="currentColor"/><path d="M12 4.8L3.6 11.4c-.4.3-.2 1 .3 1h1.5v7.1c0 .8.6 1.5 1.4 1.5h10.4c.8 0 1.4-.7 1.4-1.5v-7.1h1.5c.5 0 .7-.7.3-1L12 4.8Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" fill="currentColor" fill-opacity=".14"/><path d="M9.6 21v-5.2c0-1.3 1.1-2.4 2.4-2.4s2.4 1.1 2.4 2.4V21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';h.setAttribute('aria-label','Home');h.title='Home';const back=$('la699Back');if(back){back.innerHTML='<svg class="la759NavSvg la759BackSvg" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19.5 12H6.2" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M11.8 6.2L5.5 12l6.3 5.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.4 8.6L11.7 12l3.7 3.4" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" opacity=".58"/></svg>';back.title='Back';}for(const [key,label,shape,tone] of v79Groups){const b=document.createElement('button');b.type='button';b.className='v79Cat';b.dataset.v79group=key;b.style.setProperty('--v79tone',tone);b.setAttribute('aria-label',label);b.setAttribute('aria-expanded','false');b.innerHTML=v79Icon(shape)+'<span>'+label+'</span>';if(key==='live'){b.querySelector('span').className='la716LiveLabel';b.querySelector('span').innerHTML='<span>पंचांग</span><span class="la717NavJoin"> एवं </span><span>मुहूर्त</span>';b.title=label;}b.onclick=()=>v79Open(key,b);toolbar.append(b);}v79Panel=document.createElement('div');v79Panel.className='v79Menu';v79Panel.hidden=true;toolbar.append(v79Panel);la725Drawer=document.createElement('aside');la725Drawer.className='la725Drawer';la725Drawer.id='la727ToolsDrawer';la725Drawer.hidden=true;la725Drawer.setAttribute('aria-label','Astrology tools');const dh=document.createElement('div');dh.className='la725DrawerHead';dh.innerHTML='<div class="la745BrandWrap"><span class="la745MiniCrest" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M22 4H42V10H54V22H60V42H54V54H42V60H22V54H10V42H4V22H10V10H22Z" fill="#520b14" stroke="#f5cb6e" stroke-width="2.4" stroke-linejoin="round"/><path d="M32 18V46M18 32H46M32 18H43M46 32V43M32 46H21M18 32V21" stroke="#ffe7a6" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="25" r="2.4" fill="#ffd269"/><circle cx="39" cy="25" r="2.4" fill="#ffd269"/><circle cx="39" cy="39" r="2.4" fill="#ffd269"/><circle cx="25" cy="39" r="2.4" fill="#ffd269"/></svg></span><div class="la745BrandText"><strong>LalAstro</strong><small>सभी ज्योतिष Tools</small></div></div><select id="la759QuickLang" class="la759QuickLang" aria-label="App Language" title="भाषा चुनें / Language"><option value="हिंदी">हिंदी</option><option value="English">English</option><option value="मराठी">मराठी</option></select><button type="button" id="la745DrawerClose" class="la745HeadClose" aria-label="Close menu" title="बंद करें"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>';dh.querySelector('#la745DrawerClose').onclick=()=>{v79Close();la725MenuButton?.focus({preventScroll:true});};la725Drawer.append(dh);const cats=document.createElement('div');cats.className='la725Cats';cats.style.setProperty('grid-template-columns','minmax(0,1fr)','important');cats.style.setProperty('display','grid','important');cats.append(...toolbar.querySelectorAll('.v79Cat'));for(const b of cats.children){b.style.setProperty('grid-column','auto','important');b.style.setProperty('grid-row','auto','important');b.style.setProperty('width','100%','important');}la725Drawer.append(cats,v79Panel);const la729Foot=document.createElement('div');la729Foot.className='la729Foot';const la729Close=document.createElement('button');la729Close.id='la729Close';la729Close.type='button';la729Close.setAttribute('aria-label','Close menu');la729Close.innerHTML=v79CustomIcon('<path d="M18 6 6 18M6 6l12 12"/>')+'<span>बंद करें</span>';la729Close.onclick=()=>{v79Close();la725MenuButton?.focus({preventScroll:true});};la729Foot.append(la729Close);const rail=document.createElement('div');rail.className='la732Rail';rail.append(cats,la729Foot);const layout=document.createElement('div');layout.className='la732Layout';layout.append(rail,v79Panel);la725Drawer.append(layout);la725Backdrop=document.createElement('div');la725Backdrop.className='la725Backdrop';la725Backdrop.hidden=true;la725Backdrop.onclick=v79Close;la725MenuButton=document.createElement('button');la725MenuButton.type='button';la725MenuButton.id='la725Menu';la725MenuButton.innerHTML='<span class="la741SwastikCrest" aria-hidden="true"><svg class="la741SwastikSvg" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path class="la741YantraGate" d="M22 4H42V10H54V22H60V42H54V54H42V60H22V54H10V42H4V22H10V10H22Z" fill="#520b14" fill-opacity="0.88" stroke="#f5cb6e" stroke-width="2.1" stroke-linejoin="round"/><rect x="13.5" y="13.5" width="37" height="37" rx="3.5" stroke="#f5cb6e" stroke-opacity="0.42" stroke-width="1.2"/><path class="la741SwastikArms" d="M32 18V46M18 32H46M32 18H43M46 32V43M32 46H21M18 32V21" stroke="#ffe7a6" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="25" r="2.2" fill="#ffd269"/><circle cx="39" cy="25" r="2.2" fill="#ffd269"/><circle cx="39" cy="39" r="2.2" fill="#ffd269"/><circle cx="25" cy="39" r="2.2" fill="#ffd269"/></svg></span><span class="la741MenuLabel">MENU</span><span class="la741MenuHint" aria-hidden="true">Tools ›</span>';la725MenuButton.setAttribute('aria-label','सभी Tools · Menu');la725MenuButton.title='Open tools menu';la725MenuButton.setAttribute('aria-expanded','false');la725MenuButton.setAttribute('aria-controls','la727ToolsDrawer');la725MenuButton.onclick=()=>{if(!la725Drawer.hidden){v79Close();return;}const initial=cats.querySelector('[aria-pressed="true"]')||cats.firstElementChild;if(initial)v79Open(initial.dataset.v79group,initial);};const title=document.createElement('strong');title.className='la725HeaderTitle';title.innerHTML='<span class="la750TopBrand"><span class="la750TopCrest" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none"><path d="M22 4H42V10H54V22H60V42H54V54H42V60H22V54H10V42H4V22H10V10H22Z" fill="#6b101d" stroke="#f2c96d" stroke-width="2.6" stroke-linejoin="round"/><path d="M32 18V46M18 32H46M32 18H43M46 32V43M32 46H21M18 32V21" stroke="#ffe9b0" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="25" cy="25" r="2.4" fill="#ffd46b"/><circle cx="39" cy="25" r="2.4" fill="#ffd46b"/><circle cx="39" cy="39" r="2.4" fill="#ffd46b"/><circle cx="25" cy="39" r="2.4" fill="#ffd46b"/></svg></span><span class="la750TopName">LalAstro</span><span class="la750TopSub">Advance Astro</span></span>';toolbar.append(title,la725MenuButton,la725Backdrop,la725Drawer);const la728AlignMenu=()=>{const r=toolbar.getBoundingClientRect();if(r.width>0)toolbar.style.setProperty('--la728ContentLeft',Math.max(0,Math.round(r.left))+'px');};la728AlignMenu();window.addEventListener('resize',la728AlignMenu,{passive:true});window.addEventListener('orientationchange',la728AlignMenu,{passive:true});if(typeof ResizeObserver!=='undefined'){const la728MenuObserver=new ResizeObserver(la728AlignMenu);la728MenuObserver.observe(toolbar);la728MenuObserver.observe(document.body);}document.addEventListener('click',e=>{if(!toolbar.contains(e.target))v79Close();});document.addEventListener('keydown',e=>{if(e.key==='Escape')v79Close();});lal674Context.tabIndex=0;lal674Context.setAttribute('role','button');lal674Context.title='जन्म कुंडली खोलें';const contextOpen=()=>{if(window.la702Allow&&!window.la702Allow('individual'))return;if(activeChartContext()?.mode==='birth')openKundaliPane(0);else openKundaliWorkspace();};lal674Context.onclick=contextOpen;lal674Context.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();contextOpen();}};v79Sync(window.la699Route||currentTool());window.la748ApplyCustomNames?.();window.la748MountBannerShare?.(toolbar);}
 
 document.addEventListener('DOMContentLoaded',()=>queueMicrotask(v79Init));
@@ -13598,15 +13598,66 @@ body>section .makanTradDir{
       font-size: 9.5px;
     }
   }
-  #la-subnav-bar {
+  body .jvTopTools.v79nav>#la725Menu {
+    display: none !important;
+  }
+  #la-mainnav-bar {
     position: sticky;
     top: 53px;
-    z-index: 105;
+    z-index: 106;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    padding: 8px 10px;
+    padding: 7px 10px;
+    margin: 0;
+    background: #fdf9f0;
+    border: 1px solid #d6bf9c;
+    border-top: 0;
+    border-bottom: 1px solid #e4d3b6;
+  }
+  #la-mainnav-bar[hidden],
+  body:has(#lal682Home:not([hidden])) #la-mainnav-bar {
+    display: none !important;
+  }
+  #la-mainnav-bar .la-mainnav-pill {
+    flex: 0 0 auto;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 6px 11px !important;
+    border-radius: 9px !important;
+    border: 1px solid var(--cat-border, #d4bc90) !important;
+    background: var(--cat-soft, #fffdf9) !important;
+    color: var(--cat-color, #1c3443) !important;
+    font-size: 12.5px !important;
+    font-weight: 800 !important;
+    line-height: 1.2 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  }
+  #la-mainnav-bar .la-mainnav-pill .la-mainnav-ico svg {
+    width: 14px;
+    height: 14px;
+    display: block;
+  }
+  #la-mainnav-bar .la-mainnav-pill[aria-pressed="true"] {
+    background: var(--cat-color, #7c1c25) !important;
+    color: #ffffff !important;
+    border-color: var(--cat-color, #7c1c25) !important;
+    box-shadow: 0 2px 8px rgba(28, 52, 67, 0.2) !important;
+  }
+  #la-subnav-bar {
+    position: relative;
+    z-index: 105;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
     margin: 0 0 10px;
     background: #f6efe0;
     border: 1px solid #d6bf9c;
@@ -13614,10 +13665,48 @@ body>section .makanTradDir{
     border-radius: 0 0 12px 12px;
     box-shadow: 0 3px 10px rgba(28, 52, 67, 0.08);
   }
+  #la-subnav-bar .la-subnav-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 5px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid var(--la-cat-border, #dfd0b4);
+    flex-shrink: 0;
+  }
+  #la-subnav-bar .la-subnav-grp-lbl {
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 0.02em;
+    color: var(--la-cat-color, #7c1c25);
+    padding: 2px 5px;
+    border-radius: 5px;
+    background: var(--la-cat-soft, #fdf4e3);
+    white-space: nowrap;
+  }
   @media (max-width: 760px) {
-    #la-subnav-bar {
+    #la-mainnav-bar {
       top: 46px;
-      padding: 6px 8px;
+      padding: 5px 8px;
+      gap: 5px;
+      flex-wrap: nowrap !important;
+      overflow-x: auto !important;
+      overflow-y: hidden !important;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    #la-mainnav-bar::-webkit-scrollbar {
+      display: none;
+    }
+    #la-mainnav-bar .la-mainnav-pill {
+      padding: 5px 9px !important;
+      font-size: 11.5px !important;
+      gap: 4px !important;
+      border-radius: 8px !important;
+    }
+    #la-subnav-bar {
+      padding: 5px 8px;
       gap: 6px;
       flex-wrap: nowrap !important;
       overflow-x: auto !important;
@@ -13648,66 +13737,66 @@ body>section .makanTradDir{
   #la-subnav-bar .la-subnav-pill {
     width: auto !important;
     margin: 0 !important;
-    padding: 5px 10px !important;
-    border-radius: 10px !important;
+    padding: 5px 9px !important;
+    border-radius: 8px !important;
     border: 1px solid #d4bc90 !important;
     background: linear-gradient(180deg, #fffdf9 0%, #fbf3e4 100%) !important;
     color: #1c3443 !important;
-    font-size: 12px !important;
+    font-size: 11.5px !important;
     font-weight: 700 !important;
     line-height: 1.2 !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 6px !important;
+    gap: 5px !important;
     box-shadow: 0 1px 3px rgba(88, 53, 28, 0.06) !important;
     cursor: pointer;
     white-space: nowrap;
     transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
   }
   #la-subnav-bar .la-subnav-pill .la-subnav-ico {
-    width: 20px;
-    height: 20px;
-    border-radius: 6px;
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
     background: #f3e4c8;
-    color: #7c1c25;
+    color: var(--la-cat-color, #7c1c25);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex: 0 0 20px;
+    flex: 0 0 18px;
   }
   #la-subnav-bar .la-subnav-pill .la-subnav-ico svg {
-    width: 13px;
-    height: 13px;
+    width: 12px;
+    height: 12px;
   }
   #la-subnav-bar .la-subnav-pill .la-subnav-tick {
     display: none;
     align-items: center;
     justify-content: center;
-    width: 16px;
-    height: 16px;
+    width: 15px;
+    height: 15px;
     border-radius: 50%;
     background: #ffe7ad;
     color: #651d26;
-    font-size: 10px;
+    font-size: 9.5px;
     font-weight: 900;
     line-height: 1;
     margin-left: 1px;
   }
   #la-subnav-bar .la-subnav-pill:hover {
-    border-color: #8b2630 !important;
-    background: #fdf4e3 !important;
+    border-color: var(--la-cat-color, #8b2630) !important;
+    background: var(--la-cat-soft, #fdf4e3) !important;
     transform: translateY(-1px);
     box-shadow: 0 2px 6px rgba(101, 29, 38, 0.12) !important;
   }
   #la-subnav-bar .la-subnav-pill[aria-current="page"] {
-    background: linear-gradient(135deg, #8b2630 0%, #651d26 100%) !important;
+    background: var(--la-cat-color, #7c1c25) !important;
     color: #fffdf8 !important;
-    border-color: #54151d !important;
+    border-color: var(--la-cat-color, #54151d) !important;
     box-shadow: 0 2px 8px rgba(101, 29, 38, 0.25) !important;
   }
   #la-subnav-bar .la-subnav-pill[aria-current="page"] .la-subnav-ico {
-    background: rgba(255, 248, 235, 0.18);
-    color: #ffe7ad;
+    background: rgba(255, 248, 235, 0.22);
+    color: #ffffff;
   }
   #la-subnav-bar .la-subnav-pill[aria-current="page"] .la-subnav-tick {
     display: inline-flex;
@@ -13716,15 +13805,15 @@ body>section .makanTradDir{
     #la-subnav-bar .la-subnav-pill {
       flex: 0 0 auto !important;
       scroll-snap-align: start;
-      padding: 5px 9px !important;
+      padding: 4px 8px !important;
       font-size: 11px !important;
-      gap: 5px !important;
-      border-radius: 8px !important;
+      gap: 4px !important;
+      border-radius: 7px !important;
     }
     #la-subnav-bar .la-subnav-pill .la-subnav-ico {
-      width: 18px;
-      height: 18px;
-      flex: 0 0 18px;
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
     }
     #la-subnav-bar .la-subnav-pill .la-subnav-ico svg {
       width: 11px;
