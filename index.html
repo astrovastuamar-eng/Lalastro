@@ -11444,6 +11444,7 @@ body .jvTopTools.v79nav>#topHome:hover svg.la759HomeSvg{transform:scale(1.07)}
   ['फ़ीडबैक सहेजें','Save Feedback','अभिप्राय जतन करा','Save Feedback'],
   ['सहायता एवं गोपनीयता','Help & Privacy','मदत व गोपनीयता','Help & Privacy'],
   ['पूर्ण एक्सेस','Full Access','पूर्ण प्रवेश','Full Access'],
+  ['और देखें →','More →','अधिक पहा →','More →'],
 
   // === Weekdays ===
   ['रविवार','Sunday','रविवार','Sunday'],
@@ -13705,23 +13706,22 @@ body>section .makanTradDir{
     const vAst = VIEWS.astrologer;
     wrap.dataset.laRoleSig = "stacked|" + statusTxt;
     wrap.innerHTML =
+      '<style id="la-sec-more-css">.la-sec-more-row{display:flex;justify-content:flex-end;margin:-6px 0 12px;padding:0 2px}.la-sec-more-btn{display:inline-flex!important;align-items:center;gap:5px;width:auto!important;margin:0!important;padding:4px 12px!important;border-radius:999px!important;border:1px solid #d9be89!important;background:#fff8ea!important;color:#6c1421!important;font-size:12px!important;font-weight:800!important;cursor:pointer;box-shadow:0 1px 4px rgba(72,9,18,.06);transition:background .15s ease,transform .15s ease}.la-sec-more-btn:hover{background:#781322!important;color:#fff4d4!important;border-color:#781322!important;transform:translateX(2px)}</style>' +
       '<div id="la-role-panel-banner">' +
       '<div class="la-banner-main"><h2>' + vGen.bannerTitle + '</h2><p>' + vGen.bannerDesc + '</p>' + bannerPanchangHtml + '</div>' +
       '<div class="la-banner-right">' +
       '<div class="la-banner-meta">' +
       (isPaid ? '<span class="la-qs-badge-ok">👑 ' + statusTxt + '</span>' : '<button type="button" id="la-qs-upgrade-btn" class="la-qs-upbtn">🚀 अपग्रेड · ' + statusTxt + '</button>') +
       '</div>' +
-      '<button type="button" class="la-role-cta" data-role-tool="' + vGen.ctaKey + '">' + vGen.ctaLabel + '</button>' +
       '</div>' +
       '</div>' +
-      '<div id="la-role-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px;margin-bottom:14px;">' + buildSecCards(vGen) + '</div>' +
+      '<div id="la-role-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px;margin-bottom:10px;">' + buildSecCards(vGen) + '</div>' +
+      '<div class="la-sec-more-row"><button type="button" class="la-sec-more-btn" data-role-tool="' + vGen.ctaKey + '">और देखें →</button></div>' +
       '<div id="la-role-panel-banner" style="background:linear-gradient(135deg,#5c1620 0%,#822126 100%)!important;margin-top:6px;">' +
       '<div class="la-banner-main"><h2>' + vAst.bannerTitle + '</h2><p>' + vAst.bannerDesc + '</p></div>' +
-      '<div class="la-banner-right">' +
-      '<button type="button" class="la-role-cta" data-role-tool="' + vAst.ctaKey + '">' + vAst.ctaLabel + '</button>' +
       '</div>' +
-      '</div>' +
-      '<div id="la-role-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px;margin-bottom:10px;">' + buildSecCards(vAst) + '</div>';
+      '<div id="la-role-grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-top:10px;margin-bottom:10px;">' + buildSecCards(vAst) + '</div>' +
+      '<div class="la-sec-more-row"><button type="button" class="la-sec-more-btn" data-role-tool="' + vAst.ctaKey + '">और देखें →</button></div>';
 
     wrap.querySelectorAll("[data-role-tab]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -16377,7 +16377,6 @@ body>section .makanTradDir{
           <strong style="font-size:15.5px;">🔮 लाइव एस्ट्रोलॉजर परामर्श</strong>
           <span>सीधा WhatsApp संपर्क · ज़ीरो कमीशन · ₹0 / ₹20 / ₹50 से शुरू</span>
         </div>
-        <button type="button" class="la-ac-join" id="laAcViewMore" style="background:#ffe7ad!important;color:#5c1620!important;border-color:#ffe7ad!important;">सभी एस्ट्रोलॉजर्स · View More →</button>
       </div>
       <div class="la-ac-filters">
         <button type="button" class="la-ac-chip isActive" data-ac-flt="all">सभी</button>
@@ -16391,6 +16390,7 @@ body>section .makanTradDir{
         <button type="button" class="la-ac-chip" data-ac-flt="KP">KP</button>
       </div>
       <div class="la-ac-grid"></div>
+      <div class="la-sec-more-row" style="margin-top:8px;margin-bottom:0;"><button type="button" class="la-sec-more-btn" id="laAcViewMore">और देखें →</button></div>
     `;
     wrap.insertAdjacentElement("afterend", sec);
 
