@@ -3957,28 +3957,29 @@ function la741SyncHeroBar(prashnaBtn,birthBtn,changeBtn,editBtn,nowBtn,locBtn){
  const fullStamp=(master.base||'').replace('T',' ');
  const birthStamp=fullStamp.endsWith(':00')?fullStamp.slice(0,16):fullStamp;
  if(birth){
-  const label=sel?.birthName||'Janm Kundali';
-  birthBtn.innerHTML='<span class="la741BarMain"><span class="la741BarDot" aria-hidden="true">✎</span><strong class="la741BarName">'+la741Esc(label)+'</strong></span><span class="la741BarCaret" aria-hidden="true">▾</span>';
-  birthBtn.title='Edit / Switch Kundali: '+label+(fullStamp?' · '+fullStamp:'');
-  birthBtn.hidden=false;
-  prashnaBtn.hidden=true;
+  const fullName=sel?.birthName||'Janm Kundali';
+  const firstName=fullName.trim().split(/\s+/)[0]||'Janm';
+  birthBtn.innerHTML='<span class="la741BarMain"><span class="la741BarEditTag">Edit Kundali</span><strong class="la741BarName">· '+la741Esc(firstName)+'</strong></span><span class="la741BarCaret" aria-hidden="true">▾</span>';
+  birthBtn.title='Edit / Switch Kundali: '+fullName+(fullStamp?' · '+fullStamp:'');
+  birthBtn.hidden=false;birthBtn.style.display='';
+  prashnaBtn.hidden=true;prashnaBtn.style.display='none';
  }else{
-  prashnaBtn.innerHTML='<span class="la741BarMain"><span class="la741BarDot" aria-hidden="true">✎</span><strong class="la741BarName">Prashna Kundali</strong></span><span class="la741BarCaret" aria-hidden="true">▾</span>';
+  prashnaBtn.innerHTML='<span class="la741BarMain"><span class="la741BarEditTag">Edit Kundali</span><strong class="la741BarName">· Prashna</strong></span><span class="la741BarCaret" aria-hidden="true">▾</span>';
   prashnaBtn.title='Edit / Switch Kundali: Prashna Kundali'+(fullStamp?' · '+fullStamp:'');
-  prashnaBtn.hidden=false;
-  birthBtn.hidden=true;
+  prashnaBtn.hidden=false;prashnaBtn.style.display='';
+  birthBtn.hidden=true;birthBtn.style.display='none';
  }
  birthBtn.setAttribute('aria-pressed',String(birth));
  prashnaBtn.setAttribute('aria-pressed',String(!birth));
  if(nowBtn){
-  nowBtn.hidden=false;
+  nowBtn.hidden=false;nowBtn.style.display='';
   nowBtn.innerHTML='<span aria-hidden="true">↻</span>';
   nowBtn.title='Live Prashna Kundali (Current Time)';
   nowBtn.setAttribute('aria-label','Live Prashna Kundali (Current Time)');
  }
- if(locBtn)locBtn.hidden=true;
- if(changeBtn)changeBtn.hidden=true;
- if(editBtn)editBtn.hidden=true;
+ if(locBtn){locBtn.hidden=true;locBtn.style.display='none';}
+ if(changeBtn){changeBtn.hidden=true;changeBtn.style.display='none';}
+ if(editBtn){editBtn.hidden=true;editBtn.style.display='none';}
 }
 function la741OpenVedicFromPill(){
  if(typeof vg655Open==='function'){vg655Open('stay');return;}
@@ -3992,12 +3993,13 @@ function la741FillCtxPill(btn){
  const p=activeChartContext();
  if(p?.chart&&p.base){
   const fullStamp=(p.base||'').replace('T',' ');
-  const lbl=p.mode==='prashna'?'Prashna Kundali':(p.birthName||'Janm Kundali');
-  btn.innerHTML='<span class="la741BarMain"><span class="la741BarDot" aria-hidden="true">✎</span><strong class="la741BarName">'+la741Esc(lbl)+'</strong></span><span class="la741BarCaret" aria-hidden="true">▾</span>';
-  btn.title='Edit / Switch Kundali: '+lbl+(fullStamp?' · '+fullStamp:'');
+  const fullName=p.mode==='prashna'?'Prashna Kundali':(p.birthName||'Janm Kundali');
+  const firstName=p.mode==='prashna'?'Prashna':(fullName.trim().split(/\s+/)[0]||'Janm');
+  btn.innerHTML='<span class="la741BarMain"><span class="la741BarEditTag">Edit Kundali</span><strong class="la741BarName">· '+la741Esc(firstName)+'</strong></span><span class="la741BarCaret" aria-hidden="true">▾</span>';
+  btn.title='Edit / Switch Kundali: '+fullName+(fullStamp?' · '+fullStamp:'');
   btn.hidden=false;
  }else{
-  btn.innerHTML='<span class="la741BarMain"><span class="la741BarDot" aria-hidden="true">✎</span><strong class="la741BarName">Edit Kundali</strong></span><span class="la741BarCaret" aria-hidden="true">▾</span>';
+  btn.innerHTML='<span class="la741BarMain"><span class="la741BarEditTag">Edit Kundali</span></span><span class="la741BarCaret" aria-hidden="true">▾</span>';
   btn.title='Select or Edit Kundali / Prashna';
   btn.hidden=false;
  }
@@ -15015,16 +15017,17 @@ body>section .makanTradDir{
 })();
 </script>
 <style id="la765CompactHeroBarStyle">
-  .la741HeroBar [hidden],
-  .la741HeroBar :is(#vg653Birth,#vg653Prashna,#lk663Birth,#lk663Prashna,#kp741Birth,#kp741Prashna,#lal677VedicEdit,#lal677LalEdit,#lal677KpEdit,.la741PrashnaAct)[hidden] {
+  body>section :is(.la741HeroBar,.vg653Switch.la741HeroBar) [hidden],
+  body>section.la741UnifiedSec :is(.la741HeroBar,.vg653Switch.la741HeroBar) :is(#vg653Birth,#vg653Prashna,#lk663Birth,#lk663Prashna,#kp741Birth,#kp741Prashna,#lal677VedicEdit,#lal677LalEdit,#lal677KpEdit,.la741PrashnaAct)[hidden] {
     display: none !important;
   }
   body>section.la741UnifiedSec>:is(.jvHero,.gcHero,.exHead),
   body>section.la741CtxSec>:is(.jvHero,.gcHero,.exHead) {
     gap: 6px !important;
   }
-  .la741HeroBar,
-  .vg653Switch.la741HeroBar {
+  body>section :is(.la741HeroBar,.vg653Switch.la741HeroBar),
+  body>section.la741UnifiedSec>:is(.jvHero,.gcHero,.exHead) :is(.la741HeroBar,.vg653Switch.la741HeroBar),
+  body>section.la741CtxSec>:is(.jvHero,.gcHero,.exHead) :is(.la741HeroBar,.vg653Switch.la741HeroBar) {
     display: flex !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
@@ -15035,11 +15038,11 @@ body>section .makanTradDir{
     max-width: 100% !important;
     box-sizing: border-box !important;
   }
-  .la741HeroBar .vg655BirthTab {
+  body>section :is(.la741HeroBar,.vg653Switch.la741HeroBar) .vg655BirthTab {
     display: contents !important;
   }
-  .la741HeroBar .la741CtxPill,
-  .la741HeroBar :is(#vg653Birth,#vg653Prashna,#lk663Birth,#lk663Prashna,#kp741Birth,#kp741Prashna):not([hidden]) {
+  body>section :is(.la741HeroBar,.vg653Switch.la741HeroBar) .la741CtxPill,
+  body>section.la741UnifiedSec>:is(.jvHero,.gcHero,.exHead) :is(.la741HeroBar,.vg653Switch.la741HeroBar) :is(#vg653Birth,#vg653Prashna,#lk663Birth,#lk663Prashna,#kp741Birth,#kp741Prashna):not([hidden]) {
     display: flex !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
